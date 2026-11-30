@@ -2,7 +2,7 @@
 
 Hand-written (source `results/analysis/SUMMARY.md`, copied to `results/SUMMARY.md` by `report.py`); last edited 2026-10-08. Covers every benchmark on our two MI355X nodes. Each section starts with what is compared with what. Ratios: for latency (TPOT = time per output token, TTFT = time to first token) below 1 is better.
 
-Detail: [`ubuntu/`](ubuntu/README.md) (our nodes only), [`vs-amd-cloud/`](vs-amd-cloud/README.md) (vs amd-cloud), [`mi355x-vs-b200.md`](mi355x-vs-b200.md) (vs NVIDIA B200), [`kimi-summary.md`](kimi-summary.md) (all Kimi-K3 runs on one page).
+Detail: [`ubuntu/`](../ubuntu/README.md) (our nodes only), [`vs-amd-cloud/`](../vs-amd-cloud/README.md) (vs amd-cloud), [`mi355x-vs-b200.md`](../mi355x-vs-b200.md) (vs NVIDIA B200), [`kimi-summary.md`](../kimi-summary.md) (all Kimi-K3 runs on one page).
 
 | | our nodes (amd-ubuntu) | amd-cloud |
 |---|---|---|
@@ -69,7 +69,7 @@ ROCm 7.14 is newer than ROCm 7.2.4 (our host version), so we compare our 7.14 on
 | 8 GPUs, one RVS process (standard run) | 3,200 / 3,191 | 2,128 / 2,137 | **0.67× / 0.67×** |
 | 8 GPUs, 8 separate processes (test 2026-10-05, node6100) | ≈3,200 | ≈4,100 | **1.28×** |
 
-7.14 has a faster fp4 kernel; with one RVS process driving 8 GPUs it drops (amd-cloud shows the same drop), with one process per GPU it does not. **Recheck and profile (2026-10-08) confirm it:** 3,984 per GPU on 1 GPU, 2,284 with 8 GPUs in one process, 4,029 with one process per GPU. The FP4 kernel runs at the same speed in all cases, but with one process each GPU is busy only 30–63% of the time (1 GPU: 91%), so **the cause is the single host process, not the GPUs**. Detail: [vs-amd-cloud/rvs-fp4-recheck.md](vs-amd-cloud/rvs-fp4-recheck.md).
+7.14 has a faster fp4 kernel; with one RVS process driving 8 GPUs it drops (amd-cloud shows the same drop), with one process per GPU it does not. **Recheck and profile (2026-10-08) confirm it:** 3,984 per GPU on 1 GPU, 2,284 with 8 GPUs in one process, 4,029 with one process per GPU. The FP4 kernel runs at the same speed in all cases, but with one process each GPU is busy only 30–63% of the time (1 GPU: 91%), so **the cause is the single host process, not the GPUs**. Detail: [vs-amd-cloud/rvs-fp4-recheck.md](../vs-amd-cloud/rvs-fp4-recheck.md).
 
 Headline on our nodes (ROCm 7.2.4, 8 GPUs, node6100): fp8 30.3 PF, bf8 26.9 PF, fp4 25.6 PF, bf16 13.6 PF, fp64 617 TF; scaling 1 → 8 GPUs is linear (99–104%).
 
@@ -108,7 +108,7 @@ Use 1, 2, 4 or 8 GPUs per node for collective-heavy work: with 5–7 GPUs busbw 
 
 - With 8 GPUs per node the ring collectives reach 92–95% of the network, close to the single-node XGMI rate (≈390 GB/s): the network is not a bottleneck for data-parallel training across the two nodes.
 - alltoall is well below its ceiling, so traffic like MoE expert-parallel across nodes will be limited by it.
-- **sendrecv is fixed by one RCCL setting** (tested 2026-10-08, ROCm 7.2.4, [ubuntu/sendrecv-check.md](ubuntu/sendrecv-check.md)): `NCCL_NCHANNELS_PER_NET_PEER=4` (or 8) raises it from 28.5 to **46.9 GB/s = 94% of one rail**. The default gives each network peer too few channels; more queue pairs, a larger chunk size or PXN did not help.
+- **sendrecv is fixed by one RCCL setting** (tested 2026-10-08, ROCm 7.2.4, [ubuntu/sendrecv-check.md](../ubuntu/sendrecv-check.md)): `NCCL_NCHANNELS_PER_NET_PEER=4` (or 8) raises it from 28.5 to **46.9 GB/s = 94% of one rail**. The default gives each network peer too few channels; more queue pairs, a larger chunk size or PXN did not help.
 
 **ROCm 7.2.4 vs 7.14 (8 GPUs per node):**
 
@@ -165,15 +165,15 @@ For context only: Dell Cloud MI355X reached 790.4 with the same model; ours is �
 
 The recipe's speculative decoding helps at low load; at high load both are equal.
 
-**(c) vLLM recipe 2 on our nodes** (`amd-kimi-k3-recipe.pdf`: vLLM v0.29.0, TP8, `max-num-seqs 128`, no speculative decoding). Detail: [ubuntu/kimi-amd-recipe.md](ubuntu/kimi-amd-recipe.md), all Kimi-K3 results on one page: [kimi-summary.md](kimi-summary.md).
+**(c) vLLM recipe 2 on our nodes** (`amd-kimi-k3-recipe.pdf`: vLLM v0.29.0, TP8, `max-num-seqs 128`, no speculative decoding). Detail: [ubuntu/kimi-amd-recipe.md](../ubuntu/kimi-amd-recipe.md), all Kimi-K3 results on one page: [kimi-summary.md](../kimi-summary.md).
 
 - **Our nodes vs AMD's published numbers, AMD's workload (ISL/OSL 128K/1K):** our runs already use vLLM recipe 2 itself (same image, server flags and client settings as the PDF); the published numbers are the PDF's results table. Result: our nodes are the same as AMD's at 8–16 users (1.01×) and faster at 32–128 (1.07–1.10×); at 1–4 users they are slower (0.56–0.82×).
 - **Results on our workload (1K/1K, node6101):** 54 tok/s at 1 user (TPOT 18.1 ms), 315 at 8, 1,228 at 64 and 1,735 at 128 (TPOT 71.8 ms), TTFT under 0.5 s up to 128 users. At 256 users throughput stays at 1,747 and TTFT jumps to 73 s, because `max-num-seqs 128` makes half the requests wait.
-- The comparison with ATOM and vLLM recipe 1 is in its own file: [ubuntu/kimi-recipe-old-vs-new.md](ubuntu/kimi-recipe-old-vs-new.md).
+- The comparison with ATOM and vLLM recipe 1 is in its own file: [ubuntu/kimi-recipe-old-vs-new.md](../ubuntu/kimi-recipe-old-vs-new.md).
 
 ## 9. Hyperloom (AMD's AI-agent inference optimizer): how it profiles and tunes
 
-Hyperloom 1.0.0 (AMD-AGI, MIT) runs Claude agents that change serving settings and kernels, measure each change, and keep only what helps. Read from its docs (`SKILL.md`) and our first test run (2026-11-09, Qwen3-8B, 1 GPU, vLLM v0.29.0, 1 hour, no kernel phase). Plan: [../plan-hyperloom.md](../plan-hyperloom.md); tokens: [../hyperloom-tokens.md](../hyperloom-tokens.md).
+Hyperloom 1.0.0 (AMD-AGI, MIT) runs Claude agents that change serving settings and kernels, measure each change, and keep only what helps. Read from its docs (`SKILL.md`) and our first test run (2026-11-09, Qwen3-8B, 1 GPU, vLLM v0.29.0, 1 hour, no kernel phase). Plan: [../plan-hyperloom.md](../../plan-hyperloom.md); tokens: [../hyperloom-tokens.md](../../hyperloom-tokens.md).
 
 **What it does, in order:**
 

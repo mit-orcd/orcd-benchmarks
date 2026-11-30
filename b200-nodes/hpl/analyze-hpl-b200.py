@@ -5,7 +5,7 @@
 
 Writes ../results/hpl-b200.md (B200 only) and fills section 2 (between the HPL-B200-START/END
 markers) plus the "FP64 HPL" summary row of ../../amd-ubuntu/results/mi355x-vs-b200.md, and the same in
-../../amd-ubuntu/results/mi355x-rocm10.1-vs-b200.md with the ROCm 10.1 rocHPL results.
+../../amd-ubuntu/results/rocm-10.x/mi355x-rocm10.x-vs-b200.md with the ROCm 10.x rocHPL results.
 MI355X: ../../amd-ubuntu/results/node6100/rocm7.14/rochpl.csv (rocHPL, ROCm 7.14).
 FP64 GEMM per GPU (section 3 of mi355x-vs-b200.md): MI355X RVS 77, B200 cuBLASLt 36.
 """
@@ -128,10 +128,11 @@ GEMM and 2.12x on paper.
 
 if __name__ == "__main__":
     main()
-    # also section 2 of the ROCm 10.1 file (same B200 data, MI355X rocHPL on ROCm 10.1)
-    ALT = f"{B}/amd-ubuntu/results/mi355x-rocm10.1-vs-b200.md"
-    if "CMP_MD" not in os.environ and os.path.exists(ALT):
-        CMP_MD, LABEL = ALT, "ROCm 10.1"
-        ROC = f"{B}/amd-ubuntu/results/node6100/rocm10.1/rochpl.csv"
-        SRC = "`node6100/rocm10.1/rochpl.csv`"
-        main()
+    # also section 2 of the ROCm 10.x files (same B200 data, MI355X rocHPL on ROCm 10.x)
+    for V in ("10.1", "10.2"):
+        ALT = f"{B}/amd-ubuntu/results/rocm-{V}/mi355x-rocm{V}-vs-b200.md"
+        if "CMP_MD" not in os.environ and os.path.exists(ALT):
+            CMP_MD, LABEL = ALT, f"ROCm {V}"
+            ROC = f"{B}/amd-ubuntu/results/rocm-{V}/node6100/rochpl.csv"
+            SRC = "`node6100/rochpl.csv`"
+            main()

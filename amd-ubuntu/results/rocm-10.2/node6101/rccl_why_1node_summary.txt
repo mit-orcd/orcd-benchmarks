@@ -1,0 +1,1 @@
+- **Why 1-node latency changed:** real, not noise. RCCL 10.2 runs all_reduce, all_gather, alltoall through a new DDA-IPC path; `RCCL_DDA_ENABLE=0` does not restore 7.14 (it is slower than both versions at 11 of 21 points), so DDA's share cannot be measured with that switch. sendrecv 8, sendrecv 1K, broadcast 1K: same with DDA on or off, a separate change.
