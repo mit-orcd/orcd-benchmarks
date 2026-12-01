@@ -2,7 +2,7 @@
 
 This file lists only what differs between ROCm 10.1.0 and ROCm 10.2.0. It covers the hipBLASLt MX GEMM check, RVS GEMM throughput, the FP4 one-process-per-GPU test and rocHPL. Summary: [`rocm10.2-vs-rocm10.1-summary.md`](rocm10.2-vs-rocm10.1-summary.md).
 
-- Change = (10.2 − 10.1) / 10.1. For TFLOPS, a negative change means 10.2 is slower.
+- Change = (10.2 − 10.1) / 10.1: negative = 10.2 is worse (slower), positive = 10.2 is better.
 - Same scripts and settings on both versions. Only the ROCm user-space stack differs (versions: [summary](rocm10.2-vs-rocm10.1-summary.md#versions)).
 - ROCm 10.2: all 1-node tests ran on **node6101** on 2026-11-30 (EST). node6100 was held back for the 2-node tests.
 - ROCm 10.1: node6100 and node6101 on 2026-10-27 (EDT).

@@ -136,7 +136,9 @@ Write exactly these three files, which only say what differs between ROCm 10.2 a
 - results/rocm-10.2/rocm10.2-vs-rocm10.1-interconnect.md: RCCL bandwidth 1 node and 2 nodes, RCCL latency 1 node and
   2 nodes (each setting), 2-node all_reduce correctness and the chosen setting, and the "why" runs.
 Rules:
-- Tables: test | ROCm 10.1 | ROCm 10.2 | change (%). Only rows whose change is larger than run-to-run
+- Tables: test | ROCm 10.1 | ROCm 10.2 | change (%). Sign rule (user): negative = 10.2 is worse, positive =
+  10.2 is better, for every metric; for times/latency use (10.1 - 10.2) / 10.1. State this rule at the top.
+  Only rows whose change is larger than run-to-run
   noise; state the noise threshold you used and where it comes from (e.g. node6100 vs node6101 spread,
   repeated runs). Correctness and setting changes are always listed.
 - For each difference, give the cause only if the files show it (version change, debug logs with the
