@@ -6,7 +6,7 @@ $\color{red}{\textsf{Red}}$ = a result far from what the specs on paper predict;
 
 | | MI355X (this directory) | B200 |
 |---|---|---|
-| Nodes | node6100, node6101: 8 × MI355X (288 GB) each. All ROCm 10.2 tests (RVS, RCCL, rocHPL) ran on node6101; node6100 was held back and ran no ROCm 10.2 job. | node5500–5502, node5600–5802: 8 × B200 (180 GB) each |
+| Nodes | node6100, node6101: 8 × MI355X (288 GB) each. All ROCm 10.2 results in this file (RVS, RCCL, rocHPL) are from node6101. | node5500–5502, node5600–5802: 8 × B200 (180 GB) each |
 | Network | 8 × 400G AMD Pollara RoCEv2 per node (400 GB/s) | 8 × 400G NDR InfiniBand per node (400 GB/s) |
 | Software | ROCm 10.2.0 (user-space install; HIP 7.17.26434, hipBLASLt 1.5.0, RCCL 2.32.3, rocBLAS 5.8.0) for RVS (ROCm Validation Suite, c82e4aeb), rocHPL (d76d0c3) and RCCL; host driver 6.19.14.31400100, kernel 6.17.0-42-generic, Open MPI 5.0.8, UCX 1.18.0; apptainer containers (Primus, ATOM, vLLM) | CUDA 13.x, NGC containers, vLLM |
 | Sources | `results/rocm-10.2/node6101/` (RVS, RCCL, rocHPL); `logs/node6101/rocm10.2/rvs/fp4_multiproc_20261130_191147`; `results/ubuntu/{primus,kimi-recipe-old-vs-new}.md` | `../b200-nodes/out-gpu-fryer/`, `../cuBLASLt/summary.md`, `../b200-nodes/results/hpl-b200.md`, `../b200-nodes/out-nccl-{1node,2node}/`, `../b200-nodes/output-megatron/`, `../b200-kimi/results/kimi-k3-{base,improve}-b200.md` |
@@ -47,6 +47,8 @@ On paper = vendor datasheet peak per GPU, dense (no sparsity), TFLOP/s.
 - RVS runs 30 s and reports the **peak** per-GPU sample. gpu-fryer runs 300 s and reports the **converged mean**. This favours RVS by a few percent.
 - Matrix shapes are not the same: RVS uses 8192×8192×16384, gpu-fryer uses its own fixed shape.
 - "FP32" means a different operation on each GPU (see the table). MI355X has no TF32.
+
+**MI355X FP32: repeat runs and cause.** Two repeat runs on node6101 (2026-12-01) confirm the FP32 result: 1,205.3 and 1,205.4 TFLOPS at N = 8 (151 per GPU). Cause of the 96% (measured, 1 GPU, 8192³, RVS with a rocprofv3 trace and hipblaslt-bench; [`rocm10.2-vs-rocm10.1-recheck.md`](rocm10.2-vs-rocm10.1-recheck.md) §3.2): hipBLASLt 1.5.0 selects kernel tile MT80x256x32 for this shape (151.7 TFLOPS). Among its 96 candidate solutions, the fastest gives 154.6 TFLOPS (98% of paper), but the heuristic ranks it lower. Why the heuristic ranks MT80x256x32 first is not known.
 
 ### 1.1 MI355X vs B300 (RVS vs gpu-fryer)
 
@@ -143,6 +145,8 @@ TFLOP/s, FP64. MI355X = rocHPL on ROCm 10.2, node6101, 1–8 GPUs, from `results
 
 % of FP64 GEMM = HPL per GPU ÷ the FP64 GEMM measured in §2 (MI355X RVS 77, B200 cuBLASLt 36 TFLOP/s per GPU).
 
+Two repeat runs on node6101 (2026-12-01) confirm the MI355X results at 4, 6 and 8 GPUs within 0.2% (243.9 and 244.1; 370.0 and 369.9; 496.8 and 496.4 TFLOPS). The 1, 2, 3, 5 and 7 GPU points were not repeated.
+
 **How HPL differs from the FP64 GEMM in §2.** RVS and cuBLASLt run only a matrix multiply, each GPU
 alone. HPL solves a full dense system: the same GEMM, plus panel factorization (small, serial work),
 row swaps and broadcasts between GPUs and nodes. So HPL lands below the GEMM rate: MI355X keeps
@@ -184,6 +188,11 @@ GEMM and 2.12x on paper.
 On paper: links inside one node 537.6 vs 900 GB/s per GPU (0.60x); network 400 vs 400 GB/s per node (1.00x); neither vendor publishes latency figures.
 
 MI355X inside one node = node6101: bandwidth from `results/rocm-10.2/node6101/rccl.csv` (run `rccl_all_20261130_175253`, 2026-11-30 12:52 EST), latency from `logs/node6101/rocm10.2/rccl/lat_1node_20261130_163051` (median of 3 default runs).
+
+**MI355X latency: repeat runs and causes.** Two repeat runs on node6101 (2026-12-01) confirm the 1-node default latencies of all_reduce, all_gather, reduce_scatter, broadcast 4M and alltoall: each rechecked point is within 0.3 µs of the value used here. RCCL path, from debug logs (`NCCL_DEBUG=INFO`, [`rocm10.2-vs-rocm10.1-recheck.md`](rocm10.2-vs-rocm10.1-recheck.md) §3.1, [`rocm10.2-vs-rocm10.1-interconnect.md`](rocm10.2-vs-rocm10.1-interconnect.md) §3 and §6.1):
+- **Measured:** with default settings, RCCL 2.32.3 selects the DDA-IPC path for all_reduce, all_gather, reduce_scatter and alltoall at small and medium sizes.
+- **Measured:** with `NCCL_ALGO=Ring` or `NCCL_ALGO=Tree` set (with `NCCL_PROTO=LL`), RCCL 2.32.3 does not select DDA-IPC. all_reduce and reduce_scatter run the ring or tree kernels, all_gather runs the Direct path, and Tree/LL reduce_scatter runs RING/SIMPLE. The time per call rises to 8.8–79.9 µs (all_reduce 64 B: 6.4 → 16.4–16.7 µs).
+- **Deduction:** leaving DDA-IPC is what makes the forced settings slower. So on MI355X with ROCm 10.2, do not set `NCCL_ALGO` for 1-node runs; the default settings give the latencies used here.
 
 **Details:** [`mi355x-rocm10.2-vs-b200-interconnect.md`](mi355x-rocm10.2-vs-b200-interconnect.md) — 1. intra-node, 2. inter-node; each with on paper, measured bandwidth, measured latency.
 

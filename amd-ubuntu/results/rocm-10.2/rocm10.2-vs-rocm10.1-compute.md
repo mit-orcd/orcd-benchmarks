@@ -2,7 +2,7 @@
 
 This file lists only what differs between ROCm 10.1.0 and ROCm 10.2.0. It covers the hipBLASLt MX GEMM check, RVS GEMM throughput, the FP4 one-process-per-GPU test and rocHPL. Summary: [`rocm10.2-vs-rocm10.1-summary.md`](rocm10.2-vs-rocm10.1-summary.md).
 
-- **Recheck (2026-12-01, node6101, 2 runs per version on one day):** RVS FP32 confirmed. MX GEMM (MXBF8, MXFP4) and rocHPL (4, 6, 8 GPUs) were errors: the 10.1 values came from node6100. They are corrected below. Details: [`rocm10.2-vs-rocm10.1-recheck.md`](rocm10.2-vs-rocm10.1-recheck.md).
+- **Recheck (2026-12-01, node6101, 2 runs per version on the same day):** the repeat runs confirm the RVS FP32 change. The earlier MX GEMM (MXBF8, MXFP4) and rocHPL (4, 6, 8 GPUs) changes were errors: the 10.1 values came from node6100 and the 10.2 values from node6101. They are corrected below. Details: [`rocm10.2-vs-rocm10.1-recheck.md`](rocm10.2-vs-rocm10.1-recheck.md).
 - Change = (10.2 − 10.1) / 10.1: negative = 10.2 worse (slower), positive = 10.2 better.
 - Same scripts and settings on both versions. Only the ROCm user-space stack differs (versions: [summary](rocm10.2-vs-rocm10.1-summary.md#versions)).
 - ROCm 10.2: all 1-node tests ran on **node6101** on 2026-11-30 (EST). node6100 was held back for the 2-node tests.
@@ -41,12 +41,12 @@ The RVS thresholds are the largest spread per precision from three sources: 10.1
 
 ## 2. RVS GEMM throughput
 
-**Only FP32 changes. It is about 2% slower on 10.2 at every GPU count.** Confirmed by 2 more runs per version (2026-12-01).
+**Only FP32 changes. It is about 2% slower on 10.2 at every GPU count.** Two repeat runs per version on node6101 (2026-12-01) confirm this result.
 
 RVS `gst` (hipBLASLt), level-5 sizes, 30 s per test, peak of the 3 s samples, aggregate TFLOPS.
 
 - 10.1: node6101 N = 1 and 8, `sweep_20261027_210929`, 2026-10-27 17:09 EDT ([`rocm-10.1/node6101/rvs_tflops.md`](../rocm-10.1/node6101/rvs_tflops.md)). node6100 N = 1–8, `sweep_20261027_151258`, 2026-10-27 11:12 EDT ([`rocm-10.1/node6100/rvs_tflops.md`](../rocm-10.1/node6100/rvs_tflops.md)).
-- 10.2: node6101 N = 1–8, `sweep_20261130_164338`, 2026-11-30 11:44–12:51 EST ([`rocm-10.2/node6100/rvs_tflops.md`](node6100/rvs_tflops.md); stored under `node6100/`, but the run is on node6101). Repeat: node6101 N = 1 and 8, `sweep_20261130_160933`, 11:09–11:26 EST ([`rocm-10.2/node6101/rvs_tflops.md`](node6101/rvs_tflops.md)).
+- 10.2: node6101 N = 1–8, `sweep_20261130_164338`, 2026-11-30 11:44–12:51 EST ([`rocm-10.2/node6101/rvs_tflops.md`](node6101/rvs_tflops.md)). Repeat: node6101 N = 1 and 8, `sweep_20261130_160933`, 11:09–11:26 EST ([`rocm-10.2/node6101/rvs_tflops.md`](node6101/rvs_tflops.md)).
 
 | test | ROCm 10.1 | ROCm 10.2 | change (%) |
 |---|---:|---:|---:|

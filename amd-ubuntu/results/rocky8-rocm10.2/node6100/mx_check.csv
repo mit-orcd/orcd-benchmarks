@@ -1,0 +1,8 @@
+version,case,a_type,b_type,m,n,k,status,gflops,error,rtol,log
+10.2,MXFP8 (E4M3),f8_r,f8_r,2048/8192,2048/8192,2048/8192,PASS,2.09535e+06,0.00359226,0.1,/orcd/data/orcd/022/benchmarks/amd-ubuntu/logs/node6100/rocky8-rocm10.2/mx/mx_20261201_214431/10.2_MXFP8_E4M3__verify.log
+10.2,MXBF8 (E5M2),bf8_r,bf8_r,2048/8192,2048/8192,2048/8192,PASS,2.09439e+06,0.00372901,0.01,/orcd/data/orcd/022/benchmarks/amd-ubuntu/logs/node6100/rocky8-rocm10.2/mx/mx_20261201_214431/10.2_MXBF8_E5M2__verify.log
+10.2,MXFP6 (E2M3),f6_r,f6_r,2048/8192,2048/8192,2048/8192,PASS,1.25403e+06,0.00354729,0.01,/orcd/data/orcd/022/benchmarks/amd-ubuntu/logs/node6100/rocky8-rocm10.2/mx/mx_20261201_214431/10.2_MXFP6_E2M3__verify.log
+10.2,MXBF6 (E3M2),bf6_r,bf6_r,2048/8192,2048/8192,2048/8192,PASS,1.25249e+06,0.00372501,0.01,/orcd/data/orcd/022/benchmarks/amd-ubuntu/logs/node6100/rocky8-rocm10.2/mx/mx_20261201_214431/10.2_MXBF6_E3M2__verify.log
+10.2,MXFP4 (E2M1),f4_r,f4_r,2048/8192,2048/8192,2048/8192,PASS,3.38645e+06,0.00401659,0.01,/orcd/data/orcd/022/benchmarks/amd-ubuntu/logs/node6100/rocky8-rocm10.2/mx/mx_20261201_214431/10.2_MXFP4_E2M1__verify.log
+10.2,FP8 x FP4,f8_r,f4_r,2048/8192,2048/8192,2048/8192,PASS,2.25652e+06,0.00383805,0.01,/orcd/data/orcd/022/benchmarks/amd-ubuntu/logs/node6100/rocky8-rocm10.2/mx/mx_20261201_214431/10.2_FP8_x_FP4__verify.log
+10.2,FP4 x FP8,f4_r,f8_r,2048/8192,2048/8192,2048/8192,PASS,2.28874e+06,0.00383805,0.01,/orcd/data/orcd/022/benchmarks/amd-ubuntu/logs/node6100/rocky8-rocm10.2/mx/mx_20261201_214431/10.2_FP4_x_FP8__verify.log

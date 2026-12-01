@@ -32,6 +32,9 @@ export RESULTS=$BENCH_ROOT/results/$HOSTNAME_S${RESULTS_SUBDIR:+/$RESULTS_SUBDIR
 [[ $RESULTS_SUBDIR == rocm10.[0-9] ]] && export RESULTS=$BENCH_ROOT/results/rocm-${RESULTS_SUBDIR#rocm}/$HOSTNAME_S
 # Recheck runs (rocm-10.2/recheck/): logs and results go to $RECHECK_OUT, never to the main results.
 [[ -n ${RECHECK_OUT:-} ]] && export LOG_ROOT=$RECHECK_OUT/logs RESULTS=$RECHECK_OUT/results
+# Explicit output dirs (rocky8-rocm10.2/): OUT_LOGS, OUT_RESULTS
+[[ -n ${OUT_LOGS:-} ]] && export LOG_ROOT=$OUT_LOGS
+[[ -n ${OUT_RESULTS:-} ]] && export RESULTS=$OUT_RESULTS
 export RCCL_TESTS_DIR=$RCCL_TESTS/$RCCL_TESTS_BUILD          # MPI=0 binaries (single node)
 export RCCL_TESTS_MPI_DIR=$RCCL_TESTS/$RCCL_TESTS_MPI_BUILD  # MPI=1 binaries (2 nodes)
 export NGPU=8

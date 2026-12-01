@@ -2,7 +2,7 @@
 
 This file lists only what differs between ROCm 10.1.0 (RCCL 2.30.7) and ROCm 10.2.0 (RCCL 2.32.3). It covers RCCL bandwidth, RCCL latency, the 2-node all_reduce check and the "why" runs. Summary: [`rocm10.2-vs-rocm10.1-summary.md`](rocm10.2-vs-rocm10.1-summary.md).
 
-- **Recheck (2026-12-01, node6101, 2 runs per version on one day):** all 48 latency rows of §3 confirmed. The gather bandwidth rows of §1 were noise. New debug logs show the cause of §3.2. node6101 did not change. Details: [`rocm10.2-vs-rocm10.1-recheck.md`](rocm10.2-vs-rocm10.1-recheck.md).
+- **Recheck (2026-12-01, node6101, 2 runs per version on one day):** the repeat runs confirm all 48 latency rows of §3. The gather bandwidth change of §1 differs between runs and may be noise. New debug logs show the cause of §3.2. node6101 did not change. Details: [`rocm10.2-vs-rocm10.1-recheck.md`](rocm10.2-vs-rocm10.1-recheck.md).
 - Change: negative = 10.2 worse, positive = 10.2 better. Bandwidth: (10.2 − 10.1) / 10.1. Latency (µs per call): (10.1 − 10.2) / 10.1, so a longer time on 10.2 gives a negative change.
 - Same scripts and settings on both versions (rccl-tests; latency: 1000 iterations + 100 warm-up, no data check, NUMA-bound ranks).
 - ROCm 10.2: all 1-node tests ran on **node6101** on 2026-11-30 (EST). node6100 was held back for the 2-node tests.
@@ -25,8 +25,15 @@ No 8 B point changes by more than 20%. The recheck finds smaller repeatable chan
 **No change larger than noise.** Bus bandwidth at the top message size (8 GB).
 
 - Same node, N = 8, all 10 collectives, default settings. 10.1: node6101, `rccl_all_20261027_213232`, 2026-10-27 17:32 EDT ([`rocm-10.1/node6101/rccl.md`](../rocm-10.1/node6101/rccl.md)). 10.2: node6101, `rccl_all_20261130_162705`, 2026-11-30 11:27 EST ([`rocm-10.2/node6101/rccl.md`](node6101/rccl.md)).
-- N = 2–8 collective sweep and config sweep, different nodes. 10.1: node6100, `rccl_all_20261027_162340` and `rccl_tests_20261027_164323`, 2026-10-27 12:23 and 12:43 EDT ([`rocm-10.1/node6100/rccl.md`](../rocm-10.1/node6100/rccl.md)). 10.2: node6101, `rccl_all_20261130_175253` and `rccl_tests_20261130_181248`, 2026-11-30 12:52 and 13:12 EST ([`rocm-10.2/node6100/rccl.md`](node6100/rccl.md); stored under `node6100/`, but the runs are on node6101). No config-sweep row (`ring`, `tree`, `proto_simple`, `no_mscll`, default) changes by more than 5%.
-- gather at N = 5 and 7 was listed as +8.3% and +7.3% (one run each, different nodes). Repeat runs (2 per version) show no change: +4.6% and +0.5%, with a within-version gap of 5.8% and 4.2% ([recheck §1.3](rocm10.2-vs-rocm10.1-recheck.md#13-rccl-bandwidth-1-node-busbw-at-8-gb-gbs)).
+- N = 2–8 collective sweep and config sweep, different nodes. 10.1: node6100, `rccl_all_20261027_162340` and `rccl_tests_20261027_164323`, 2026-10-27 12:23 and 12:43 EDT ([`rocm-10.1/node6100/rccl.md`](../rocm-10.1/node6100/rccl.md)). 10.2: node6101, `rccl_all_20261130_175253` and `rccl_tests_20261130_181248`, 2026-11-30 12:52 and 13:12 EST ([`rocm-10.2/node6101/rccl.md`](node6101/rccl.md)). No config-sweep row (`ring`, `tree`, `proto_simple`, `no_mscll`, default) changes by more than 5%.
+- gather at N = 5 and N = 7 changes by a different amount in each run, so the change may be noise:
+
+| test | first comparison, 10.1 → 10.2 (one run each, different nodes) | recheck, 10.1 → 10.2, node6101 (mean of 2 runs per version) | gap between 2 runs of one version |
+|---|---:|---:|---:|
+| gather N = 5 (GB/s) | 70.02 → 75.83, +8.3% | 69.69 → 72.87, +4.6% | 5.8% |
+| gather N = 7 (GB/s) | 81.35 → 87.25, +7.3% | 85.68 → 86.07, +0.5% | 4.2% |
+
+Source: [recheck §1.3](rocm10.2-vs-rocm10.1-recheck.md#13-rccl-bandwidth-1-node-busbw-at-8-gb-gbs).
 
 ## 2. RCCL bandwidth, 2 nodes (16 GPUs)
 
@@ -38,7 +45,7 @@ Same node. 10.1: node6101, `logs/node6101/rocm10.1/rccl/lat_1node_20261027_21370
 
 ### 3.1 Default setting (median of three default runs)
 
-**10.2 is slower for all_reduce, all_gather, reduce_scatter and alltoall, and faster for broadcast 4M.** All 16 rows confirmed by 2 more runs per version (2026-12-01; recheck change within 2.4 percentage points of the values below, [recheck §1.1](rocm10.2-vs-rocm10.1-recheck.md#11-rccl-latency-1-node-default-setting-µs-per-call)).
+**10.2 is slower for all_reduce, all_gather, reduce_scatter and alltoall, and faster for broadcast 4M.** Two repeat runs per version on node6101 (2026-12-01) confirm all 16 rows (the recheck change is within 2.4 percentage points of the values below; [recheck §1.1](rocm10.2-vs-rocm10.1-recheck.md#11-rccl-latency-1-node-default-setting-µs-per-call)).
 
 | test | ROCm 10.1 | ROCm 10.2 | change (%) |
 |---|---:|---:|---:|
@@ -68,7 +75,7 @@ Causes (debug logs: "why" runs, §6.1; reduce_scatter: recheck, 2026-12-01):
 
 ### 3.2 Forced settings (one run per setting): setting now takes effect
 
-**On 10.2, `NCCL_ALGO=Ring NCCL_PROTO=LL` and `NCCL_ALGO=Tree NCCL_PROTO=LL` make all_reduce, all_gather and reduce_scatter much slower.** On 10.1 they give the same time as the default (within 0.3 µs). All 32 rows confirmed by 2 more runs per version (2026-12-01; recheck change within 10.3 percentage points, [recheck §1.2](rocm10.2-vs-rocm10.1-recheck.md#12-rccl-latency-1-node-forced-settings-µs-per-call)).
+**On 10.2, `NCCL_ALGO=Ring NCCL_PROTO=LL` and `NCCL_ALGO=Tree NCCL_PROTO=LL` make all_reduce, all_gather and reduce_scatter much slower.** On 10.1 they give the same time as the default (within 0.3 µs). Two repeat runs per version on node6101 (2026-12-01) confirm all 32 rows (the recheck change is within 10.3 percentage points; [recheck §1.2](rocm10.2-vs-rocm10.1-recheck.md#12-rccl-latency-1-node-forced-settings-µs-per-call)).
 
 | test | ROCm 10.1 | ROCm 10.2 | change (%) |
 |---|---:|---:|---:|
