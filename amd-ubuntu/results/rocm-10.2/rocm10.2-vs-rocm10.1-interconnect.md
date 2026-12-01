@@ -2,7 +2,8 @@
 
 This file lists only what differs between ROCm 10.1.0 (RCCL 2.30.7) and ROCm 10.2.0 (RCCL 2.32.3). It covers RCCL bandwidth, RCCL latency, the 2-node all_reduce check and the "why" runs. Summary: [`rocm10.2-vs-rocm10.1-summary.md`](rocm10.2-vs-rocm10.1-summary.md).
 
-- Change: negative = 10.2 is worse, positive = 10.2 is better. Bandwidth: (10.2 − 10.1) / 10.1. Latency (µs per call): (10.1 − 10.2) / 10.1, so a longer time on 10.2 gives a negative change.
+- **Recheck (2026-12-01, node6101, 2 runs per version on one day):** all 48 latency rows of §3 confirmed. The gather bandwidth rows of §1 were noise. New debug logs show the cause of §3.2. node6101 did not change. Details: [`rocm10.2-vs-rocm10.1-recheck.md`](rocm10.2-vs-rocm10.1-recheck.md).
+- Change: negative = 10.2 worse, positive = 10.2 better. Bandwidth: (10.2 − 10.1) / 10.1. Latency (µs per call): (10.1 − 10.2) / 10.1, so a longer time on 10.2 gives a negative change.
 - Same scripts and settings on both versions (rccl-tests; latency: 1000 iterations + 100 warm-up, no data check, NUMA-bound ranks).
 - ROCm 10.2: all 1-node tests ran on **node6101** on 2026-11-30 (EST). node6100 was held back for the 2-node tests.
 - ROCm 10.1: node6100 and node6101 on 2026-10-27, "why" runs on node6100 on 2026-10-29 (EDT).
@@ -17,23 +18,15 @@ This file lists only what differs between ROCm 10.1.0 (RCCL 2.30.7) and ROCm 10.
 | Latency, 1 node, 64 B and larger | 10% | Three default runs per point: largest deviation from their median is 6.5% (10.2 node6101) and 4.8% (10.1 node6100). One run on 10.1 node6101 deviates 11.3% (reduce_scatter 1K, 6.9 vs 6.2 µs); the median removes it. Medians on node6100 vs node6101 (10.1): up to 2.0% at 64 B and larger (3.8% at all_reduce 8 B). ROCm 7.14 timed in both "why" runs (node6100, 2026-10-29; node6101, 2026-11-30): up to 2.0% at 1K–1M. |
 | Latency, 1 node, 8 B | 20% | ROCm 7.14 in the two "why" runs differs 19.5% at sendrecv 8 B and 11.4% at broadcast 8 B. 10.1 node6100 default runs: 15.7% at sendrecv 8 B. |
 
-No 8 B point changes by more than 20%.
+No 8 B point changes by more than 20%. The recheck finds smaller repeatable changes below the 10% threshold (broadcast 1M +8.4%, all_reduce 8K -5.8%, sendrecv 64 B–8K +3.5% to +5.7%). They are not listed as differences ([recheck §1.1](rocm10.2-vs-rocm10.1-recheck.md#11-rccl-latency-1-node-default-setting-µs-per-call)).
 
 ## 1. RCCL bandwidth, 1 node (8 GPUs)
 
-- Same node, N = 8, all 10 collectives, default settings. 10.1: node6101, `rccl_all_20261027_213232`, 2026-10-27 17:32 EDT ([`rocm-10.1/node6101/rccl.md`](../rocm-10.1/node6101/rccl.md)). 10.2: node6101, `rccl_all_20261130_162705`, 2026-11-30 11:27 EST ([`rocm-10.2/node6101/rccl.md`](node6101/rccl.md)). **No change larger than noise.**
-- N = 2–8 collective sweep and config sweep, different nodes. 10.1: node6100, `rccl_all_20261027_162340` and `rccl_tests_20261027_164323`, 2026-10-27 12:23 and 12:43 EDT ([`rocm-10.1/node6100/rccl.md`](../rocm-10.1/node6100/rccl.md)). 10.2: node6101, `rccl_all_20261130_175253` and `rccl_tests_20261130_181248`, 2026-11-30 12:52 and 13:12 EST ([`rocm-10.2/node6100/rccl.md`](node6100/rccl.md); that file is stored under `node6100/` but the runs are on node6101).
+**No change larger than noise.** Bus bandwidth at the top message size (8 GB).
 
-Bus bandwidth at the top message size (8 GB), GB/s:
-
-| test | ROCm 10.1 | ROCm 10.2 | change (%) |
-|---|---:|---:|---:|
-| gather, N = 5, default, different nodes | 70.02 | 75.83 | +8.3 |
-| gather, N = 7, default, different nodes | 81.35 | 87.25 | +7.3 |
-
-- gather ran once per version (collective sweep only), so its own repeat spread is not measured.
-- No config-sweep row (`ring`, `tree`, `proto_simple`, `no_mscll`, default) changes by more than 5%.
-- **Cause:** not known from these runs. There is no debug run for gather.
+- Same node, N = 8, all 10 collectives, default settings. 10.1: node6101, `rccl_all_20261027_213232`, 2026-10-27 17:32 EDT ([`rocm-10.1/node6101/rccl.md`](../rocm-10.1/node6101/rccl.md)). 10.2: node6101, `rccl_all_20261130_162705`, 2026-11-30 11:27 EST ([`rocm-10.2/node6101/rccl.md`](node6101/rccl.md)).
+- N = 2–8 collective sweep and config sweep, different nodes. 10.1: node6100, `rccl_all_20261027_162340` and `rccl_tests_20261027_164323`, 2026-10-27 12:23 and 12:43 EDT ([`rocm-10.1/node6100/rccl.md`](../rocm-10.1/node6100/rccl.md)). 10.2: node6101, `rccl_all_20261130_175253` and `rccl_tests_20261130_181248`, 2026-11-30 12:52 and 13:12 EST ([`rocm-10.2/node6100/rccl.md`](node6100/rccl.md); stored under `node6100/`, but the runs are on node6101). No config-sweep row (`ring`, `tree`, `proto_simple`, `no_mscll`, default) changes by more than 5%.
+- gather at N = 5 and 7 was listed as +8.3% and +7.3% (one run each, different nodes). Repeat runs (2 per version) show no change: +4.6% and +0.5%, with a within-version gap of 5.8% and 4.2% ([recheck §1.3](rocm10.2-vs-rocm10.1-recheck.md#13-rccl-bandwidth-1-node-busbw-at-8-gb-gbs)).
 
 ## 2. RCCL bandwidth, 2 nodes (16 GPUs)
 
@@ -44,6 +37,8 @@ pending: 2-node tests not run yet. ROCm 10.1 data: [`rocm-10.1/node6100/rccl_2no
 Same node. 10.1: node6101, `logs/node6101/rocm10.1/rccl/lat_1node_20261027_213705`, 2026-10-27 17:37 EDT ([`rocm-10.1/node6101/rccl_lat_1node.md`](../rocm-10.1/node6101/rccl_lat_1node.md)). 10.2: node6101, `logs/node6101/rocm10.2/rccl/lat_1node_20261130_163051`, 2026-11-30 11:30–11:39 EST ([`rocm-10.2/node6101/rccl_lat_1node.md`](node6101/rccl_lat_1node.md)). Time per call in µs, out-of-place.
 
 ### 3.1 Default setting (median of three default runs)
+
+**10.2 is slower for all_reduce, all_gather, reduce_scatter and alltoall, and faster for broadcast 4M.** All 16 rows confirmed by 2 more runs per version (2026-12-01; recheck change within 2.4 percentage points of the values below, [recheck §1.1](rocm10.2-vs-rocm10.1-recheck.md#11-rccl-latency-1-node-default-setting-µs-per-call)).
 
 | test | ROCm 10.1 | ROCm 10.2 | change (%) |
 |---|---:|---:|---:|
@@ -64,16 +59,16 @@ Same node. 10.1: node6101, `logs/node6101/rocm10.1/rccl/lat_1node_20261027_21370
 | alltoall 1M | 9.1 | 12.8 | -40.7 |
 | alltoall 4M | 17.4 | 20.8 | -19.5 |
 
-Causes (debug logs from the "why" runs, §6.1):
+Causes (debug logs: "why" runs, §6.1; reduce_scatter: recheck, 2026-12-01):
 
-- **alltoall:** the implementation path changed. RCCL 2.32.3 (10.2) logs "AlltoAll impl selected: algo DDA-IPC" for 169 of rank 0's 218 calls. RCCL 2.30.7 (10.1) logs no implementation line for alltoall. That this path causes the slowdown is a deduction, not measured. With `RCCL_DDA_ENABLE=0`, 10.2 alltoall takes 10.4 µs at 64K and 15.6 µs at 1M, still slower than the 10.1 default (7.6 and 9.2 µs; "why" runs, different nodes). So turning DDA off does not restore 10.1.
-- **all_reduce and all_gather:** both versions use the DDA-IPC path (all_reduce 205 calls, all_gather 169 calls on both). 10.2 prints new selection lines (`rcclSelectAllReduce`, "AR CE-registered disqualified"). The cause of the slowdown is not known from these runs.
-- **reduce_scatter:** not known from these runs. Neither version has a debug run for reduce_scatter. With `RCCL_DDA_ENABLE=0` both versions give about the same time (1K / 64K / 1M: 14.0 / 14.8 / 16.1 µs on 10.1, 14.3 / 15.2 / 16.2 µs on 10.2; "why" runs, different nodes). So only the default path got slower.
-- **broadcast 4M:** not known from these runs. The logged algorithm and protocol are the same on both versions (RING/LL up to 64K, RING/SIMPLE at 1M). 4M was not in the debug runs.
+- **alltoall:** the path changed (measured). RCCL 2.32.3 (10.2) logs "AlltoAll impl selected: algo DDA-IPC" for 169 of rank 0's 218 calls. RCCL 2.30.7 (10.1) logs no implementation line for alltoall. That this path causes the slowdown is a deduction. With `RCCL_DDA_ENABLE=0`, 10.2 alltoall takes 10.4 µs at 64K and 15.6 µs at 1M, still slower than the 10.1 default (7.6 and 9.2 µs; "why" runs, different nodes). So turning DDA off does not restore 10.1.
+- **reduce_scatter:** the path did not change (measured). Both versions log "ReduceScatter impl selected: algo DDA-IPC" 193 times in one rank's log, the same "DIRECT REDUCE-SCATTER disabled" line and the same 112 channels (recheck debug run, node6101, 8 B–4 MB). The cause of the slowdown is not known. With `RCCL_DDA_ENABLE=0` both versions give about the same time (1K / 64K / 1M: 14.0 / 14.8 / 16.1 µs on 10.1, 14.3 / 15.2 / 16.2 µs on 10.2; "why" runs, different nodes). So only the default path got slower.
+- **all_reduce and all_gather:** both versions use DDA-IPC (all_reduce 205 calls, all_gather 169 calls on both). 10.2 prints new selection lines (`rcclSelectAllReduce`, "AR CE-registered disqualified"). The cause of the slowdown is not known.
+- **broadcast 4M:** not known. The logged algorithm and protocol are the same on both versions (RING/LL up to 64K, RING/SIMPLE at 1M). 4M was not in the debug runs.
 
 ### 3.2 Forced settings (one run per setting): setting now takes effect
 
-On 10.1, `NCCL_ALGO=Ring NCCL_PROTO=LL` and `NCCL_ALGO=Tree NCCL_PROTO=LL` give the same time as the default (within 0.3 µs) for all_reduce 64 B–4M, all_gather and reduce_scatter. On 10.2 they make these collectives much slower:
+**On 10.2, `NCCL_ALGO=Ring NCCL_PROTO=LL` and `NCCL_ALGO=Tree NCCL_PROTO=LL` make all_reduce, all_gather and reduce_scatter much slower.** On 10.1 they give the same time as the default (within 0.3 µs). All 32 rows confirmed by 2 more runs per version (2026-12-01; recheck change within 10.3 percentage points, [recheck §1.2](rocm10.2-vs-rocm10.1-recheck.md#12-rccl-latency-1-node-forced-settings-µs-per-call)).
 
 | test | ROCm 10.1 | ROCm 10.2 | change (%) |
 |---|---:|---:|---:|
@@ -112,7 +107,9 @@ On 10.1, `NCCL_ALGO=Ring NCCL_PROTO=LL` and `NCCL_ALGO=Tree NCCL_PROTO=LL` give 
 
 - Where the other forced-setting rows change by more than 10%, they change like the default rows in §3.1 (within 8.3 percentage points), so they are not repeated. This covers the `NCCL_PROTO=LL` rows of all_reduce, all_gather and reduce_scatter, all forced settings for alltoall, and broadcast 4M with Tree/LL.
 - broadcast 4M with `NCCL_PROTO=LL` or Ring/LL does not change (35.7 → 36.0 µs, -0.8%; 35.8 → 35.8 µs, 0.0%), while the default got 10.5% faster (§3.1). With these two settings, 4M takes 49% of the default time on 10.1 and 55% on 10.2. Cause: not known from these runs (4M was not in the debug runs).
-- **Cause, a deduction (not shown in a debug log):** on 10.2, setting `NCCL_ALGO` moves these collectives off the DDA-IPC path; on 10.1 it did not. Evidence: on 10.2, the Ring/LL times match the `RCCL_DDA_ENABLE=0` times of the same day's "why" run within 3% for all_gather (1K, 64K, 1M), reduce_scatter (1K, 64K, 1M) and all_reduce (64K, 1M). They do not match at all_reduce 1K (21.5 vs 16.7 µs). No debug run with `NCCL_ALGO` set exists on either version.
+- **Cause, measured in debug logs** (recheck, node6101, 2026-12-01, `NCCL_DEBUG=INFO`, 8 B–4 MB; [recheck §3.1](rocm10.2-vs-rocm10.1-recheck.md#31-rccl-debug-logs-p2_rccl)): with `NCCL_ALGO` set, 10.2 does not select DDA-IPC. all_reduce runs RING/LL or TREE/LL at every size, reduce_scatter runs RING/LL (Ring) or RING/SIMPLE (Tree), and all_gather logs "AllGather impl selected: algo Direct". With the same settings, 10.1 still logs "impl selected: algo DDA-IPC" for all three collectives (all_reduce except 8 B).
+- **Deduction:** leaving DDA-IPC is what makes these calls slower. Support: on 10.2, the Ring/LL times match the `RCCL_DDA_ENABLE=0` times of the 2026-11-30 "why" run within 3% for all_gather (1K, 64K, 1M), reduce_scatter (1K, 64K, 1M) and all_reduce (64K, 1M). They do not match at all_reduce 1K (21.5 vs 16.7 µs).
+- **Deduction:** Tree/LL reduce_scatter is slower than Ring/LL because 10.2 runs it as RING/SIMPLE (logged: "Optimal algorithm is not found in collCostTable, Setting it a default").
 - Practical effect: on 10.1, forcing `NCCL_ALGO` cost nothing at these sizes. On 10.2 the change is -37% to -330% (slower).
 
 ## 4. RCCL latency, 2 nodes (each setting)
@@ -158,7 +155,7 @@ Debug logs, rank 0 (what differs):
 | all_reduce, selection lines | DDA-IPC ×205 | DDA-IPC ×205, plus `rcclSelectAllReduce` ×218 and "AR CE-registered disqualified" ×13 | new log lines |
 | gfx950 tuning table | file `share/rccl/tuner/rccl_tuner_gfx950.csv`, 7 rows | built into `librccl` (`<embedded>/rccl_tuner_gfx950.csv`), 7 rows | source changed |
 
-Channels (112 / 64 / 8), the all_reduce 8 B choice (TREE/LL) and the broadcast choices are the same on both versions.
+Channels (112 / 64 / 8), the all_reduce 8 B choice (TREE/LL) and the broadcast choices are the same on both versions. reduce_scatter was not in these runs; the recheck debug run shows DDA-IPC on both versions (§3.1).
 
 ### 6.2 2 nodes
 

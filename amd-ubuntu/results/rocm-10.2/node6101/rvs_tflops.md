@@ -229,6 +229,7 @@ None of the above is a profiled root cause. Confirming Cause 2 requires kernel-l
 - `bf8`: N=8 scaling **104%** (above linear): the N=8 per-GPU mean (3,350.7) is 3.8% above the N=1 value (3,229.1). The cause was not measured.
 - `fp4`: per-GPU spread at N=8 is **33.5%** (1,947.5-2,928.1 TFLOPS). With one process per GPU the spread is 4.5% (3,901–4,083), so the 33.5% is not die-to-die variation.
 - `fp8`: per-GPU spread at N=8 is **9.0%** (3,524.1-3,871.5 TFLOPS); `bf16`: **8.8%** (1,572.8-1,724.7 TFLOPS). The cause was not measured (clocks were not logged).
+- `fp32`: **96.4%** of dense peak at N = 1. **The selected kernel is not the fastest one (measured).** A 1-GPU trace on node6101 (2026-12-01, `logs/node6101/recheck/run_20261201_155251/p2_blas/rocm10.2/`, rocprofv3 + hipBLASLt log + hipblaslt-bench, 8192³) shows that RVS runs kernel `..._MT80x256x32_MI16x16x1_...` (solution 82381), 151.7 TFLOPS. Of 96 candidate solutions, hipBLASLt 1.5.0 ranks this one first, but the fastest gives 154.64 TFLOPS (1.8% more). Why the heuristic ranks it first is not known.
 - `fp6`: only **12.4%** of dense peak. For MX-FP6 this matches the hipBLASLt MX-fp6 ceiling seen on Dell Cloud (12.8%).
 - `bf6`: only **12.4%** of dense peak. Same as fp6.
 

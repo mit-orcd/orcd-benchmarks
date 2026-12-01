@@ -14,7 +14,8 @@ Plan: [`../../rocm-10.2/plan-new-version.txt`](../../rocm-10.2/plan-new-version.
 - **RCCL bandwidth, 1 node:** median -0.1% over 10 points; 0 faster, 0 slower, 10 about the same.
 - **RCCL bandwidth, 2 nodes:** pending: 2-node tests not run yet.
 - **RCCL latency, 1 node:** median -5.3% over 21 points; 6 faster, 13 slower, 2 about the same. Largest gain: all_gather 1M (+33.9%). Largest loss: reduce_scatter 1K (-67.2%).
-- **Why 1-node latency changed:** real, not noise. RCCL 2.32.3 runs all_reduce (except 8 B), all_gather and alltoall through a DDA-IPC path; RCCL 2.30.4 (7.14) logs no such path. `RCCL_DDA_ENABLE=0` does not restore 7.14 (it is more than 10% slower than both versions at 11 of 21 points), so DDA's share cannot be measured with that switch. sendrecv 8, sendrecv 1K, broadcast 1K: within 2-5% with DDA on or off, a separate change. reduce_scatter (42-70% slower) is not explained.
+- **Why 1-node latency changed:** real, not noise. RCCL 2.32.3 runs all_reduce (except 8 B), all_gather, reduce_scatter and alltoall through a DDA-IPC path; RCCL 2.30.4 (7.14) logs no such path for all_reduce, all_gather and alltoall. `RCCL_DDA_ENABLE=0` does not restore 7.14 (it is more than 10% slower than both versions at 11 of 21 points), so DDA's share cannot be measured with that switch. sendrecv 8, sendrecv 1K, broadcast 1K: within 2-5% with DDA on or off, a separate change. reduce_scatter (42-70% slower) is not explained.
+- **RVS FP32 (-1.9% at 8 GPUs):** hipBLASLt 1.5.0 picks an FP32 kernel that is 1.8% slower than its own fastest candidate for this shape (measured, §2). Whether 7.14 uses that faster kernel was not traced.
 - **RCCL latency, 2 nodes:** pending: 2-node tests not run yet.
 - **Why 2-node all_reduce differs:** pending: 2-node tests not run yet.
 - **RCCL latency, 2 nodes, 1 GPU/node:** pending: 2-node tests not run yet.
@@ -65,6 +66,8 @@ The FP8 × FP4 and FP4 × FP8 rows test MX GEMMs where B is packed more densely 
 | FP8 x FP4 | f8_r × f4_r | PASS (0.0038 ≤ 0.01) | 2,204.1 | PASS (0.0038 ≤ 0.01) | 2,228.1 | +1.1% |
 | FP4 x FP8 | f4_r × f8_r | PASS (0.0038 ≤ 0.01) | 2,261.2 | PASS (0.0038 ≤ 0.01) | 2,266.5 | +0.2% |
 
+Two 10.2 repeat runs on node6101 (2026-12-01) give MXBF8 2,052.86 and 2,041.12 TFLOPS (1.6–2.2% above the table) and MXFP4 3,278.01 and 3,286.64. So the -2.1% for MXBF8 is the size of the run-to-run spread. All 7 cases pass in both runs.
+
 ## 2. RVS GEMM (hipBLASLt), TFLOPS
 
 Same RVS `gst` settings as §1/§3 of `mi355x-vs-b200.md` (level-5 matrix sizes, 30 s per test, peak of the 3 s samples). FP4, FP6 and FP8 are the MX formats. Both sides on node6101: 10.2 full sweep `sweep_20261130_164338` (11:44–12:51 EST), 7.14 sweep `sweep_20261002_080350`.
@@ -83,9 +86,14 @@ Same RVS `gst` settings as §1/§3 of `mi355x-vs-b200.md` (level-5 matrix sizes,
 
 All 72 points (1–8 GPUs × precisions): median change -0.1%, range -5.4% to +12.5%.
 
+**FP32 is 1.5–1.9% slower on 10.2.** Repeat runs on node6101 (2026-12-01, 10.2 twice and 7.14 once, `logs/node6101/recheck/run_20261201_155251`) give both values again within 0.4% (10.2 N = 8: 1,205.3 and 1,205.4; 7.14 N = 8: 1,228.8).
+- **Measured** (1 GPU, 8192³ FP32, RVS with hipBLASLt log and rocprofv3 trace, plus hipblaslt-bench; `p2_blas/rocm10.2/` in that run dir): RVS runs the hipBLASLt kernel `Cijk_Alik_Bljk_S_B_Bias_HA_S_SAV_UserArgs_MT80x256x32_MI16x16x1_...` (solution index 82381), mean 7.250 ms per call. hipblaslt-bench picks the same kernel and gives 151.70–151.71 TFLOPS.
+- **Measured:** hipblaslt-bench timed all 96 candidate solutions for this shape. The first-ranked one gives 151.95 TFLOPS; the fastest gives 154.64 TFLOPS, 1.8% more.
+- **Deduction:** the FP32 drop comes from the kernel that hipBLASLt 1.5.0 selects. The 7.14 kernel (hipBLASLt 1.4.1) was not traced. Why the heuristic ranks this kernel first is not known.
+
 ## 3. rocHPL FP64 Linpack, TFLOPS
 
-Same rocHPL commit, N, NB (512) and process grids as the ROCm 7.14 run (`rochpl_20261020_204342`, reported in `rochpl-vs-rvs.md`). Each run must pass HPL's residual check. The 10.2 run (`rochpl_20261130_184321`, 13:43–14:11 EST) is on node6101; the 7.14 run is on node6100, and no 7.14 rocHPL run exists on node6101. So each change also contains any node-to-node difference; the -2.9% to -3.7% at 4, 6 and 8 GPUs cannot be assigned to ROCm 10.2 alone (a deduction).
+Same rocHPL commit, N, NB (512) and process grids as the ROCm 7.14 run (`rochpl_20261020_204342`, reported in `rochpl-vs-rvs.md`). Each run must pass HPL's residual check. The 10.2 run (`rochpl_20261130_184321`, 13:43–14:11 EST) is on node6101; the 7.14 run is on node6100, and no 7.14 rocHPL run exists on node6101. So each change also contains any node-to-node difference; the -2.9% to -3.7% at 4, 6 and 8 GPUs cannot be assigned to ROCm 10.2 alone (a deduction). Two 10.2 repeat runs on node6101 (2026-12-01) give 243.9/244.1, 370.0/369.9 and 496.8/496.4 at 4, 6 and 8 GPUs, within 0.2% of the table.
 
 | GPUs | P×Q | N (7.14 / 10.2) | 7.14 | 10.2 | Change | Passed (7.14 / 10.2) |
 |---:|---|---|---:|---:|---:|---|
@@ -172,7 +180,8 @@ Both sides on node6101: 10.2 `lat_1node_20261130_163051` (11:30–11:39 EST), 7.
 **What differs and why:**
 - **Implementation path (5):** RCCL 2.32.3 selects a DDA-IPC path for all_reduce, all_gather and alltoall ("impl selected: algo DDA-IPC": all_reduce 205 of rank 0's 218 calls, the other 13 are 8 B calls on the TREE/LL kernel; all_gather and alltoall 169 calls each, the other 49 are 0-byte calls on a "Direct" path). RCCL 2.30.4 (7.14) prints no such lines. With DDA-IPC each GPU reads the other 7 GPUs' buffers directly in one step, instead of passing data around a ring in 7 steps with a handshake each. This is the likely reason all_gather is 23-34% faster (1K-1M) and alltoall 23% faster at 1K and 9% at 1M: with `RCCL_DDA_ENABLE=0` these points are slower than 7.14 (a deduction from the timing; the path was not profiled).
 - **DDA-IPC is not faster at every size:** all_reduce 1K is 24% slower and all_reduce 1M 18% slower than 7.14, and alltoall 64K is 12% slower (11.7 vs 10.4 µs; with DDA off it is 10.4 µs, the same as 7.14). The logs show which path runs, not why it is slower at these sizes.
-- **reduce_scatter, not explained:** 42-70% slower (1K-1M). There was no debug run for reduce_scatter, so its path is not known. With `RCCL_DDA_ENABLE=0` it is slower still (86-138% slower than 7.14), so the DDA setting also changes its path (a deduction).
+- **reduce_scatter, not explained:** 42-70% slower (1K-1M). A later debug run (node6101, 2026-12-01) shows that RCCL 2.32.3 also runs reduce_scatter on DDA-IPC ("ReduceScatter impl selected: algo DDA-IPC"). 7.14 was not in that run. Why it is slower is not known. With `RCCL_DDA_ENABLE=0` it is slower still (86-138% slower than 7.14).
+- **Forced `NCCL_ALGO=Ring|Tree NCCL_PROTO=LL` (measured, 2026-12-01 debug run):** on 10.2 the setting turns DDA-IPC off for all_reduce, all_gather and reduce_scatter, which then run ring/tree kernels or the Direct path and take up to 3.9 times the default time. That leaving DDA-IPC causes the extra time is a deduction. Details: [`rccl-lat-1node-rocm10.2-why.md` §3](rccl-lat-1node-rocm10.2-why.md#3-forced-nccl_algo-settings).
 - **Fixed cost per call (1), probably:** sendrecv 8 B (15%), sendrecv 1K (25%) and broadcast 1K (32%) are slower. Channels are the same, broadcast uses the same algorithm and protocol, and the change is about the same with DDA on or off (19%, 22%, 39%), so it points to a higher per-call cost in RCCL 2.32.3 or HIP 7.17 (a deduction, not measured directly).
 
 **Notes:** this is not noise: the three default runs in §5.1 agree within 6.5% of their median at every point (7.14: within 4.8%), while the changes above are 9-70%; the 9% (alltoall 1M) is close to that spread. `RCCL_DDA_ENABLE=0` does not restore 7.14: it falls back to a path more than 10% slower than both versions at 11 of 21 points (in all_reduce, all_gather, reduce_scatter, alltoall), so it cannot show how much DDA explains. The table below is from same-day timing runs on node6101, 2026-11-30 14:14-14:20 EST (7.14: `logs/node6101/rocm7.14/rccl/rccl_2node_why1n_default_20261130_191640`; 10.2: `logs/node6101/rocm10.2/rccl/rccl_2node_why1n_default_20261130_191812` and `..._nodda_20261130_191934`). Details and RCCL's choices: [`rccl-lat-1node-rocm10.2-why.md`](rccl-lat-1node-rocm10.2-why.md).

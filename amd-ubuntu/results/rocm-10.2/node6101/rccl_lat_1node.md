@@ -2,7 +2,11 @@
 
 rccl-tests, 1000 iterations + 100 warm-up per size, no data check, NUMA-bound ranks, ROCm 10.2.0 (RCCL 2.32.3), 2026-11-30 11:30–11:39 EST. Time per call in µs (out-of-place). "1 node" columns are XGMI only (no network) for reference; the difference to the 2-node columns is what the network adds (2-node columns: pending, 2-node tests not run yet).
 
-Runs: `logs/node6101/rocm10.2/rccl/lat_1node_20261130_163051` (one run per column, in the order shown: r1, `NCCL_PROTO=LL`, `NCCL_ALGO=Ring NCCL_PROTO=LL`, r2, `NCCL_ALGO=Tree NCCL_PROTO=LL`, r3). This is the only 1-node latency run on ROCm 10.2. There is no second run on another node: node6100 is held back and ran no ROCm 10.2 job. [`../node6100/rccl_lat_1node.md`](../node6100/rccl_lat_1node.md) shows this same node6101 run.
+Runs: `logs/node6101/rocm10.2/rccl/lat_1node_20261130_163051` (one run per column, in the order shown: r1, `NCCL_PROTO=LL`, `NCCL_ALGO=Ring NCCL_PROTO=LL`, r2, `NCCL_ALGO=Tree NCCL_PROTO=LL`, r3). node6100 is held back and ran no ROCm 10.2 job. [`../node6100/rccl_lat_1node.md`](../node6100/rccl_lat_1node.md) shows this same node6101 run. Two repeat runs on node6101 (2026-12-01, `logs/node6101/recheck/run_20261201_155251`) give the same forced-setting times within 3.3% at 64 B–4M.
+
+**Forced settings are slower for all_reduce, all_gather and reduce_scatter.** With `NCCL_ALGO=Ring` or `Tree` (and `NCCL_PROTO=LL`) these take up to 3.9 times the default time (all_reduce 8K: 24.5 µs Tree/LL vs 6.3–6.6 µs default).
+- **Measured** (debug run, node6101, 2026-12-01): with `NCCL_ALGO` set, RCCL does not select its DDA-IPC path. all_reduce runs the RING/LL or TREE/LL kernel, reduce_scatter runs RING/LL (Ring) or RING/SIMPLE (Tree), and all_gather runs the Direct path. With the default setting, all three use DDA-IPC (all_reduce except 8 B).
+- **Deduction:** leaving DDA-IPC causes the extra time. The Ring/LL times match the `RCCL_DDA_ENABLE=0` times within 3% at 8 of 9 compared points. Details: [`../rccl-lat-1node-rocm10.2-why.md`](../rccl-lat-1node-rocm10.2-why.md#3-forced-nccl_algo-settings).
 
 ## sendrecv
 
