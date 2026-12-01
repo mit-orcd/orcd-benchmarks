@@ -21,8 +21,8 @@ No 8 B point changes by more than 20%.
 
 ## 1. RCCL bandwidth, 1 node (8 GPUs)
 
-- Same node, N = 8, all 10 collectives, default settings. 10.1: node6101, `rccl_all_20261027_213232`, 2026-10-27 17:32 EDT ([`rocm-10.1/node6101/rccl.md`](rocm-10.1/node6101/rccl.md)). 10.2: node6101, `rccl_all_20261130_162705`, 2026-11-30 11:27 EST ([`rocm-10.2/node6101/rccl.md`](rocm-10.2/node6101/rccl.md)). **No change larger than noise.**
-- N = 2–8 collective sweep and config sweep, different nodes. 10.1: node6100, `rccl_all_20261027_162340` and `rccl_tests_20261027_164323`, 2026-10-27 12:23 and 12:43 EDT ([`rocm-10.1/node6100/rccl.md`](rocm-10.1/node6100/rccl.md)). 10.2: node6101, `rccl_all_20261130_175253` and `rccl_tests_20261130_181248`, 2026-11-30 12:52 and 13:12 EST ([`rocm-10.2/node6100/rccl.md`](rocm-10.2/node6100/rccl.md); that file is stored under `node6100/` but the runs are on node6101).
+- Same node, N = 8, all 10 collectives, default settings. 10.1: node6101, `rccl_all_20261027_213232`, 2026-10-27 17:32 EDT ([`rocm-10.1/node6101/rccl.md`](../rocm-10.1/node6101/rccl.md)). 10.2: node6101, `rccl_all_20261130_162705`, 2026-11-30 11:27 EST ([`rocm-10.2/node6101/rccl.md`](node6101/rccl.md)). **No change larger than noise.**
+- N = 2–8 collective sweep and config sweep, different nodes. 10.1: node6100, `rccl_all_20261027_162340` and `rccl_tests_20261027_164323`, 2026-10-27 12:23 and 12:43 EDT ([`rocm-10.1/node6100/rccl.md`](../rocm-10.1/node6100/rccl.md)). 10.2: node6101, `rccl_all_20261130_175253` and `rccl_tests_20261130_181248`, 2026-11-30 12:52 and 13:12 EST ([`rocm-10.2/node6100/rccl.md`](node6100/rccl.md); that file is stored under `node6100/` but the runs are on node6101).
 
 Bus bandwidth at the top message size (8 GB), GB/s:
 
@@ -37,11 +37,11 @@ Bus bandwidth at the top message size (8 GB), GB/s:
 
 ## 2. RCCL bandwidth, 2 nodes (16 GPUs)
 
-pending: 2-node tests not run yet. ROCm 10.1 data: [`rocm-10.1/node6100/rccl_2node.md`](rocm-10.1/node6100/rccl_2node.md). ROCm 10.2 placeholder: [`rocm-10.2/node6100/rccl_2node.md`](rocm-10.2/node6100/rccl_2node.md).
+pending: 2-node tests not run yet. ROCm 10.1 data: [`rocm-10.1/node6100/rccl_2node.md`](../rocm-10.1/node6100/rccl_2node.md). ROCm 10.2 placeholder: [`rocm-10.2/node6100/rccl_2node.md`](node6100/rccl_2node.md).
 
 ## 3. RCCL latency, 1 node (8 GPUs)
 
-Same node. 10.1: node6101, `logs/node6101/rocm10.1/rccl/lat_1node_20261027_213705`, 2026-10-27 17:37 EDT ([`rocm-10.1/node6101/rccl_lat_1node.md`](rocm-10.1/node6101/rccl_lat_1node.md)). 10.2: node6101, `logs/node6101/rocm10.2/rccl/lat_1node_20261130_163051`, 2026-11-30 11:30–11:39 EST ([`rocm-10.2/node6101/rccl_lat_1node.md`](rocm-10.2/node6101/rccl_lat_1node.md)). Time per call in µs, out-of-place.
+Same node. 10.1: node6101, `logs/node6101/rocm10.1/rccl/lat_1node_20261027_213705`, 2026-10-27 17:37 EDT ([`rocm-10.1/node6101/rccl_lat_1node.md`](../rocm-10.1/node6101/rccl_lat_1node.md)). 10.2: node6101, `logs/node6101/rocm10.2/rccl/lat_1node_20261130_163051`, 2026-11-30 11:30–11:39 EST ([`rocm-10.2/node6101/rccl_lat_1node.md`](node6101/rccl_lat_1node.md)). Time per call in µs, out-of-place.
 
 ### 3.1 Default setting (median of three default runs)
 
@@ -117,17 +117,17 @@ On 10.1, `NCCL_ALGO=Ring NCCL_PROTO=LL` and `NCCL_ALGO=Tree NCCL_PROTO=LL` give 
 
 ## 4. RCCL latency, 2 nodes (each setting)
 
-pending: 2-node tests not run yet. ROCm 10.1 data: [`rocm-10.1/node6100/rccl_lat.md`](rocm-10.1/node6100/rccl_lat.md). ROCm 10.2 placeholder: [`rocm-10.2/node6100/rccl_lat.md`](rocm-10.2/node6100/rccl_lat.md).
+pending: 2-node tests not run yet. ROCm 10.1 data: [`rocm-10.1/node6100/rccl_lat.md`](../rocm-10.1/node6100/rccl_lat.md). ROCm 10.2 placeholder: [`rocm-10.2/node6100/rccl_lat.md`](node6100/rccl_lat.md).
 
 ## 5. 2-node all_reduce correctness and chosen setting
 
-pending: 2-node tests not run yet. No setting is chosen for ROCm 10.2 yet. ROCm 10.1 data: [`rocm-10.1/node6100/fix_check.md`](rocm-10.1/node6100/fix_check.md). ROCm 10.2 placeholder: [`rocm-10.2/node6100/fix_check.md`](rocm-10.2/node6100/fix_check.md).
+pending: 2-node tests not run yet. No setting is chosen for ROCm 10.2 yet. ROCm 10.1 data: [`rocm-10.1/node6100/fix_check.md`](../rocm-10.1/node6100/fix_check.md). ROCm 10.2 placeholder: [`rocm-10.2/node6100/fix_check.md`](node6100/fix_check.md).
 
 ## 6. "Why" runs
 
 ### 6.1 1 node
 
-Same-day timing with and without `RCCL_DDA_ENABLE=0`, plus debug runs (rank 0, `NCCL_DEBUG=INFO`). 10.1: node6100, `logs/node6100/rocm10.1/rccl/why_1node_20261029_143522`, 2026-10-29 10:35 EDT ([`rocm-10.1/rccl-lat-1node-rocm10.1-why.md`](rocm-10.1/rccl-lat-1node-rocm10.1-why.md)). 10.2: node6101, `logs/node6101/rocm10.2/rccl/why_1node_20261130_191439`, 2026-11-30 14:14–14:20 EST ([`rocm-10.2/rccl-lat-1node-rocm10.2-why.md`](rocm-10.2/rccl-lat-1node-rocm10.2-why.md)). Different nodes. Threshold 10% (8 B: 20%), as for §3.
+Same-day timing with and without `RCCL_DDA_ENABLE=0`, plus debug runs (rank 0, `NCCL_DEBUG=INFO`). 10.1: node6100, `logs/node6100/rocm10.1/rccl/why_1node_20261029_143522`, 2026-10-29 10:35 EDT ([`rocm-10.1/rccl-lat-1node-rocm10.1-why.md`](../rocm-10.1/rccl-lat-1node-rocm10.1-why.md)). 10.2: node6101, `logs/node6101/rocm10.2/rccl/why_1node_20261130_191439`, 2026-11-30 14:14–14:20 EST ([`rocm-10.2/rccl-lat-1node-rocm10.2-why.md`](rccl-lat-1node-rocm10.2-why.md)). Different nodes. Threshold 10% (8 B: 20%), as for §3.
 
 Timing, µs per call:
 
@@ -162,4 +162,4 @@ Channels (112 / 64 / 8), the all_reduce 8 B choice (TREE/LL) and the broadcast c
 
 ### 6.2 2 nodes
 
-pending: 2-node tests not run yet. ROCm 10.1 data: [`rocm-10.1/rccl-lat-2node-rocm10.1-why.md`](rocm-10.1/rccl-lat-2node-rocm10.1-why.md). ROCm 10.2 placeholder: [`rocm-10.2/rccl-lat-2node-rocm10.2-why.md`](rocm-10.2/rccl-lat-2node-rocm10.2-why.md).
+pending: 2-node tests not run yet. ROCm 10.1 data: [`rocm-10.1/rccl-lat-2node-rocm10.1-why.md`](../rocm-10.1/rccl-lat-2node-rocm10.1-why.md). ROCm 10.2 placeholder: [`rocm-10.2/rccl-lat-2node-rocm10.2-why.md`](rccl-lat-2node-rocm10.2-why.md).

@@ -26,7 +26,7 @@ The RVS thresholds are the largest spread per precision from three sources: 10.1
 
 ## 1. hipBLASLt MX GEMM check
 
-`hipblaslt-bench -v`, 1 GPU. Correctness check at 2048³, speed at 8192³, in TFLOPS. 10.1: node6100, 2026-10-27 11:09 EDT (`logs/node6100/rocm10.1/mx/mx_20261027_150934`). 10.2: node6101, 2026-11-30 11:40–11:43 EST (`logs/node6101/rocm10.2/mx/mx_20261130_164012`). Data: [`rocm-10.1/node6100/mx_check.csv`](rocm-10.1/node6100/mx_check.csv), [`rocm-10.2/node6101/mx_check.csv`](rocm-10.2/node6101/mx_check.csv).
+`hipblaslt-bench -v`, 1 GPU. Correctness check at 2048³, speed at 8192³, in TFLOPS. 10.1: node6100, 2026-10-27 11:09 EDT (`logs/node6100/rocm10.1/mx/mx_20261027_150934`). 10.2: node6101, 2026-11-30 11:40–11:43 EST (`logs/node6101/rocm10.2/mx/mx_20261130_164012`). Data: [`rocm-10.1/node6100/mx_check.csv`](../rocm-10.1/node6100/mx_check.csv), [`rocm-10.2/node6101/mx_check.csv`](node6101/mx_check.csv).
 
 **Correctness: no change.** All 7 cases pass on both versions, with the same error values.
 
@@ -43,8 +43,8 @@ The RVS thresholds are the largest spread per precision from three sources: 10.1
 
 RVS `gst` (hipBLASLt), level-5 sizes, 30 s per test, peak of the 3 s samples, aggregate TFLOPS.
 
-- 10.1: node6101 N = 1 and 8, `sweep_20261027_210929`, 2026-10-27 17:09 EDT ([`rocm-10.1/node6101/rvs_tflops.md`](rocm-10.1/node6101/rvs_tflops.md)). node6100 N = 1–8, `sweep_20261027_151258`, 2026-10-27 11:12 EDT ([`rocm-10.1/node6100/rvs_tflops.md`](rocm-10.1/node6100/rvs_tflops.md)).
-- 10.2: node6101 N = 1–8, `sweep_20261130_164338`, 2026-11-30 11:44–12:51 EST ([`rocm-10.2/node6100/rvs_tflops.md`](rocm-10.2/node6100/rvs_tflops.md); that file is stored under `node6100/` but the run is on node6101). A second, short run on node6101 (N = 1 and 8, `sweep_20261130_160933`, 11:09–11:26 EST, [`rocm-10.2/node6101/rvs_tflops.md`](rocm-10.2/node6101/rvs_tflops.md)) is used as the 10.2 repeat.
+- 10.1: node6101 N = 1 and 8, `sweep_20261027_210929`, 2026-10-27 17:09 EDT ([`rocm-10.1/node6101/rvs_tflops.md`](../rocm-10.1/node6101/rvs_tflops.md)). node6100 N = 1–8, `sweep_20261027_151258`, 2026-10-27 11:12 EDT ([`rocm-10.1/node6100/rvs_tflops.md`](../rocm-10.1/node6100/rvs_tflops.md)).
+- 10.2: node6101 N = 1–8, `sweep_20261130_164338`, 2026-11-30 11:44–12:51 EST ([`rocm-10.2/node6100/rvs_tflops.md`](node6100/rvs_tflops.md); that file is stored under `node6100/` but the run is on node6101). A second, short run on node6101 (N = 1 and 8, `sweep_20261130_160933`, 11:09–11:26 EST, [`rocm-10.2/node6101/rvs_tflops.md`](node6101/rvs_tflops.md)) is used as the 10.2 repeat.
 
 Only FP32 changes by more than its noise. It is slower at every GPU count.
 
@@ -72,7 +72,7 @@ No change larger than noise (threshold 2.6%).
 
 ## 4. rocHPL
 
-Same rocHPL commit (d76d0c3), N, NB = 512 and process grids. Value = faster of 2 runs at the same N, in TFLOPS. Every run passes HPL's residual check on both versions (no correctness change). 10.1: node6100, 2026-10-27 from 13:24 EDT (`logs/node6100/rocm10.1/rochpl/rochpl_20261027_172455`). 10.2: node6101, 2026-11-30 13:43–14:11 EST (`logs/node6101/rocm10.2/rochpl/rochpl_20261130_184321`). Data: [`rocm-10.1/node6100/rochpl.csv`](rocm-10.1/node6100/rochpl.csv), [`rocm-10.2/node6101/rochpl.csv`](rocm-10.2/node6101/rochpl.csv).
+Same rocHPL commit (d76d0c3), N, NB = 512 and process grids. Value = faster of 2 runs at the same N, in TFLOPS. Every run passes HPL's residual check on both versions (no correctness change). 10.1: node6100, 2026-10-27 from 13:24 EDT (`logs/node6100/rocm10.1/rochpl/rochpl_20261027_172455`). 10.2: node6101, 2026-11-30 13:43–14:11 EST (`logs/node6101/rocm10.2/rochpl/rochpl_20261130_184321`). Data: [`rocm-10.1/node6100/rochpl.csv`](../rocm-10.1/node6100/rochpl.csv), [`rocm-10.2/node6101/rochpl.csv`](node6101/rochpl.csv).
 
 ### 4.1 1–8 GPUs
 

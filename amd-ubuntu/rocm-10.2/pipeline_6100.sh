@@ -112,7 +112,8 @@ Do this:
 5. Relative links must resolve from results/rocm-10.2/ (ROCm 7.14 files are in ../, scripts in
    ../../rocm-10.2/, B200 files in ../../../b200-nodes/ etc.). Check with:
    python3 common/fix_md_links.py results/rocm-10.2
-6. Only create or change files under results/rocm-10.2/.
+6. Only create or change files under results/rocm-10.2/. Do not touch the 10.2-vs-10.1 difference files
+   results/rocm-10.2/rocm10.2-vs-rocm10.1-*.md (rules 1-3 do not apply to them).
 At the end, print a list of the files you changed and one line per file on what you fixed.
 $NOTE
 $STYLE
@@ -126,13 +127,13 @@ tests and settings on both versions), library versions in results/rocm-10.1/node
 results/rocm-10.2/node6100/versions.txt, run logs in logs/node610[01]/rocm10.1/ and logs/node610[01]/rocm10.2/.
 
 Write exactly these three files, which only say what differs between ROCm 10.2 and ROCm 10.1 on MI355X:
-- results/rocm10.2-vs-rocm10.1-summary.md: versions that changed (ROCm, HIP, hipBLASLt, RCCL, rocBLAS,
+- results/rocm-10.2/rocm10.2-vs-rocm10.1-summary.md: versions that changed (ROCm, HIP, hipBLASLt, RCCL, rocBLAS,
   compiler), then a short list of what got faster, what got slower, what got fixed or broken (correctness,
   failures, settings needed), each with its size in % and a link to the detail file; one line listing the
   test groups with no change beyond noise.
-- results/rocm10.2-vs-rocm10.1-compute.md: hipBLASLt MX GEMM check, RVS GEMM throughput per precision
+- results/rocm-10.2/rocm10.2-vs-rocm10.1-compute.md: hipBLASLt MX GEMM check, RVS GEMM throughput per precision
   (N = 1 and N = 8; node6100 and node6101), FP4 one-process-per-GPU test, rocHPL 1-8 GPUs and 16 GPUs.
-- results/rocm10.2-vs-rocm10.1-interconnect.md: RCCL bandwidth 1 node and 2 nodes, RCCL latency 1 node and
+- results/rocm-10.2/rocm10.2-vs-rocm10.1-interconnect.md: RCCL bandwidth 1 node and 2 nodes, RCCL latency 1 node and
   2 nodes (each setting), 2-node all_reduce correctness and the chosen setting, and the "why" runs.
 Rules:
 - Tables: test | ROCm 10.1 | ROCm 10.2 | change (%). Only rows whose change is larger than run-to-run
@@ -141,8 +142,8 @@ Rules:
 - For each difference, give the cause only if the files show it (version change, debug logs with the
   chosen algorithm/protocol, failures); otherwise say the cause is not known from these runs.
 - Do not repeat results that did not change, except the one-line list in the summary.
-- Links relative to results/ (e.g. rocm-10.2/mi355x-rocm10.2-vs-b200.md). Check with
-  python3 common/fix_md_links.py results/rocm10.2-vs-rocm10.1-summary.md (and the other two).
+- Links relative to results/rocm-10.2/ (e.g. mi355x-rocm10.2-vs-b200.md, ../rocm-10.1/...). Check with
+  python3 common/fix_md_links.py results/rocm-10.2/rocm10.2-vs-rocm10.1-summary.md (and the other two).
 - Compare the same node: the 1-node tests of both versions ran on node6100 (10.1 and 10.2), and RVS
   N = 1 and 8 and RCCL 1-node bandwidth and latency also on node6101 for both versions. Use node6100 for
   every 1-node row; add node6101 rows where both versions have node6101 data. Use the node6100-vs-node6101
@@ -178,12 +179,12 @@ claude_step() {  # $1 = A|B  $2 = file or dir: done when an md file there change
   return 1
 }
 claude_step A "$A/results/rocm-10.2"; say "step A result $?"
-claude_step B "$A/results/rocm10.2-vs-rocm10.1-summary.md"; say "step B result $?"
+claude_step B "$A/results/rocm-10.2/rocm10.2-vs-rocm10.1-summary.md"; say "step B result $?"
 
 # ---- 6. links again ---------------------------------------------------------------------------------
-python3 "$A/common/fix_md_links.py" "$A/results/rocm-10.2" "$A"/results/rocm10.2-vs-rocm10.1-*.md > "$D/links2.log" 2>&1
+python3 "$A/common/fix_md_links.py" "$A/results/rocm-10.2" "$A"/results/rocm-10.2/rocm10.2-vs-rocm10.1-*.md > "$D/links2.log" 2>&1
 say "links: $(tail -n +1 "$D/links2.log" | grep -c unresolved) unresolved (see logs/rocm10.2-pipeline/links2.log)"
-grep -rln "10\.1" "$A/results/rocm-10.2" --include=*.md > "$D/mentions-10.1.txt" 2>/dev/null
+grep -rln "10\.1" "$A/results/rocm-10.2" --include=*.md --exclude="rocm10.2-vs-rocm10.1-*" > "$D/mentions-10.1.txt" 2>/dev/null
 say "10.2 md files that still contain '10.1': $(wc -l < "$D/mentions-10.1.txt")"
 touch "$D/DONE_$MODE"
 say "pipeline DONE, MODE=$MODE (not pushed)"
