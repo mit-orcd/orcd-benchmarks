@@ -18,7 +18,7 @@ node6100: Rocky Linux 8.10 container `node6100-c1` on the node6100 host, Slurm j
 
 Change = (node6100 − node6101) / node6101 for throughput, and (node6101 − node6100) / node6101 for time. Negative = Rocky 8 worse, positive = Rocky 8 better.
 
-Noise level of a row = run-to-run spread + 2%, at least 2%. The spread is |r1 − r2| / mean of the two ROCm 10.2 runs of the same test on node6101 (2026-12-01): `results/rocm-10.2/recheck/recheck_data.csv`, columns `10.2 r1` and `10.2 r2`. Verdict: "same within noise" when |change| is not larger than the noise level; otherwise "better" (change positive, Rocky 8 better) or "worse" (change negative, Rocky 8 worse).
+Noise level of a row = run-to-run spread + 2%, at least 2%. The spread is |r1 − r2| / mean of the two ROCm 10.2 runs of the same test on node6101 (2026-12-01): `results/rocm-10.2/recheck/recheck_data.csv`, columns `10.2 r1` and `10.2 r2`. Verdict: "same within noise" when |change| is not larger than the noise level; otherwise "better" (change positive, Rocky 8 better) or "worse" (change negative, Rocky 8 worse). $\color{red}{\textbf{better}}$ or $\color{red}{\textbf{worse}}$ in red: |change| > 10%. (Red text renders on GitHub; other viewers show the `$\color{red}...$` code.)
 
 Where a row has no recheck data (marked `*` in the tables), the noise level is 2% + the largest spread of the same benchmark in the recheck file:
 
@@ -124,7 +124,7 @@ node6100: 2026-12-01 16:46-17:56 EST. node6101: sweep `logs/node6101/rocm10.2/rv
 | bf16, N=4 | 6,783.9 | 6,507.6 | +4.2% | 2.5% * | **better** |
 | fp32, N=4 | 604.9 | 602.3 | +0.4% | 2.1% | same within noise |
 | fp64, N=4 | 308.8 | 307.9 | +0.3% | 2.5% * | same within noise |
-| fp4, N=5 | 12,937.2 | 15,201.5 | -14.9% | 2.5% * | **worse** |
+| fp4, N=5 | 12,937.2 | 15,201.5 | -14.9% | 2.5% * | $\color{red}{\textbf{worse}}$ |
 | fp6, N=5 | 6,206.8 | 6,196.9 | +0.2% | 2.5% * | same within noise |
 | bf6, N=5 | 6,204.8 | 6,196.0 | +0.1% | 2.5% * | same within noise |
 | fp8, N=5 | 18,887.9 | 18,417.9 | +2.6% | 2.5% * | **better** |
@@ -151,7 +151,7 @@ node6100: 2026-12-01 16:46-17:56 EST. node6101: sweep `logs/node6101/rocm10.2/rv
 | bf16, N=7 | 11,930.5 | 11,533.3 | +3.4% | 2.5% * | **better** |
 | fp32, N=7 | 1,056.5 | 1,055.1 | +0.1% | 2.0% | same within noise |
 | fp64, N=7 | 540.1 | 539.6 | +0.1% | 2.5% * | same within noise |
-| fp4, N=8 | 15,239.0 | 17,620.8 | -13.5% | 2.5% * | **worse** |
+| fp4, N=8 | 15,239.0 | 17,620.8 | -13.5% | 2.5% * | $\color{red}{\textbf{worse}}$ |
 | fp6, N=8 | 9,927.9 | 9,845.7 | +0.8% | 2.5% * | same within noise |
 | bf6, N=8 | 9,922.3 | 9,914.3 | +0.1% | 2.5% * | same within noise |
 | fp8, N=8 | 30,082.5 | 29,504.4 | +2.0% | 2.5% * | same within noise |
@@ -409,13 +409,13 @@ Forced settings (`NCCL_PROTO=LL`, `NCCL_ALGO=Ring NCCL_PROTO=LL`, `NCCL_ALGO=Tre
 | alltoall 64K, LL | 12.2 | 11.8 | -3.4% | 2.0% | **worse** |
 | alltoall 1M, LL | 13.4 | 12.8 | -4.7% | 2.0% | **worse** |
 | alltoall 4M, LL | 21.8 | 20.8 | -4.8% | 2.5% | **worse** |
-| sendrecv 8, Ring/LL | 18.2 | 7.2 | -152.8% | 2.0% | **worse** |
-| sendrecv 64, Ring/LL | 7.3 | 8.2 | +11.0% | 3.3% | **better** |
+| sendrecv 8, Ring/LL | 18.2 | 7.2 | -152.8% | 2.0% | $\color{red}{\textbf{worse}}$ |
+| sendrecv 64, Ring/LL | 7.3 | 8.2 | +11.0% | 3.3% | $\color{red}{\textbf{better}}$ |
 | sendrecv 1K, Ring/LL | 7.6 | 8.1 | +6.2% | 4.5% | **better** |
-| sendrecv 8K, Ring/LL | 20.9 | 9.8 | -113.3% | 3.0% | **worse** |
-| sendrecv 64K, Ring/LL | 24.9 | 14.0 | -77.9% | 2.0% | **worse** |
-| sendrecv 1M, Ring/LL | 63.3 | 29.8 | -112.4% | 2.0% | **worse** |
-| sendrecv 4M, Ring/LL | 192.0 | 91.3 | -110.3% | 2.0% | **worse** |
+| sendrecv 8K, Ring/LL | 20.9 | 9.8 | -113.3% | 3.0% | $\color{red}{\textbf{worse}}$ |
+| sendrecv 64K, Ring/LL | 24.9 | 14.0 | -77.9% | 2.0% | $\color{red}{\textbf{worse}}$ |
+| sendrecv 1M, Ring/LL | 63.3 | 29.8 | -112.4% | 2.0% | $\color{red}{\textbf{worse}}$ |
+| sendrecv 4M, Ring/LL | 192.0 | 91.3 | -110.3% | 2.0% | $\color{red}{\textbf{worse}}$ |
 | all_reduce 8, Ring/LL | 14.3 | 14.1 | -1.4% | 2.7% | same within noise |
 | all_reduce 64, Ring/LL | 16.5 | 16.5 | +0.0% | 3.8% | same within noise |
 | all_reduce 1K, Ring/LL | 22.2 | 21.5 | -3.3% | 2.5% | **worse** |
@@ -476,7 +476,7 @@ Forced settings (`NCCL_PROTO=LL`, `NCCL_ALGO=Ring NCCL_PROTO=LL`, `NCCL_ALGO=Tre
 | broadcast 64K, Tree/LL | 27.0 | 26.4 | -2.3% | 2.4% | same within noise |
 | broadcast 1M, Tree/LL | 39.6 | 39.0 | -1.5% | 2.3% | same within noise |
 | broadcast 4M, Tree/LL | 67.3 | 65.9 | -2.1% | 2.2% | same within noise |
-| alltoall 1K, Tree/LL | 6.0 | 5.4 | -11.1% | 3.8% | **worse** |
+| alltoall 1K, Tree/LL | 6.0 | 5.4 | -11.1% | 3.8% | $\color{red}{\textbf{worse}}$ |
 | alltoall 8K, Tree/LL | 7.0 | 6.7 | -4.5% | 2.0% | **worse** |
 | alltoall 64K, Tree/LL | 12.1 | 11.6 | -4.3% | 2.0% | **worse** |
 | alltoall 1M, Tree/LL | 13.2 | 12.8 | -3.1% | 2.8% | **worse** |
@@ -560,7 +560,7 @@ Default:
 | all_reduce 64, RCCL_DDA_ENABLE=0 | 15.28 | 15.23 | -0.3% | 7.8% * | same within noise |
 | all_reduce 1K, RCCL_DDA_ENABLE=0 | 16.95 | 16.72 | -1.4% | 7.8% * | same within noise |
 | all_reduce 8K, RCCL_DDA_ENABLE=0 | 25.23 | 24.31 | -3.8% | 7.8% * | same within noise |
-| all_reduce 64K, RCCL_DDA_ENABLE=0 | 26.84 | 23.93 | -12.2% | 7.8% * | **worse** |
+| all_reduce 64K, RCCL_DDA_ENABLE=0 | 26.84 | 23.93 | -12.2% | 7.8% * | $\color{red}{\textbf{worse}}$ |
 | all_reduce 1M, RCCL_DDA_ENABLE=0 | 37.11 | 35.53 | -4.4% | 7.8% * | same within noise |
 | all_reduce 4M, RCCL_DDA_ENABLE=0 | 66.85 | 63.92 | -4.6% | 7.8% * | same within noise |
 | all_gather 1K, RCCL_DDA_ENABLE=0 | 8.92 | 8.83 | -1.0% | 7.8% * | same within noise |
