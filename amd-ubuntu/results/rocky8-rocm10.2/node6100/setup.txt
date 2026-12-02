@@ -8,17 +8,17 @@ nproc=256
 cpuset=0-255
 cpu.max=max 100000
 memory.max=max
-cgroup=0::/system.slice/slurmstepd.scope/job_31240088/step_batch/user/task_0 
-slurm=job 31240088 cpus_on_node=256 mem= gres=0,1,2,3,4,5,6,7
+cgroup=0::/system.slice/slurmstepd.scope/job_31361666/step_batch/user/task_0 
+slurm=job 31361666 cpus_on_node=256 mem= gres=0,1,2,3,4,5,6,7
 net=lo               UNKNOWN        127.0.0.1/8 ::1/128  mv0@if2          UP             10.1.61.64/16 fe80::d0cd:5cff:feae:ba05/64  
 --- numactl -H
 available: 2 nodes (0-1)
 node 0 cpus: 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 128 129 130 131 132 133 134 135 136 137 138 139 140 141 142 143 144 145 146 147 148 149 150 151 152 153 154 155 156 157 158 159 160 161 162 163 164 165 166 167 168 169 170 171 172 173 174 175 176 177 178 179 180 181 182 183 184 185 186 187 188 189 190 191
 node 0 size: 1160439 MB
-node 0 free: 1101206 MB
+node 0 free: 1101930 MB
 node 1 cpus: 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104 105 106 107 108 109 110 111 112 113 114 115 116 117 118 119 120 121 122 123 124 125 126 127 192 193 194 195 196 197 198 199 200 201 202 203 204 205 206 207 208 209 210 211 212 213 214 215 216 217 218 219 220 221 222 223 224 225 226 227 228 229 230 231 232 233 234 235 236 237 238 239 240 241 242 243 244 245 246 247 248 249 250 251 252 253 254 255
 node 1 size: 1161080 MB
-node 1 free: 1102450 MB
+node 1 free: 1102447 MB
 node distances:
 node   0   1 
   0:  10  32 
@@ -162,7 +162,7 @@ GPU: 0
 --- amd-smi metric power/clock (first GPU)
 GPU: 0
     POWER:
-        SOCKET_POWER: 257 W
+        SOCKET_POWER: 258 W
         GFX_VOLTAGE: N/A
         SOC_VOLTAGE: N/A
         MEM_VOLTAGE: N/A
@@ -170,49 +170,49 @@ GPU: 0
         UBB_POWER: N/A
     CLOCK:
         GFX_0:
-            CLK: 158 MHz
+            CLK: 163 MHz
             MIN_CLK: 500 MHz
             MAX_CLK: 2400 MHz
             CLK_LOCKED: DISABLED
             DEEP_SLEEP: ENABLED
         GFX_1:
-            CLK: 158 MHz
+            CLK: 163 MHz
             MIN_CLK: 500 MHz
             MAX_CLK: 2400 MHz
             CLK_LOCKED: DISABLED
             DEEP_SLEEP: ENABLED
         GFX_2:
-            CLK: 189 MHz
+            CLK: 190 MHz
             MIN_CLK: 500 MHz
             MAX_CLK: 2400 MHz
             CLK_LOCKED: DISABLED
             DEEP_SLEEP: ENABLED
         GFX_3:
-            CLK: 189 MHz
+            CLK: 190 MHz
             MIN_CLK: 500 MHz
             MAX_CLK: 2400 MHz
             CLK_LOCKED: DISABLED
             DEEP_SLEEP: ENABLED
         GFX_4:
-            CLK: 157 MHz
+            CLK: 161 MHz
             MIN_CLK: 500 MHz
             MAX_CLK: 2400 MHz
             CLK_LOCKED: DISABLED
             DEEP_SLEEP: ENABLED
         GFX_5:
-            CLK: 159 MHz
+            CLK: 163 MHz
             MIN_CLK: 500 MHz
             MAX_CLK: 2400 MHz
             CLK_LOCKED: DISABLED
             DEEP_SLEEP: ENABLED
         GFX_6:
-            CLK: 157 MHz
+            CLK: 162 MHz
             MIN_CLK: 500 MHz
             MAX_CLK: 2400 MHz
             CLK_LOCKED: DISABLED
             DEEP_SLEEP: ENABLED
         GFX_7:
-            CLK: 158 MHz
+            CLK: 163 MHz
             MIN_CLK: 500 MHz
             MAX_CLK: 2400 MHz
             CLK_LOCKED: DISABLED
@@ -266,29 +266,29 @@ GPU: 5
 LINK METRIC TABLE:
        bdf           bit_rate  max_bandwidth  link_type  GPU0         GPU1         GPU2         GPU3         GPU4         GPU5         GPU6         GPU7
 GPU0   0000:0b:00.0  38 Gb/s   608 Gb/s       XGMI
- Read                                                    N/A          17.51 MB     17.51 MB     35.01 MB     34.84 MB     35.03 MB     17.50 MB     17.51 MB
- Write                                                   N/A          17.50 MB     17.51 MB     17.51 MB     17.44 MB     17.50 MB     17.51 MB     17.51 MB
+ Read                                                    N/A          50.32 TB     34.39 TB     25.92 TB     14.14 TB     19.99 TB     13.85 TB     3.522 TB
+ Write                                                   N/A          67.27 TB     47.11 TB     17.02 TB     8.724 TB     10.81 TB     7.883 TB     3.066 TB
 GPU1   0000:3c:00.0  38 Gb/s   608 Gb/s       XGMI
- Read                                                    0.000 B      N/A          17.52 MB     17.51 MB     35.02 MB     34.79 MB     17.52 MB     17.51 MB
- Write                                                   17.51 MB     N/A          17.51 MB     17.51 MB     17.52 MB     17.40 MB     17.52 MB     17.51 MB
+ Read                                                    67.21 TB     N/A          37.38 TB     21.30 TB     22.76 TB     7.714 TB     13.08 TB     3.773 TB
+ Write                                                   50.32 TB     N/A          55.12 TB     30.97 TB     13.74 TB     12.00 TB     8.394 TB     3.399 TB
 GPU2   0000:a7:00.0  38 Gb/s   608 Gb/s       XGMI
- Read                                                    0.000 B      0.000 B      N/A          35.00 MB     17.51 MB     17.52 MB     34.90 MB     17.52 MB
- Write                                                   17.51 MB     17.52 MB     N/A          17.50 MB     17.52 MB     17.52 MB     17.44 MB     17.51 MB
+ Read                                                    47.22 TB     55.15 TB     N/A          28.93 TB     19.12 TB     3.407 TB     3.234 TB     3.055 TB
+ Write                                                   34.44 TB     37.41 TB     N/A          45.90 TB     33.39 TB     3.431 TB     3.210 TB     3.049 TB
 GPU3   0000:db:00.0  38 Gb/s   608 Gb/s       XGMI
- Read                                                    0.000 B      0.000 B      0.000 B      N/A          17.51 MB     17.52 MB     35.03 MB     17.44 MB
- Write                                                   17.50 MB     17.51 MB     17.50 MB     N/A          17.52 MB     17.52 MB     17.52 MB     17.45 MB
+ Read                                                    17.02 TB     30.97 TB     45.89 TB     N/A          21.38 TB     18.54 TB     3.196 TB     3.054 TB
+ Write                                                   25.92 TB     21.30 TB     28.93 TB     N/A          37.94 TB     19.30 TB     3.177 TB     3.055 TB
 GPU4   0001:0c:00.0  38 Gb/s   608 Gb/s       XGMI
- Read                                                    0.000 B      0.000 B      0.000 B      0.000 B      N/A          17.51 MB     17.51 MB     0.000 B
- Write                                                   17.42 MB     17.51 MB     17.51 MB     17.51 MB     N/A          17.50 MB     17.52 MB     17.52 MB
+ Read                                                    8.724 TB     13.74 TB     33.39 TB     37.96 TB     N/A          16.24 TB     8.542 TB     3.078 TB
+ Write                                                   14.05 TB     22.76 TB     19.15 TB     21.39 TB     N/A          27.48 TB     13.61 TB     3.074 TB
 GPU5   0001:3c:00.0  38 Gb/s   608 Gb/s       XGMI
- Read                                                    0.000 B      0.000 B      0.000 B      0.000 B      0.000 B      N/A          35.04 MB     17.51 MB
- Write                                                   17.51 MB     17.39 MB     17.52 MB     17.52 MB     17.51 MB     N/A          17.51 MB     17.52 MB
+ Read                                                    10.81 TB     12.00 TB     3.432 TB     19.30 TB     27.59 TB     N/A          9.810 TB     3.375 TB
+ Write                                                   19.99 TB     7.692 TB     3.407 TB     18.55 TB     16.20 TB     N/A          16.14 TB     3.778 TB
 GPU6   0001:a5:00.0  38 Gb/s   608 Gb/s       XGMI
- Read                                                    0.000 B      0.000 B      0.000 B      0.000 B      0.000 B      0.000 B      N/A          17.52 MB
- Write                                                   17.50 MB     17.52 MB     17.45 MB     17.51 MB     17.51 MB     17.52 MB     N/A          17.51 MB
+ Read                                                    7.883 TB     8.393 TB     3.210 TB     3.177 TB     13.66 TB     16.16 TB     N/A          3.953 TB
+ Write                                                   13.84 TB     13.08 TB     3.232 TB     3.196 TB     8.567 TB     9.831 TB     N/A          4.383 TB
 GPU7   0001:db:00.0  38 Gb/s   608 Gb/s       XGMI
- Read                                                    0.000 B      0.000 B      0.000 B      0.000 B      0.000 B      0.000 B      0.000 B      N/A
- Write                                                   17.51 MB     17.51 MB     17.52 MB     17.44 MB     17.51 MB     17.51 MB     17.52 MB     N/A
+ Read                                                    3.067 TB     3.399 TB     3.045 TB     3.055 TB     3.074 TB     3.809 TB     4.422 TB     N/A
+ Write                                                   3.522 TB     3.773 TB     3.055 TB     3.054 TB     3.081 TB     3.397 TB     3.941 TB     N/A
 
 GPU LINK PORT STATUS:
        bdf           port_num            

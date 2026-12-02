@@ -20,7 +20,8 @@ export REF_ROOT=/orcd/data/orcd/022/benchmarks/amd-benchmarks/amd-cloud   # amd-
 export HOSTNAME_RAW=$(hostname -s)
 # In Slurm node6100 is "node6100-c1": paths and labels use node6100, MPI hosts use the real name.
 export HOSTNAME_S=${HOSTNAME_RAW%-c1}
-export INBAND_HOST=$HOSTNAME_RAW.inband
+# MPI_LOCAL_HOST=localhost (Rocky 8 Slurm container): 1-node mpirun starts ranks locally, no ssh
+export INBAND_HOST=${MPI_LOCAL_HOST:-$HOSTNAME_RAW.inband}
 # RESULTS_SUBDIR separates runs of the same part with different images (atom/run_kimi_all.sh)
 # or a different ROCm stack (ROCM_STACK=7.14 -> results/<node>/rocm7.14/).
 [[ $ROCM_STACK == 7.14 && -z ${RESULTS_SUBDIR:-} ]] && export RESULTS_SUBDIR=rocm7.14

@@ -38,6 +38,7 @@ SUM=$OUT/rccl_summary.txt
 [[ -d $BIN ]] || { echo "ERROR: no MPI rccl-tests at $BIN (amd-software/setup/build-rccl-tests.sh)" >&2; exit 1; }
 assert_gpus_idle
 for h in "${HOSTS[@]}"; do
+  [[ $h == localhost ]] && continue   # local 1-node run (MPI_LOCAL_HOST=localhost): no ssh
   ssh -o BatchMode=yes -o ConnectTimeout=10 "$h" true || { echo "ERROR: cannot ssh to $h" >&2; exit 1; }
   b=$(ssh -o BatchMode=yes "$h" "rocm-smi --showuse 2>/dev/null | awk '/GPU use/ {print \$NF}' | grep -cv '^0\$'")
   [[ "${b:-0}" -eq 0 ]] || echo "WARNING: $b GPU(s) busy on $h"
