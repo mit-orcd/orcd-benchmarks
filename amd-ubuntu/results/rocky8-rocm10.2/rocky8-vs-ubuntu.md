@@ -181,7 +181,29 @@ The node6100 script summary shows 0 because of a parser error (field shift from 
 - One process per GPU: per GPU 4,034.4-4,174.4 TFLOP/s on node6100, 3,901.5-4,083.3 on node6101.
 - **One process for 8 GPUs differs (-3.6%).** The same run varies more than that between two runs on one node (node6100: 15,239.0 and 18,465; node6101: 17,620.8 and 19,155). Deduction: run-to-run variation of the single-process FP4 run, not a Rocky 8 effect.
 
-## 4. RCCL bandwidth, 1 node
+## 4. rocHPL FP64
+
+1 node, NB = 512, 75% of GPU memory, same N and P x Q on both nodes. node6100: 2026-12-02 13:26-13:53 EST, `rochpl_20261202_182630`. node6101: 2026-11-30 13:43 EST, `rochpl_20261130_184321`. All runs passed the residual check on both nodes.
+
+| test | node6100 (Rocky 8), TFLOP/s | node6101 (Ubuntu), TFLOP/s | change | noise level | verdict |
+|---|---:|---:|---:|---:|---|
+| 1 GPU | 62.2 | 60.9 | +2.13% | 2.1% * | **better** |
+| 2 GPUs | 128.5 | 123.3 | +4.2% | 2.1% * | **better** |
+| 3 GPUs | 195.2 | 187.2 | +4.3% | 2.1% * | **better** |
+| 4 GPUs | 253.5 | 243.9 | +3.9% | 2.1% | **better** |
+| 5 GPUs | 328.3 | 315.3 | +4.1% | 2.1% * | **better** |
+| 6 GPUs | 385.5 | 370.3 | +4.1% | 2.0% | **better** |
+| 7 GPUs | 460.8 | 443.2 | +4.0% | 2.1% * | **better** |
+| 8 GPUs | 512.0 | 496.4 | +3.1% | 2.1% | **better** |
+
+What the setup and logs show:
+
+- node6100 is 2.1-4.3% faster at every GPU count (8 GPUs: 129.10 vs 133.16 s).
+- node6101 is stable: the two recheck runs give 243.9 / 244.1 (4 GPUs), 370.0 / 369.9 (6 GPUs) and 496.8 / 496.4 (8 GPUs).
+- The FP64 GEMM rate is the same on both nodes: RVS fp64 differs by 0.4% at most (section 2). Deduction: the faster GEMM is not the cause.
+- Same: rocBLAS 5.8.0, rocHPL source d76d0c3, `UCX_TLS=self,sm,rocm`, N and P x Q. Different: the rocHPL, Open MPI and UCX builds (Rocky 8 builds with gcc 12.2.0), the OS, and the free host memory seen at the node6101 snapshot one day later. Which of these causes the 2-4% is not known.
+
+## 5. RCCL bandwidth, 1 node
 
 Bus bandwidth at the largest size, GB/s. Both nodes use the single-process rccl-tests (8 GPUs in one process, no MPI) and the same librccl file. node6100: 2026-12-01 17:56-18:49 EST. node6101: runs `rccl_all_20261130_175253` and `rccl_tests_20261130_181248` (2026-11-30, 12:52-13:42 EST). For all_gather and all_reduce the value of the later run is used on both nodes.
 
@@ -324,7 +346,7 @@ Config sweep (all_gather, all_reduce):
 - All 126 rows are the same within noise. The largest change is -2.9% (default, gather N = 5) and +4.4% (configs, all_gather `proto_simple` N = 3).
 - These runs use no MPI and no network, so the container network and the MPI build do not enter them.
 
-## 5. RCCL latency, 1 node
+## 6. RCCL latency, 1 node
 
 8 MPI ranks on one node, 1000 iterations + 100 warm-up per size, µs per call, out-of-place. node6100: 2026-12-02 13:53-13:58 EST, `logs/node6100/rocky8-rocm10.2/rccl/lat_1node_20261202_185351`. node6101: 2026-11-30 11:30-11:39 EST, `logs/node6101/rocm10.2/rccl/lat_1node_20261130_163051`. Default = mean of 3 default runs on each node. Forced settings: one run each.
 
@@ -484,15 +506,15 @@ Forced settings (`NCCL_PROTO=LL`, `NCCL_ALGO=Ring NCCL_PROTO=LL`, `NCCL_ALGO=Tre
 
 What the setup and logs show for the rows that differ:
 
-- **Default (18 rows, node6100 slower by 2.6-6.4%).** The rows are in sendrecv (64K-4M), all_reduce (1M, 4M), all_gather (64K, 4M), reduce_scatter (all sizes), broadcast (64 B, 1K) and alltoall (8K-4M). Measured: both nodes load the same librccl file, use the same RCCL path (DDA-IPC for all_reduce, all_gather and alltoall, section 6) and the same transport inside the node (P2P/IPC). Measured differences: the MPI launch (`localhost` vs `node6101.inband`), the Open MPI and rccl-tests builds, and the RCCL network plugin (Socket with no IB device in the container, IB-CAST with 8 ionic HCAs on node6101). Deduction: the network plugin carries no data in a 1-node run, but it is part of the set-up. The three default runs on node6100 also vary more (up to 2.9 µs at sendrecv 4M, node6101 up to 0.8 µs). Which of these differences causes the 3-6% is not known.
+- **Default (18 rows, node6100 slower by 2.6-6.4%).** The rows are in sendrecv (64K-4M), all_reduce (1M, 4M), all_gather (64K, 4M), reduce_scatter (all sizes), broadcast (64 B, 1K) and alltoall (8K-4M). Measured: both nodes load the same librccl file, use the same RCCL path (DDA-IPC for all_reduce, all_gather and alltoall, section 7) and the same transport inside the node (P2P/IPC). Measured differences: the MPI launch (`localhost` vs `node6101.inband`), the Open MPI and rccl-tests builds, and the RCCL network plugin (Socket with no IB device in the container, IB-CAST with 8 ionic HCAs on node6101). Deduction: the network plugin carries no data in a 1-node run, but it is part of the set-up. The three default runs on node6100 also vary more (up to 2.9 µs at sendrecv 4M, node6101 up to 0.8 µs). Which of these differences causes the 3-6% is not known.
 - **Forced settings (75 rows).** 71 rows are node6100 slower, mostly by 2-11%. 4 rows are node6100 faster (sendrecv 64 B and 1K with Ring/LL, all_gather 8K with LL, alltoall 1K with LL).
 - **Ring/LL sendrecv (node6100 1.8-2.5 times slower at 8 B and 8K-4M**, for example 4M: 192.0 vs 91.3 µs). On node6101 Ring/LL sendrecv takes about the default time. Both nodes log P2P/IPC for this run (1,744 lines each). The cause is not known. This is the largest difference between the two nodes in this report.
 
-## 6. 1-node "why" runs
+## 7. 1-node "why" runs
 
 node6100: 2026-12-02 13:59-14:01 EST, `logs/node6100/rocky8-rocm10.2/rccl/why_1node_20261202_185926/`. node6101: 2026-11-30 14:14-14:20 EST, `logs/node6101/rocm10.2/rccl/why_1node_20261130_191439/` and `results/rocm-10.2/node6101/rccl_why_1node_short.md`.
 
-### 6.1 Debug runs (rank 0, `NCCL_DEBUG=INFO`)
+### 7.1 Debug runs (rank 0, `NCCL_DEBUG=INFO`)
 
 | test | node6100 (Rocky 8) | node6101 (Ubuntu) | verdict |
 |---|---|---|---|
@@ -502,7 +524,7 @@ node6100: 2026-12-02 13:59-14:01 EST, `logs/node6100/rocky8-rocm10.2/rccl/why_1n
 | alltoall, DDA-IPC calls | 169 (49 Direct) | 169 (49 Direct) | same |
 | broadcast | RING/LL up to 256 KB, RING/SIMPLE at 512 KB and 1 MB | RING/LL up to 64K, RING/SIMPLE at 1M | same where both are listed |
 
-### 6.2 Timing, µs per call (one run each)
+### 7.2 Timing, µs per call (one run each)
 
 Default:
 
@@ -586,28 +608,6 @@ Default:
 | alltoall 1M, RCCL_DDA_ENABLE=0 | 16.08 | 15.60 | -3.1% | 7.8% * | same within noise |
 | alltoall 4M, RCCL_DDA_ENABLE=0 | 22.84 | 21.92 | -4.2% | 7.8% * | same within noise |
 
-- Default: 22 rows differ. 21 are node6100 slower (2.8-9.6%), the same pattern as section 5. all_reduce 64 B is node6100 faster (6.00 vs 6.32 µs). The cause is the same open question as in section 5 (not known).
+- Default: 22 rows differ. 21 are node6100 slower (2.8-9.6%), the same pattern as section 6. all_reduce 64 B is node6100 faster (6.00 vs 6.32 µs). The cause is the same open question as in section 6 (not known).
 - `RCCL_DDA_ENABLE=0`: 34 of 36 rows same within the 7.8% limit. all_reduce 64K (-12.2%) and alltoall 1K (-8.0%) differ. These are single runs without recheck data; the cause is not known.
 - With DDA on or off, the two nodes take the same RCCL path. The OS does not change which algorithm RCCL selects (measured for all_reduce, all_gather, alltoall and broadcast).
-
-## 7. rocHPL FP64
-
-1 node, NB = 512, 75% of GPU memory, same N and P x Q on both nodes. node6100: 2026-12-02 13:26-13:53 EST, `rochpl_20261202_182630`. node6101: 2026-11-30 13:43 EST, `rochpl_20261130_184321`. All runs passed the residual check on both nodes.
-
-| test | node6100 (Rocky 8), TFLOP/s | node6101 (Ubuntu), TFLOP/s | change | noise level | verdict |
-|---|---:|---:|---:|---:|---|
-| 1 GPU | 62.2 | 60.9 | +2.13% | 2.1% * | **better** |
-| 2 GPUs | 128.5 | 123.3 | +4.2% | 2.1% * | **better** |
-| 3 GPUs | 195.2 | 187.2 | +4.3% | 2.1% * | **better** |
-| 4 GPUs | 253.5 | 243.9 | +3.9% | 2.1% | **better** |
-| 5 GPUs | 328.3 | 315.3 | +4.1% | 2.1% * | **better** |
-| 6 GPUs | 385.5 | 370.3 | +4.1% | 2.0% | **better** |
-| 7 GPUs | 460.8 | 443.2 | +4.0% | 2.1% * | **better** |
-| 8 GPUs | 512.0 | 496.4 | +3.1% | 2.1% | **better** |
-
-What the setup and logs show:
-
-- node6100 is 2.1-4.3% faster at every GPU count (8 GPUs: 129.10 vs 133.16 s).
-- node6101 is stable: the two recheck runs give 243.9 / 244.1 (4 GPUs), 370.0 / 369.9 (6 GPUs) and 496.8 / 496.4 (8 GPUs).
-- The FP64 GEMM rate is the same on both nodes: RVS fp64 differs by 0.4% at most (section 2). Deduction: the faster GEMM is not the cause.
-- Same: rocBLAS 5.8.0, rocHPL source d76d0c3, `UCX_TLS=self,sm,rocm`, N and P x Q. Different: the rocHPL, Open MPI and UCX builds (Rocky 8 builds with gcc 12.2.0), the OS, and the free host memory seen at the node6101 snapshot one day later. Which of these causes the 2-4% is not known.

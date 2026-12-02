@@ -208,7 +208,29 @@ What the versions and logs show:
 - One process per GPU is the same (-1.9%). Per GPU: 3,901-4,083 (10.2, node6101) and 4,034-4,161 (10.1, node6100) TFLOP/s.
 - **One process for 8 GPUs (+8.0%):** in this mode the per-GPU values on node6101 range from 1,505 to 3,446 TFLOP/s within one run, and the RVS sweep (section 2) gives 17,620.8 for the same 8 GPUs on 10.2. Deduction: run-to-run variation.
 
-## 4. RCCL bandwidth, 1 node
+## 4. rocHPL FP64
+
+1 node, NB = 512, 75% of GPU memory, same N and P x Q in all three runs. 10.2: `logs/node6101/rocm10.2/rochpl/rochpl_20261130_184321`. 10.1 (†): `rochpl_20261027_172455` and 7.14 (†): `rochpl_20261020_204342`, both on node6100. All runs pass the residual check.
+
+| test | Ubuntu, 10.2 | Ubuntu, 10.1 | change vs 10.1 | Ubuntu, 7.14 | change vs 7.14 | noise level | verdict |
+|---|---:|---:|---:|---:|---:|---:|---|
+| 1 GPU | 60.9 | 60.1 † | +1.3% | 60.1 † | +1.3% | 2.1% * | same within noise |
+| 2 GPUs | 123.3 | 124.4 † | -0.9% | 124.1 † | -0.6% | 2.1% * | same within noise |
+| 3 GPUs | 187.2 | 188.6 † | -0.7% | 188.6 † | -0.7% | 2.1% * | same within noise |
+| 4 GPUs | 243.9 | 251.7 † | -3.1% | 251.2 † | -2.9% | 2.1% | **worse** vs 10.1; **worse** vs 7.14 |
+| 5 GPUs | 315.3 | 318.6 † | -1.0% | 318.6 † | -1.0% | 2.1% * | same within noise |
+| 6 GPUs | 370.3 | 384.2 † | -3.6% | 383.9 † | -3.5% | 2.0% | **worse** vs 10.1; **worse** vs 7.14 |
+| 7 GPUs | 443.2 | 448.3 † | -1.1% | 448.1 † | -1.1% | 2.1% * | same within noise |
+| 8 GPUs | 496.4 | 515.6 † | -3.7% | 515.4 † | -3.7% | 2.1% | **worse** vs 10.1; **worse** vs 7.14 |
+
+What the versions and logs show:
+
+- The rows that differ are exactly the P = 2 grids (2 x 2, 2 x 3, 2 x 4): -2.9% to -3.7% vs both old runs. The P = 1 grids (1 x 1, 1 x 2, 1 x 3, 1 x 5, 1 x 7) are the same within 1.3%.
+- 10.1 and 7.14 give the same values within 0.5% at every GPU count, with rocBLAS 5.7.0 and 5.5.0.
+- Different in the 10.2 run: rocBLAS 5.8.0 and the node. Same: rocHPL source d76d0c3, the Ubuntu Open MPI and UCX builds.
+- All rocHPL rows compare node6101 with node6100, and no rocHPL run exists on both nodes with the same ROCm and OS, so the node offset is not known. Deduction: the -2.9% to -3.7% can come from the node, from rocBLAS 5.8.0, or from both. Why only the P = 2 grids differ is not known.
+
+## 5. RCCL bandwidth, 1 node
 
 Single-process rccl-tests, bus bandwidth at the largest size, GB/s.
 - 10.2: `results/rocm-10.2/node6101/rccl.csv`.
@@ -356,7 +378,7 @@ Config sweep (all_gather, all_reduce):
 - **gather, N = 5-7:** 10.2 is +3.9% to +8.3% vs both old versions, inside the 7.8% limit (gather at N = 5 has the largest spread in the recheck file, 5.8%).
 - **all_reduce `tree`, N = 8, vs 7.14 (-28.6%):** 123.07 vs 172.45 GB/s. 10.1 (†) gave 120.30, so the drop came with ROCm 10.1 and stays in 10.2. The cause is not known.
 
-## 5. RCCL latency, 1 node
+## 6. RCCL latency, 1 node
 
 8 MPI ranks, µs per call, out-of-place. Default = mean of 3 default runs. All three versions on node6101:
 - 10.2: `logs/node6101/rocm10.2/rccl/lat_1node_20261130_163051`
@@ -522,7 +544,7 @@ What the versions and logs show:
 - **alltoall:**
   - vs 10.1: slower at 1K, 64K, 1M and 4M (up to -53.9%), the same at 8K.
   - vs 7.14: faster at 1K, 8K, 1M and 4M, slower at 64K.
-  - RCCL 2.32.3 logs "AlltoAll impl selected: algo DDA-IPC" for 169 calls (section 6). RCCL 2.30.7 (10.1) logs no implementation line for alltoall ([`../rocm-10.2/rocm10.2-vs-rocm10.1-interconnect.md`](../rocm-10.2/rocm10.2-vs-rocm10.1-interconnect.md)).
+  - RCCL 2.32.3 logs "AlltoAll impl selected: algo DDA-IPC" for 169 calls (section 7). RCCL 2.30.7 (10.1) logs no implementation line for alltoall ([`../rocm-10.2/rocm10.2-vs-rocm10.1-interconnect.md`](../rocm-10.2/rocm10.2-vs-rocm10.1-interconnect.md)).
   - That the DDA-IPC path causes the changes is a deduction.
 - **all_gather (vs 7.14 faster by 23.1-41.2%; vs 10.1 slower at 1K and 8K, -17.6% and -20.0%):**
   - 10.1 and 10.2 both run all_gather on DDA-IPC (169 calls). RCCL 2.30.4 (7.14) prints no DDA-IPC line. Deduction: DDA-IPC gives the gain vs 7.14.
@@ -532,14 +554,14 @@ What the versions and logs show:
 - **broadcast 1M and 4M (faster than both, +6.5% to +10.5%):** the node6101 recheck runs confirm the gain. The cause is not known.
 - **Forced settings:** vs 10.1, 77 of 108 rows differ; vs 7.14, 96 of 108. On ROCm 10.2, `NCCL_ALGO=Ring|Tree NCCL_PROTO=LL` turns DDA-IPC off for all_reduce, all_gather and reduce_scatter, which then take up to several times the default time (measured on node6101, [`../rocm-10.2/rocm10.2-vs-rocm10.1-interconnect.md`](../rocm-10.2/rocm10.2-vs-rocm10.1-interconnect.md)).
 
-## 6. 1-node "why" runs
+## 7. 1-node "why" runs
 
 Timing in µs per call, one run each.
 - 10.2: `logs/node6101/rocm10.2/rccl/why_1node_20261130_191439` (timing in `rccl_2node_why1n_default_20261130_191812`, `rccl_2node_why1n_nodda_20261130_191934`).
 - 10.1 (†): `rccl_2node_why1n_default_20261029_143851`, `rccl_2node_why1n_nodda_20261029_144011` in `logs/node6100/rocm10.1/rccl/`.
 - 7.14 (default only): `logs/node6101/rocm7.14/rccl/rccl_2node_why1n_default_20261130_191640`, run in the same job as the 10.2 why run.
 
-### 6.1 Debug runs (rank 0)
+### 7.1 Debug runs (rank 0)
 
 | test | Ubuntu, 10.2 | Ubuntu, 10.1 | Ubuntu, 7.14 |
 |---|---|---|---|
@@ -549,7 +571,7 @@ Timing in µs per call, one run each.
 
 Sources: 10.2, count of "impl selected: algo DDA-IPC" lines over the rank logs in `logs/node6101/rocm10.2/rccl/why_1node_20261130_191439/debug_10.2/`; 10.1 from [`../rocm-10.2/rocm10.2-vs-rocm10.1-interconnect.md`](../rocm-10.2/rocm10.2-vs-rocm10.1-interconnect.md); 7.14 from [`../rocm-10.2/node6101/rccl_why_1node_short.md`](../rocm-10.2/node6101/rccl_why_1node_short.md) (node6101, RCCL 2.30.4).
 
-### 6.2 Timing, default
+### 7.2 Timing, default
 
 | test | Ubuntu, 10.2 | Ubuntu, 10.1 | change vs 10.1 | Ubuntu, 7.14 | change vs 7.14 | noise level | verdict |
 |---|---:|---:|---:|---:|---:|---:|---|
@@ -590,7 +612,7 @@ Sources: 10.2, count of "impl selected: algo DDA-IPC" lines over the rank logs i
 | alltoall 1M, default | 12.88 | 9.22 † | -39.7% | 14.12 | +8.8% | 2.8%; † 3.9% | $\color{red}{\textbf{worse}}$ vs 10.1; **better** vs 7.14 |
 | alltoall 4M, default | 20.78 | 17.32 † | -20.0% | 30.68 | +32.3% | 2.0%; † 4.1% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{better}}$ vs 7.14 |
 
-### 6.3 Timing, `RCCL_DDA_ENABLE=0`
+### 7.3 Timing, `RCCL_DDA_ENABLE=0`
 
 | test | Ubuntu, 10.2 | Ubuntu, 10.1 | change vs 10.1 | Ubuntu, 7.14 | change vs 7.14 | noise level | verdict |
 |---|---:|---:|---:|---:|---:|---:|---|
@@ -632,32 +654,10 @@ Sources: 10.2, count of "impl selected: algo DDA-IPC" lines over the rank logs i
 | alltoall 4M, RCCL_DDA_ENABLE=0 | 21.92 | 22.55 † | +2.8% | not run | – | 7.8% * | same within noise |
 
 - 7.14 with `RCCL_DDA_ENABLE=0`: not run. 7.14 has no DDA path; the 2026-11-30 why job timed 7.14 with default settings only.
-- Default timing shows the same pattern as section 5: 22 of 36 points differ vs 10.1 (†) and 32 of 36 vs 7.14.
+- Default timing shows the same pattern as section 6: 22 of 36 points differ vs 10.1 (†) and 32 of 36 vs 7.14.
 - **With DDA off:** 26 of 36 points are the same as 10.1 with DDA off (†). The 10 that differ are all faster:
   - all_gather at all sizes, +28.2% to +48.5%
   - broadcast 8 B, 1M and 4M, +8.0% to +16.1%
   - all_reduce 64 B and 4M, +8.0% and +15.5%
 
   The cause of these changes is not known. DDA off does not bring 10.2 to the 10.1 default time for all_reduce or reduce_scatter (for example reduce_scatter 1K: 14.28 vs 6.29 µs).
-
-## 7. rocHPL FP64
-
-1 node, NB = 512, 75% of GPU memory, same N and P x Q in all three runs. 10.2: `logs/node6101/rocm10.2/rochpl/rochpl_20261130_184321`. 10.1 (†): `rochpl_20261027_172455` and 7.14 (†): `rochpl_20261020_204342`, both on node6100. All runs pass the residual check.
-
-| test | Ubuntu, 10.2 | Ubuntu, 10.1 | change vs 10.1 | Ubuntu, 7.14 | change vs 7.14 | noise level | verdict |
-|---|---:|---:|---:|---:|---:|---:|---|
-| 1 GPU | 60.9 | 60.1 † | +1.3% | 60.1 † | +1.3% | 2.1% * | same within noise |
-| 2 GPUs | 123.3 | 124.4 † | -0.9% | 124.1 † | -0.6% | 2.1% * | same within noise |
-| 3 GPUs | 187.2 | 188.6 † | -0.7% | 188.6 † | -0.7% | 2.1% * | same within noise |
-| 4 GPUs | 243.9 | 251.7 † | -3.1% | 251.2 † | -2.9% | 2.1% | **worse** vs 10.1; **worse** vs 7.14 |
-| 5 GPUs | 315.3 | 318.6 † | -1.0% | 318.6 † | -1.0% | 2.1% * | same within noise |
-| 6 GPUs | 370.3 | 384.2 † | -3.6% | 383.9 † | -3.5% | 2.0% | **worse** vs 10.1; **worse** vs 7.14 |
-| 7 GPUs | 443.2 | 448.3 † | -1.1% | 448.1 † | -1.1% | 2.1% * | same within noise |
-| 8 GPUs | 496.4 | 515.6 † | -3.7% | 515.4 † | -3.7% | 2.1% | **worse** vs 10.1; **worse** vs 7.14 |
-
-What the versions and logs show:
-
-- The rows that differ are exactly the P = 2 grids (2 x 2, 2 x 3, 2 x 4): -2.9% to -3.7% vs both old runs. The P = 1 grids (1 x 1, 1 x 2, 1 x 3, 1 x 5, 1 x 7) are the same within 1.3%.
-- 10.1 and 7.14 give the same values within 0.5% at every GPU count, with rocBLAS 5.7.0 and 5.5.0.
-- Different in the 10.2 run: rocBLAS 5.8.0 and the node. Same: rocHPL source d76d0c3, the Ubuntu Open MPI and UCX builds.
-- All rocHPL rows compare node6101 with node6100, and no rocHPL run exists on both nodes with the same ROCm and OS, so the node offset is not known. Deduction: the -2.9% to -3.7% can come from the node, from rocBLAS 5.8.0, or from both. Why only the P = 2 grids differ is not known.
