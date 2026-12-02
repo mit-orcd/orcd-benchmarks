@@ -52,6 +52,7 @@ Change = (10.2 − old) / old for throughput, and (old − 10.2) / old for time.
 - The spread is |r1 − r2| / mean of the two ROCm 10.2 runs of the same test on node6101 (2026-12-01): `results/rocm-10.2/recheck/recheck_data.csv`, columns `10.2 r1` and `10.2 r2`.
 - The verdict is "same within noise" when |change| is not larger than the noise level.
 - Otherwise it is "better" (change positive, ROCm 10.2 better) or "worse" (change negative, ROCm 10.2 worse).
+- $\color{red}{\textbf{better}}$ or $\color{red}{\textbf{worse}}$ in red: |change| > 10% for that comparison. (Red text renders on GitHub; other viewers show the `$\color{red}...$` code.)
 
 **Rows without recheck data** (marked `*`) use 2% plus the largest spread of the same benchmark in the recheck file:
 
@@ -149,7 +150,7 @@ One GPU, `hipblaslt-bench`, 8192³, TFLOP/s. 10.2 and 7.14: `results/rocm-10.2/n
 | bf16, N=4 | 6,507.6 | 6,777.9 † | -4.0% | 6,535.1 | -0.4% | 2.5% *; † 6.2% | same within noise |
 | fp32, N=4 | 602.3 | 615.7 † | -2.2% | 614.1 | -1.9% | 2.1%; † 2.4% | same within noise |
 | fp64, N=4 | 307.9 | 308.2 † | -0.1% | 307.4 | +0.2% | 2.5% *; † 2.8% | same within noise |
-| fp4, N=5 | 15,201.5 | 13,890.3 † | +9.4% | 13,515.2 | +12.5% | 2.5% *; † 9.0% | **better** vs 10.1; **better** vs 7.14 |
+| fp4, N=5 | 15,201.5 | 13,890.3 † | +9.4% | 13,515.2 | +12.5% | 2.5% *; † 9.0% | **better** vs 10.1; $\color{red}{\textbf{better}}$ vs 7.14 |
 | fp6, N=5 | 6,196.9 | 6,207.8 † | -0.2% | 6,197.2 | -0.0% | 2.5% *; † 2.7% | same within noise |
 | bf6, N=5 | 6,196.0 | 6,205.1 † | -0.1% | 6,193.6 | +0.0% | 2.5% *; † 2.7% | same within noise |
 | fp8, N=5 | 18,417.9 | 18,838.9 † | -2.2% | 18,102.5 | +1.7% | 2.5% *; † 5.2% | same within noise |
@@ -176,7 +177,7 @@ One GPU, `hipblaslt-bench`, 8192³, TFLOP/s. 10.2 and 7.14: `results/rocm-10.2/n
 | bf16, N=7 | 11,533.3 | 11,911.9 † | -3.2% | 11,601.6 | -0.6% | 2.5% *; † 5.2% | same within noise |
 | fp32, N=7 | 1,055.1 | 1,076.8 † | -2.0% | 1,075.8 | -1.9% | 2.0%; † 2.0% | same within noise |
 | fp64, N=7 | 539.6 | 538.5 † | +0.2% | 538.5 | +0.2% | 2.5% *; † 2.5% | same within noise |
-| fp4, N=8 | 17,620.8 | 22,012.5 | -20.0% | 17,099.5 | +3.0% | 2.5% * | **worse** vs 10.1; **better** vs 7.14 |
+| fp4, N=8 | 17,620.8 | 22,012.5 | -20.0% | 17,099.5 | +3.0% | 2.5% * | $\color{red}{\textbf{worse}}$ vs 10.1; **better** vs 7.14 |
 | fp6, N=8 | 9,845.7 | 9,802.5 | +0.4% | 9,913.7 | -0.7% | 2.5% * | same within noise |
 | bf6, N=8 | 9,914.3 | 9,919.9 | -0.1% | 9,915.2 | -0.0% | 2.5% * | same within noise |
 | fp8, N=8 | 29,504.4 | 29,408.6 | +0.3% | 29,312.9 | +0.7% | 2.5% * | same within noise |
@@ -350,7 +351,7 @@ Config sweep (all_gather, all_reduce):
 | all_reduce, tree, N=5 | 14.94 | 15.18 † | -1.6% | 15.04 | -0.7% | 7.8% *; † 8.3% | same within noise |
 | all_reduce, tree, N=6 | 15.85 | 15.39 † | +3.0% | 15.45 | +2.6% | 7.8% *; † 8.3% | same within noise |
 | all_reduce, tree, N=7 | 15.99 | 15.99 † | +0.0% | 15.95 | +0.3% | 7.8% *; † 9.0% | same within noise |
-| all_reduce, tree, N=8 | 123.07 | 120.30 † | +2.3% | 172.45 | -28.6% | 7.8% *; † 8.8% | same vs 10.1; **worse** vs 7.14 |
+| all_reduce, tree, N=8 | 123.07 | 120.30 † | +2.3% | 172.45 | -28.6% | 7.8% *; † 8.8% | same vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
 
 - **gather, N = 5-7:** 10.2 is +3.9% to +8.3% vs both old versions, inside the 7.8% limit (gather at N = 5 has the largest spread in the recheck file, 5.8%).
 - **all_reduce `tree`, N = 8, vs 7.14 (-28.6%):** 123.07 vs 172.45 GB/s. 10.1 (†) gave 120.30, so the drop came with ROCm 10.1 and stays in 10.2. The cause is not known.
@@ -366,155 +367,155 @@ Default settings:
 
 | test | Ubuntu, 10.2 | Ubuntu, 10.1 | change vs 10.1 | Ubuntu, 7.14 | change vs 7.14 | noise level | verdict |
 |---|---:|---:|---:|---:|---:|---:|---|
-| sendrecv 8 | 7.1 | 7.0 | -1.4% | 6.2 | -14.5% | 3.4% | same vs 10.1; **worse** vs 7.14 |
-| sendrecv 64 | 8.1 | 8.4 | +3.6% | 6.2 | -30.6% | 2.0% | **better** vs 10.1; **worse** vs 7.14 |
-| sendrecv 1K | 8.2 | 8.4 | +2.4% | 6.4 | -28.1% | 3.2% | same vs 10.1; **worse** vs 7.14 |
-| sendrecv 8K | 9.8 | 10.3 | +4.9% | 8.6 | -14.0% | 3.0% | **better** vs 10.1; **worse** vs 7.14 |
+| sendrecv 8 | 7.1 | 7.0 | -1.4% | 6.2 | -14.5% | 3.4% | same vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| sendrecv 64 | 8.1 | 8.4 | +3.6% | 6.2 | -30.6% | 2.0% | **better** vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| sendrecv 1K | 8.2 | 8.4 | +2.4% | 6.4 | -28.1% | 3.2% | same vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| sendrecv 8K | 9.8 | 10.3 | +4.9% | 8.6 | -14.0% | 3.0% | **better** vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
 | sendrecv 64K | 14.0 | 14.0 | +0.0% | 13.4 | -4.5% | 2.7% | same vs 10.1; **worse** vs 7.14 |
 | sendrecv 1M | 29.9 | 30.1 | +0.7% | 29.5 | -1.4% | 2.0% | same within noise |
 | sendrecv 4M | 91.5 | 91.8 | +0.3% | 91.2 | -0.3% | 2.1% | same within noise |
 | all_reduce 8 | 15.3 | 15.4 | +0.6% | 14.5 | -5.5% | 7.8% | same within noise |
-| all_reduce 64 | 6.4 | 4.9 | -30.6% | 5.0 | -28.0% | 2.0% | **worse** vs 10.1; **worse** vs 7.14 |
-| all_reduce 1K | 6.3 | 5.0 | -26.0% | 5.0 | -26.0% | 5.2% | **worse** vs 10.1; **worse** vs 7.14 |
+| all_reduce 64 | 6.4 | 4.9 | -30.6% | 5.0 | -28.0% | 2.0% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| all_reduce 1K | 6.3 | 5.0 | -26.0% | 5.0 | -26.0% | 5.2% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
 | all_reduce 8K | 6.4 | 6.0 | -6.7% | 6.1 | -4.9% | 2.0% | **worse** vs 10.1; **worse** vs 7.14 |
 | all_reduce 64K | 6.5 | 6.4 | -1.6% | 6.5 | +0.0% | 6.6% | same within noise |
-| all_reduce 1M | 20.4 | 13.7 | -48.9% | 17.4 | -17.2% | 2.0% | **worse** vs 10.1; **worse** vs 7.14 |
-| all_reduce 4M | 37.1 | 27.6 | -34.4% | 35.2 | -5.4% | 2.0% | **worse** vs 10.1; **worse** vs 7.14 |
-| all_gather 1K | 6.0 | 5.1 | -17.6% | 7.8 | +23.1% | 5.3% | **worse** vs 10.1; **better** vs 7.14 |
-| all_gather 8K | 6.0 | 5.0 | -20.0% | 7.9 | +24.1% | 7.0% | **worse** vs 10.1; **better** vs 7.14 |
-| all_gather 64K | 6.4 | 6.3 | -1.6% | 9.0 | +28.9% | 3.6% | same vs 10.1; **better** vs 7.14 |
-| all_gather 1M | 7.8 | 7.8 | +0.0% | 11.8 | +33.9% | 2.0% | same vs 10.1; **better** vs 7.14 |
-| all_gather 4M | 16.1 | 16.0 | -0.6% | 27.4 | +41.2% | 2.0% | same vs 10.1; **better** vs 7.14 |
-| reduce_scatter 1K | 10.2 | 6.4 | -59.4% | 6.1 | -67.2% | 3.0% | **worse** vs 10.1; **worse** vs 7.14 |
-| reduce_scatter 8K | 10.3 | 6.3 | -63.5% | 6.1 | -68.9% | 3.9% | **worse** vs 10.1; **worse** vs 7.14 |
-| reduce_scatter 64K | 11.4 | 7.0 | -62.9% | 7.0 | -62.9% | 2.9% | **worse** vs 10.1; **worse** vs 7.14 |
-| reduce_scatter 1M | 12.5 | 8.8 | -42.0% | 8.7 | -43.7% | 2.0% | **worse** vs 10.1; **worse** vs 7.14 |
-| reduce_scatter 4M | 19.2 | 15.7 | -22.3% | 16.1 | -19.3% | 2.5% | **worse** vs 10.1; **worse** vs 7.14 |
-| broadcast 8 | 6.5 | 6.1 | -6.6% | 5.6 | -16.1% | 2.0% | **worse** vs 10.1; **worse** vs 7.14 |
-| broadcast 64 | 7.7 | 7.8 | +1.3% | 5.7 | -35.1% | 2.0% | same vs 10.1; **worse** vs 7.14 |
-| broadcast 1K | 7.6 | 7.8 | +2.6% | 5.7 | -33.3% | 2.0% | **better** vs 10.1; **worse** vs 7.14 |
-| broadcast 8K | 9.0 | 9.2 | +2.2% | 7.6 | -18.4% | 2.0% | **better** vs 10.1; **worse** vs 7.14 |
+| all_reduce 1M | 20.4 | 13.7 | -48.9% | 17.4 | -17.2% | 2.0% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| all_reduce 4M | 37.1 | 27.6 | -34.4% | 35.2 | -5.4% | 2.0% | $\color{red}{\textbf{worse}}$ vs 10.1; **worse** vs 7.14 |
+| all_gather 1K | 6.0 | 5.1 | -17.6% | 7.8 | +23.1% | 5.3% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{better}}$ vs 7.14 |
+| all_gather 8K | 6.0 | 5.0 | -20.0% | 7.9 | +24.1% | 7.0% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{better}}$ vs 7.14 |
+| all_gather 64K | 6.4 | 6.3 | -1.6% | 9.0 | +28.9% | 3.6% | same vs 10.1; $\color{red}{\textbf{better}}$ vs 7.14 |
+| all_gather 1M | 7.8 | 7.8 | +0.0% | 11.8 | +33.9% | 2.0% | same vs 10.1; $\color{red}{\textbf{better}}$ vs 7.14 |
+| all_gather 4M | 16.1 | 16.0 | -0.6% | 27.4 | +41.2% | 2.0% | same vs 10.1; $\color{red}{\textbf{better}}$ vs 7.14 |
+| reduce_scatter 1K | 10.2 | 6.4 | -59.4% | 6.1 | -67.2% | 3.0% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| reduce_scatter 8K | 10.3 | 6.3 | -63.5% | 6.1 | -68.9% | 3.9% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| reduce_scatter 64K | 11.4 | 7.0 | -62.9% | 7.0 | -62.9% | 2.9% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| reduce_scatter 1M | 12.5 | 8.8 | -42.0% | 8.7 | -43.7% | 2.0% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| reduce_scatter 4M | 19.2 | 15.7 | -22.3% | 16.1 | -19.3% | 2.5% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| broadcast 8 | 6.5 | 6.1 | -6.6% | 5.6 | -16.1% | 2.0% | **worse** vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| broadcast 64 | 7.7 | 7.8 | +1.3% | 5.7 | -35.1% | 2.0% | same vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| broadcast 1K | 7.6 | 7.8 | +2.6% | 5.7 | -33.3% | 2.0% | **better** vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| broadcast 8K | 9.0 | 9.2 | +2.2% | 7.6 | -18.4% | 2.0% | **better** vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
 | broadcast 64K | 15.8 | 15.5 | -1.9% | 15.0 | -5.3% | 2.0% | same vs 10.1; **worse** vs 7.14 |
 | broadcast 1M | 39.0 | 42.5 | +8.2% | 41.7 | +6.5% | 2.3% | **better** vs 10.1; **better** vs 7.14 |
-| broadcast 4M | 65.8 | 73.5 | +10.5% | 72.5 | +9.2% | 2.0% | **better** vs 10.1; **better** vs 7.14 |
-| alltoall 1K | 5.6 | 4.8 | -16.7% | 7.7 | +27.3% | 3.8% | **worse** vs 10.1; **better** vs 7.14 |
-| alltoall 8K | 6.8 | 6.7 | -1.5% | 9.9 | +31.3% | 2.0% | same vs 10.1; **better** vs 7.14 |
-| alltoall 64K | 11.7 | 7.6 | -53.9% | 10.4 | -12.5% | 2.9% | **worse** vs 10.1; **worse** vs 7.14 |
-| alltoall 1M | 12.8 | 9.1 | -40.7% | 14.1 | +9.2% | 2.8% | **worse** vs 10.1; **better** vs 7.14 |
-| alltoall 4M | 20.8 | 17.4 | -19.5% | 30.7 | +32.2% | 2.0% | **worse** vs 10.1; **better** vs 7.14 |
+| broadcast 4M | 65.8 | 73.5 | +10.5% | 72.5 | +9.2% | 2.0% | $\color{red}{\textbf{better}}$ vs 10.1; **better** vs 7.14 |
+| alltoall 1K | 5.6 | 4.8 | -16.7% | 7.7 | +27.3% | 3.8% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{better}}$ vs 7.14 |
+| alltoall 8K | 6.8 | 6.7 | -1.5% | 9.9 | +31.3% | 2.0% | same vs 10.1; $\color{red}{\textbf{better}}$ vs 7.14 |
+| alltoall 64K | 11.7 | 7.6 | -53.9% | 10.4 | -12.5% | 2.9% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| alltoall 1M | 12.8 | 9.1 | -40.7% | 14.1 | +9.2% | 2.8% | $\color{red}{\textbf{worse}}$ vs 10.1; **better** vs 7.14 |
+| alltoall 4M | 20.8 | 17.4 | -19.5% | 30.7 | +32.2% | 2.0% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{better}}$ vs 7.14 |
 
 Forced settings (one run each):
 
 | test | Ubuntu, 10.2 | Ubuntu, 10.1 | change vs 10.1 | Ubuntu, 7.14 | change vs 7.14 | noise level | verdict |
 |---|---:|---:|---:|---:|---:|---:|---|
-| sendrecv 8, LL | 7.1 | 6.9 | -2.9% | 6.2 | -14.5% | 2.0% | **worse** vs 10.1; **worse** vs 7.14 |
-| sendrecv 64, LL | 8.1 | 8.3 | +2.4% | 6.2 | -30.6% | 4.5% | same vs 10.1; **worse** vs 7.14 |
-| sendrecv 1K, LL | 8.0 | 8.3 | +3.6% | 6.5 | -23.1% | 3.2% | **better** vs 10.1; **worse** vs 7.14 |
-| sendrecv 8K, LL | 9.9 | 10.3 | +3.9% | 8.6 | -15.1% | 2.0% | **better** vs 10.1; **worse** vs 7.14 |
+| sendrecv 8, LL | 7.1 | 6.9 | -2.9% | 6.2 | -14.5% | 2.0% | **worse** vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| sendrecv 64, LL | 8.1 | 8.3 | +2.4% | 6.2 | -30.6% | 4.5% | same vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| sendrecv 1K, LL | 8.0 | 8.3 | +3.6% | 6.5 | -23.1% | 3.2% | **better** vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| sendrecv 8K, LL | 9.9 | 10.3 | +3.9% | 8.6 | -15.1% | 2.0% | **better** vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
 | sendrecv 64K, LL | 14.0 | 13.8 | -1.4% | 13.3 | -5.3% | 2.0% | same vs 10.1; **worse** vs 7.14 |
 | sendrecv 1M, LL | 29.8 | 30.0 | +0.7% | 29.5 | -1.0% | 2.0% | same within noise |
 | sendrecv 4M, LL | 91.4 | 91.8 | +0.4% | 91.3 | -0.1% | 2.1% | same within noise |
 | all_reduce 8, LL | 15.2 | 16.1 | +5.6% | 14.2 | -7.0% | 4.6% | **better** vs 10.1; **worse** vs 7.14 |
-| all_reduce 64, LL | 6.6 | 4.9 | -34.7% | 5.0 | -32.0% | 3.6% | **worse** vs 10.1; **worse** vs 7.14 |
-| all_reduce 1K, LL | 6.4 | 4.9 | -30.6% | 5.0 | -28.0% | 6.7% | **worse** vs 10.1; **worse** vs 7.14 |
+| all_reduce 64, LL | 6.6 | 4.9 | -34.7% | 5.0 | -32.0% | 3.6% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| all_reduce 1K, LL | 6.4 | 4.9 | -30.6% | 5.0 | -28.0% | 6.7% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
 | all_reduce 8K, LL | 6.4 | 5.9 | -8.5% | 6.1 | -4.9% | 6.6% | **worse** vs 10.1; same vs 7.14 |
 | all_reduce 64K, LL | 6.8 | 6.3 | -7.9% | 6.5 | -4.6% | 5.1% | **worse** vs 10.1; same vs 7.14 |
-| all_reduce 1M, LL | 20.4 | 13.8 | -47.8% | 17.4 | -17.2% | 2.0% | **worse** vs 10.1; **worse** vs 7.14 |
-| all_reduce 4M, LL | 37.1 | 27.6 | -34.4% | 35.4 | -4.8% | 2.3% | **worse** vs 10.1; **worse** vs 7.14 |
-| all_gather 1K, LL | 6.2 | 5.1 | -21.6% | 7.7 | +19.5% | 7.0% | **worse** vs 10.1; **better** vs 7.14 |
-| all_gather 8K, LL | 6.1 | 5.1 | -19.6% | 7.8 | +21.8% | 3.7% | **worse** vs 10.1; **better** vs 7.14 |
-| all_gather 64K, LL | 6.4 | 6.3 | -1.6% | 8.8 | +27.3% | 2.0% | same vs 10.1; **better** vs 7.14 |
-| all_gather 1M, LL | 7.8 | 7.8 | +0.0% | 11.8 | +33.9% | 2.0% | same vs 10.1; **better** vs 7.14 |
-| all_gather 4M, LL | 16.2 | 16.0 | -1.2% | 27.3 | +40.7% | 2.6% | same vs 10.1; **better** vs 7.14 |
-| reduce_scatter 1K, LL | 10.3 | 6.1 | -68.9% | 5.9 | -74.6% | 3.0% | **worse** vs 10.1; **worse** vs 7.14 |
-| reduce_scatter 8K, LL | 10.4 | 6.2 | -67.7% | 6.1 | -70.5% | 2.0% | **worse** vs 10.1; **worse** vs 7.14 |
-| reduce_scatter 64K, LL | 11.4 | 7.0 | -62.9% | 7.1 | -60.6% | 2.9% | **worse** vs 10.1; **worse** vs 7.14 |
-| reduce_scatter 1M, LL | 12.4 | 8.8 | -40.9% | 8.7 | -42.5% | 2.8% | **worse** vs 10.1; **worse** vs 7.14 |
-| reduce_scatter 4M, LL | 19.2 | 15.6 | -23.1% | 15.9 | -20.8% | 3.0% | **worse** vs 10.1; **worse** vs 7.14 |
-| broadcast 8, LL | 6.5 | 6.6 | +1.5% | 5.6 | -16.1% | 3.6% | same vs 10.1; **worse** vs 7.14 |
-| broadcast 64, LL | 7.8 | 7.6 | -2.6% | 5.7 | -36.8% | 3.3% | same vs 10.1; **worse** vs 7.14 |
-| broadcast 1K, LL | 7.8 | 7.6 | -2.6% | 5.8 | -34.5% | 4.7% | same vs 10.1; **worse** vs 7.14 |
-| broadcast 8K, LL | 9.0 | 8.9 | -1.1% | 7.6 | -18.4% | 2.0% | same vs 10.1; **worse** vs 7.14 |
+| all_reduce 1M, LL | 20.4 | 13.8 | -47.8% | 17.4 | -17.2% | 2.0% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| all_reduce 4M, LL | 37.1 | 27.6 | -34.4% | 35.4 | -4.8% | 2.3% | $\color{red}{\textbf{worse}}$ vs 10.1; **worse** vs 7.14 |
+| all_gather 1K, LL | 6.2 | 5.1 | -21.6% | 7.7 | +19.5% | 7.0% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{better}}$ vs 7.14 |
+| all_gather 8K, LL | 6.1 | 5.1 | -19.6% | 7.8 | +21.8% | 3.7% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{better}}$ vs 7.14 |
+| all_gather 64K, LL | 6.4 | 6.3 | -1.6% | 8.8 | +27.3% | 2.0% | same vs 10.1; $\color{red}{\textbf{better}}$ vs 7.14 |
+| all_gather 1M, LL | 7.8 | 7.8 | +0.0% | 11.8 | +33.9% | 2.0% | same vs 10.1; $\color{red}{\textbf{better}}$ vs 7.14 |
+| all_gather 4M, LL | 16.2 | 16.0 | -1.2% | 27.3 | +40.7% | 2.6% | same vs 10.1; $\color{red}{\textbf{better}}$ vs 7.14 |
+| reduce_scatter 1K, LL | 10.3 | 6.1 | -68.9% | 5.9 | -74.6% | 3.0% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| reduce_scatter 8K, LL | 10.4 | 6.2 | -67.7% | 6.1 | -70.5% | 2.0% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| reduce_scatter 64K, LL | 11.4 | 7.0 | -62.9% | 7.1 | -60.6% | 2.9% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| reduce_scatter 1M, LL | 12.4 | 8.8 | -40.9% | 8.7 | -42.5% | 2.8% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| reduce_scatter 4M, LL | 19.2 | 15.6 | -23.1% | 15.9 | -20.8% | 3.0% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| broadcast 8, LL | 6.5 | 6.6 | +1.5% | 5.6 | -16.1% | 3.6% | same vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| broadcast 64, LL | 7.8 | 7.6 | -2.6% | 5.7 | -36.8% | 3.3% | same vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| broadcast 1K, LL | 7.8 | 7.6 | -2.6% | 5.8 | -34.5% | 4.7% | same vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| broadcast 8K, LL | 9.0 | 8.9 | -1.1% | 7.6 | -18.4% | 2.0% | same vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
 | broadcast 64K, LL | 15.8 | 15.5 | -1.9% | 15.1 | -4.6% | 2.6% | same vs 10.1; **worse** vs 7.14 |
 | broadcast 1M, LL | 20.3 | 20.3 | +0.0% | 19.8 | -2.5% | 2.0% | same vs 10.1; **worse** vs 7.14 |
 | broadcast 4M, LL | 36.0 | 35.7 | -0.8% | 35.9 | -0.3% | 2.6% | same within noise |
-| alltoall 1K, LL | 6.0 | 4.8 | -25.0% | 7.6 | +21.1% | 2.0% | **worse** vs 10.1; **better** vs 7.14 |
-| alltoall 8K, LL | 6.8 | 6.8 | +0.0% | 9.9 | +31.3% | 4.9% | same vs 10.1; **better** vs 7.14 |
-| alltoall 64K, LL | 11.8 | 7.6 | -55.3% | 10.3 | -14.6% | 2.0% | **worse** vs 10.1; **worse** vs 7.14 |
-| alltoall 1M, LL | 12.8 | 9.3 | -37.6% | 13.5 | +5.2% | 2.0% | **worse** vs 10.1; **better** vs 7.14 |
-| alltoall 4M, LL | 20.8 | 17.4 | -19.5% | 30.8 | +32.5% | 2.5% | **worse** vs 10.1; **better** vs 7.14 |
-| sendrecv 8, Ring/LL | 7.2 | 6.9 | -4.3% | 6.3 | -14.3% | 2.0% | **worse** vs 10.1; **worse** vs 7.14 |
-| sendrecv 64, Ring/LL | 8.2 | 8.6 | +4.7% | 6.1 | -34.4% | 3.3% | **better** vs 10.1; **worse** vs 7.14 |
-| sendrecv 1K, Ring/LL | 8.1 | 8.7 | +6.9% | 6.4 | -26.6% | 4.5% | **better** vs 10.1; **worse** vs 7.14 |
-| sendrecv 8K, Ring/LL | 9.8 | 10.4 | +5.8% | 8.6 | -14.0% | 3.0% | **better** vs 10.1; **worse** vs 7.14 |
+| alltoall 1K, LL | 6.0 | 4.8 | -25.0% | 7.6 | +21.1% | 2.0% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{better}}$ vs 7.14 |
+| alltoall 8K, LL | 6.8 | 6.8 | +0.0% | 9.9 | +31.3% | 4.9% | same vs 10.1; $\color{red}{\textbf{better}}$ vs 7.14 |
+| alltoall 64K, LL | 11.8 | 7.6 | -55.3% | 10.3 | -14.6% | 2.0% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| alltoall 1M, LL | 12.8 | 9.3 | -37.6% | 13.5 | +5.2% | 2.0% | $\color{red}{\textbf{worse}}$ vs 10.1; **better** vs 7.14 |
+| alltoall 4M, LL | 20.8 | 17.4 | -19.5% | 30.8 | +32.5% | 2.5% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{better}}$ vs 7.14 |
+| sendrecv 8, Ring/LL | 7.2 | 6.9 | -4.3% | 6.3 | -14.3% | 2.0% | **worse** vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| sendrecv 64, Ring/LL | 8.2 | 8.6 | +4.7% | 6.1 | -34.4% | 3.3% | **better** vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| sendrecv 1K, Ring/LL | 8.1 | 8.7 | +6.9% | 6.4 | -26.6% | 4.5% | **better** vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| sendrecv 8K, Ring/LL | 9.8 | 10.4 | +5.8% | 8.6 | -14.0% | 3.0% | **better** vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
 | sendrecv 64K, Ring/LL | 14.0 | 13.9 | -0.7% | 13.3 | -5.3% | 2.0% | same vs 10.1; **worse** vs 7.14 |
 | sendrecv 1M, Ring/LL | 29.8 | 30.0 | +0.7% | 29.5 | -1.0% | 2.0% | same within noise |
 | sendrecv 4M, Ring/LL | 91.3 | 91.7 | +0.4% | 91.2 | -0.1% | 2.0% | same within noise |
-| all_reduce 8, Ring/LL | 14.1 | 13.6 | -3.7% | 12.4 | -13.7% | 2.7% | **worse** vs 10.1; **worse** vs 7.14 |
-| all_reduce 64, Ring/LL | 16.5 | 4.9 | -236.7% | 5.0 | -230.0% | 3.8% | **worse** vs 10.1; **worse** vs 7.14 |
-| all_reduce 1K, Ring/LL | 21.5 | 5.0 | -330.0% | 5.1 | -321.6% | 2.5% | **worse** vs 10.1; **worse** vs 7.14 |
-| all_reduce 8K, Ring/LL | 22.0 | 6.0 | -266.7% | 6.2 | -254.8% | 2.5% | **worse** vs 10.1; **worse** vs 7.14 |
-| all_reduce 64K, Ring/LL | 23.7 | 6.4 | -270.3% | 6.5 | -264.6% | 3.3% | **worse** vs 10.1; **worse** vs 7.14 |
-| all_reduce 1M, Ring/LL | 35.4 | 13.8 | -156.5% | 17.5 | -102.3% | 2.3% | **worse** vs 10.1; **worse** vs 7.14 |
-| all_reduce 4M, Ring/LL | 53.0 | 27.6 | -92.0% | 35.3 | -50.1% | 3.5% | **worse** vs 10.1; **worse** vs 7.14 |
-| all_gather 1K, Ring/LL | 8.8 | 5.1 | -72.5% | 7.7 | -14.3% | 2.0% | **worse** vs 10.1; **worse** vs 7.14 |
-| all_gather 8K, Ring/LL | 8.8 | 5.0 | -76.0% | 7.8 | -12.8% | 2.0% | **worse** vs 10.1; **worse** vs 7.14 |
-| all_gather 64K, Ring/LL | 10.5 | 6.3 | -66.7% | 8.8 | -19.3% | 2.0% | **worse** vs 10.1; **worse** vs 7.14 |
-| all_gather 1M, Ring/LL | 15.6 | 7.8 | -100.0% | 11.7 | -33.3% | 2.6% | **worse** vs 10.1; **worse** vs 7.14 |
-| all_gather 4M, Ring/LL | 22.0 | 16.0 | -37.5% | 27.4 | +19.7% | 2.0% | **worse** vs 10.1; **better** vs 7.14 |
-| reduce_scatter 1K, Ring/LL | 13.9 | 6.2 | -124.2% | 6.0 | -131.7% | 2.0% | **worse** vs 10.1; **worse** vs 7.14 |
-| reduce_scatter 8K, Ring/LL | 14.2 | 6.2 | -129.0% | 6.0 | -136.7% | 2.7% | **worse** vs 10.1; **worse** vs 7.14 |
-| reduce_scatter 64K, Ring/LL | 15.2 | 7.0 | -117.1% | 7.0 | -117.1% | 2.7% | **worse** vs 10.1; **worse** vs 7.14 |
-| reduce_scatter 1M, Ring/LL | 16.1 | 8.7 | -85.1% | 8.7 | -85.1% | 2.6% | **worse** vs 10.1; **worse** vs 7.14 |
-| reduce_scatter 4M, Ring/LL | 30.9 | 15.6 | -98.1% | 16.0 | -93.1% | 2.0% | **worse** vs 10.1; **worse** vs 7.14 |
-| broadcast 8, Ring/LL | 6.5 | 6.1 | -6.6% | 5.6 | -16.1% | 3.6% | **worse** vs 10.1; **worse** vs 7.14 |
-| broadcast 64, Ring/LL | 7.8 | 7.7 | -1.3% | 5.8 | -34.5% | 5.8% | same vs 10.1; **worse** vs 7.14 |
-| broadcast 1K, Ring/LL | 7.7 | 7.8 | +1.3% | 5.8 | -32.8% | 2.0% | same vs 10.1; **worse** vs 7.14 |
-| broadcast 8K, Ring/LL | 8.9 | 9.2 | +3.3% | 7.7 | -15.6% | 4.2% | same vs 10.1; **worse** vs 7.14 |
+| all_reduce 8, Ring/LL | 14.1 | 13.6 | -3.7% | 12.4 | -13.7% | 2.7% | **worse** vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| all_reduce 64, Ring/LL | 16.5 | 4.9 | -236.7% | 5.0 | -230.0% | 3.8% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| all_reduce 1K, Ring/LL | 21.5 | 5.0 | -330.0% | 5.1 | -321.6% | 2.5% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| all_reduce 8K, Ring/LL | 22.0 | 6.0 | -266.7% | 6.2 | -254.8% | 2.5% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| all_reduce 64K, Ring/LL | 23.7 | 6.4 | -270.3% | 6.5 | -264.6% | 3.3% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| all_reduce 1M, Ring/LL | 35.4 | 13.8 | -156.5% | 17.5 | -102.3% | 2.3% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| all_reduce 4M, Ring/LL | 53.0 | 27.6 | -92.0% | 35.3 | -50.1% | 3.5% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| all_gather 1K, Ring/LL | 8.8 | 5.1 | -72.5% | 7.7 | -14.3% | 2.0% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| all_gather 8K, Ring/LL | 8.8 | 5.0 | -76.0% | 7.8 | -12.8% | 2.0% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| all_gather 64K, Ring/LL | 10.5 | 6.3 | -66.7% | 8.8 | -19.3% | 2.0% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| all_gather 1M, Ring/LL | 15.6 | 7.8 | -100.0% | 11.7 | -33.3% | 2.6% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| all_gather 4M, Ring/LL | 22.0 | 16.0 | -37.5% | 27.4 | +19.7% | 2.0% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{better}}$ vs 7.14 |
+| reduce_scatter 1K, Ring/LL | 13.9 | 6.2 | -124.2% | 6.0 | -131.7% | 2.0% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| reduce_scatter 8K, Ring/LL | 14.2 | 6.2 | -129.0% | 6.0 | -136.7% | 2.7% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| reduce_scatter 64K, Ring/LL | 15.2 | 7.0 | -117.1% | 7.0 | -117.1% | 2.7% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| reduce_scatter 1M, Ring/LL | 16.1 | 8.7 | -85.1% | 8.7 | -85.1% | 2.6% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| reduce_scatter 4M, Ring/LL | 30.9 | 15.6 | -98.1% | 16.0 | -93.1% | 2.0% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| broadcast 8, Ring/LL | 6.5 | 6.1 | -6.6% | 5.6 | -16.1% | 3.6% | **worse** vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| broadcast 64, Ring/LL | 7.8 | 7.7 | -1.3% | 5.8 | -34.5% | 5.8% | same vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| broadcast 1K, Ring/LL | 7.7 | 7.8 | +1.3% | 5.8 | -32.8% | 2.0% | same vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| broadcast 8K, Ring/LL | 8.9 | 9.2 | +3.3% | 7.7 | -15.6% | 4.2% | same vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
 | broadcast 64K, Ring/LL | 15.9 | 15.4 | -3.2% | 15.1 | -5.3% | 2.0% | **worse** vs 10.1; **worse** vs 7.14 |
 | broadcast 1M, Ring/LL | 20.2 | 20.1 | -0.5% | 19.7 | -2.5% | 3.0% | same within noise |
 | broadcast 4M, Ring/LL | 35.8 | 35.8 | +0.0% | 35.8 | +0.0% | 2.8% | same within noise |
-| alltoall 1K, Ring/LL | 5.6 | 4.7 | -19.1% | 7.6 | +26.3% | 7.2% | **worse** vs 10.1; **better** vs 7.14 |
-| alltoall 8K, Ring/LL | 6.7 | 6.4 | -4.7% | 9.9 | +32.3% | 3.5% | **worse** vs 10.1; **better** vs 7.14 |
-| alltoall 64K, Ring/LL | 11.7 | 7.5 | -56.0% | 10.2 | -14.7% | 2.9% | **worse** vs 10.1; **worse** vs 7.14 |
-| alltoall 1M, Ring/LL | 12.8 | 9.1 | -40.7% | 14.2 | +9.9% | 2.8% | **worse** vs 10.1; **better** vs 7.14 |
-| alltoall 4M, Ring/LL | 20.7 | 17.3 | -19.7% | 30.5 | +32.1% | 2.5% | **worse** vs 10.1; **better** vs 7.14 |
-| sendrecv 8, Tree/LL | 7.6 | 6.9 | -10.1% | 6.3 | -20.6% | 2.0% | **worse** vs 10.1; **worse** vs 7.14 |
-| sendrecv 64, Tree/LL | 8.1 | 8.3 | +2.4% | 6.3 | -28.6% | 2.0% | **better** vs 10.1; **worse** vs 7.14 |
-| sendrecv 1K, Tree/LL | 8.0 | 8.4 | +4.8% | 6.5 | -23.1% | 3.2% | **better** vs 10.1; **worse** vs 7.14 |
-| sendrecv 8K, Tree/LL | 9.8 | 10.3 | +4.9% | 8.6 | -14.0% | 2.0% | **better** vs 10.1; **worse** vs 7.14 |
+| alltoall 1K, Ring/LL | 5.6 | 4.7 | -19.1% | 7.6 | +26.3% | 7.2% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{better}}$ vs 7.14 |
+| alltoall 8K, Ring/LL | 6.7 | 6.4 | -4.7% | 9.9 | +32.3% | 3.5% | **worse** vs 10.1; $\color{red}{\textbf{better}}$ vs 7.14 |
+| alltoall 64K, Ring/LL | 11.7 | 7.5 | -56.0% | 10.2 | -14.7% | 2.9% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| alltoall 1M, Ring/LL | 12.8 | 9.1 | -40.7% | 14.2 | +9.9% | 2.8% | $\color{red}{\textbf{worse}}$ vs 10.1; **better** vs 7.14 |
+| alltoall 4M, Ring/LL | 20.7 | 17.3 | -19.7% | 30.5 | +32.1% | 2.5% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{better}}$ vs 7.14 |
+| sendrecv 8, Tree/LL | 7.6 | 6.9 | -10.1% | 6.3 | -20.6% | 2.0% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| sendrecv 64, Tree/LL | 8.1 | 8.3 | +2.4% | 6.3 | -28.6% | 2.0% | **better** vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| sendrecv 1K, Tree/LL | 8.0 | 8.4 | +4.8% | 6.5 | -23.1% | 3.2% | **better** vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| sendrecv 8K, Tree/LL | 9.8 | 10.3 | +4.9% | 8.6 | -14.0% | 2.0% | **better** vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
 | sendrecv 64K, Tree/LL | 13.9 | 13.9 | +0.0% | 13.4 | -3.7% | 2.7% | same vs 10.1; **worse** vs 7.14 |
 | sendrecv 1M, Tree/LL | 29.9 | 30.0 | +0.3% | 29.5 | -1.4% | 2.3% | same within noise |
 | sendrecv 4M, Tree/LL | 91.5 | 91.6 | +0.1% | 91.2 | -0.3% | 2.2% | same within noise |
 | all_reduce 8, Tree/LL | 15.5 | 15.8 | +1.9% | 14.9 | -4.0% | 5.2% | same within noise |
-| all_reduce 64, Tree/LL | 15.3 | 5.0 | -206.0% | 5.0 | -206.0% | 6.5% | **worse** vs 10.1; **worse** vs 7.14 |
-| all_reduce 1K, Tree/LL | 16.7 | 5.0 | -234.0% | 5.1 | -227.5% | 5.6% | **worse** vs 10.1; **worse** vs 7.14 |
-| all_reduce 8K, Tree/LL | 24.5 | 6.0 | -308.3% | 6.2 | -295.2% | 4.9% | **worse** vs 10.1; **worse** vs 7.14 |
-| all_reduce 64K, Tree/LL | 19.9 | 6.4 | -210.9% | 6.5 | -206.2% | 3.0% | **worse** vs 10.1; **worse** vs 7.14 |
-| all_reduce 1M, Tree/LL | 36.3 | 13.8 | -163.0% | 17.4 | -108.6% | 2.3% | **worse** vs 10.1; **worse** vs 7.14 |
-| all_reduce 4M, Tree/LL | 79.6 | 27.6 | -188.4% | 35.4 | -124.9% | 2.0% | **worse** vs 10.1; **worse** vs 7.14 |
-| all_gather 1K, Tree/LL | 8.7 | 5.1 | -70.6% | 7.8 | -11.5% | 2.0% | **worse** vs 10.1; **worse** vs 7.14 |
-| all_gather 8K, Tree/LL | 8.8 | 5.0 | -76.0% | 7.8 | -12.8% | 2.0% | **worse** vs 10.1; **worse** vs 7.14 |
-| all_gather 64K, Tree/LL | 10.6 | 6.4 | -65.6% | 9.0 | -17.8% | 3.0% | **worse** vs 10.1; **worse** vs 7.14 |
-| all_gather 1M, Tree/LL | 15.7 | 7.8 | -101.3% | 11.8 | -33.1% | 2.6% | **worse** vs 10.1; **worse** vs 7.14 |
-| all_gather 4M, Tree/LL | 21.9 | 16.0 | -36.9% | 26.8 | +18.3% | 2.0% | **worse** vs 10.1; **better** vs 7.14 |
-| reduce_scatter 1K, Tree/LL | 23.6 | 6.2 | -280.6% | 6.2 | -280.6% | 2.9% | **worse** vs 10.1; **worse** vs 7.14 |
-| reduce_scatter 8K, Tree/LL | 23.7 | 6.2 | -282.3% | 6.1 | -288.5% | 3.3% | **worse** vs 10.1; **worse** vs 7.14 |
-| reduce_scatter 64K, Tree/LL | 24.7 | 7.0 | -252.9% | 7.1 | -247.9% | 2.8% | **worse** vs 10.1; **worse** vs 7.14 |
-| reduce_scatter 1M, Tree/LL | 27.0 | 8.7 | -210.3% | 8.6 | -214.0% | 2.0% | **worse** vs 10.1; **worse** vs 7.14 |
-| reduce_scatter 4M, Tree/LL | 37.5 | 15.8 | -137.3% | 16.3 | -130.1% | 2.3% | **worse** vs 10.1; **worse** vs 7.14 |
-| broadcast 8, Tree/LL | 9.4 | 9.2 | -2.2% | 8.4 | -11.9% | 3.1% | same vs 10.1; **worse** vs 7.14 |
-| broadcast 64, Tree/LL | 9.2 | 9.7 | +5.2% | 8.2 | -12.2% | 2.0% | **better** vs 10.1; **worse** vs 7.14 |
-| broadcast 1K, Tree/LL | 9.2 | 9.7 | +5.2% | 8.2 | -12.2% | 3.1% | **better** vs 10.1; **worse** vs 7.14 |
-| broadcast 8K, Tree/LL | 9.9 | 10.2 | +2.9% | 8.9 | -11.2% | 3.0% | same vs 10.1; **worse** vs 7.14 |
+| all_reduce 64, Tree/LL | 15.3 | 5.0 | -206.0% | 5.0 | -206.0% | 6.5% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| all_reduce 1K, Tree/LL | 16.7 | 5.0 | -234.0% | 5.1 | -227.5% | 5.6% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| all_reduce 8K, Tree/LL | 24.5 | 6.0 | -308.3% | 6.2 | -295.2% | 4.9% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| all_reduce 64K, Tree/LL | 19.9 | 6.4 | -210.9% | 6.5 | -206.2% | 3.0% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| all_reduce 1M, Tree/LL | 36.3 | 13.8 | -163.0% | 17.4 | -108.6% | 2.3% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| all_reduce 4M, Tree/LL | 79.6 | 27.6 | -188.4% | 35.4 | -124.9% | 2.0% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| all_gather 1K, Tree/LL | 8.7 | 5.1 | -70.6% | 7.8 | -11.5% | 2.0% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| all_gather 8K, Tree/LL | 8.8 | 5.0 | -76.0% | 7.8 | -12.8% | 2.0% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| all_gather 64K, Tree/LL | 10.6 | 6.4 | -65.6% | 9.0 | -17.8% | 3.0% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| all_gather 1M, Tree/LL | 15.7 | 7.8 | -101.3% | 11.8 | -33.1% | 2.6% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| all_gather 4M, Tree/LL | 21.9 | 16.0 | -36.9% | 26.8 | +18.3% | 2.0% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{better}}$ vs 7.14 |
+| reduce_scatter 1K, Tree/LL | 23.6 | 6.2 | -280.6% | 6.2 | -280.6% | 2.9% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| reduce_scatter 8K, Tree/LL | 23.7 | 6.2 | -282.3% | 6.1 | -288.5% | 3.3% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| reduce_scatter 64K, Tree/LL | 24.7 | 7.0 | -252.9% | 7.1 | -247.9% | 2.8% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| reduce_scatter 1M, Tree/LL | 27.0 | 8.7 | -210.3% | 8.6 | -214.0% | 2.0% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| reduce_scatter 4M, Tree/LL | 37.5 | 15.8 | -137.3% | 16.3 | -130.1% | 2.3% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| broadcast 8, Tree/LL | 9.4 | 9.2 | -2.2% | 8.4 | -11.9% | 3.1% | same vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| broadcast 64, Tree/LL | 9.2 | 9.7 | +5.2% | 8.2 | -12.2% | 2.0% | **better** vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| broadcast 1K, Tree/LL | 9.2 | 9.7 | +5.2% | 8.2 | -12.2% | 3.1% | **better** vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| broadcast 8K, Tree/LL | 9.9 | 10.2 | +2.9% | 8.9 | -11.2% | 3.0% | same vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
 | broadcast 64K, Tree/LL | 26.4 | 26.4 | +0.0% | 25.4 | -3.9% | 2.4% | same vs 10.1; **worse** vs 7.14 |
 | broadcast 1M, Tree/LL | 39.0 | 42.5 | +8.2% | 41.7 | +6.5% | 2.3% | **better** vs 10.1; **better** vs 7.14 |
-| broadcast 4M, Tree/LL | 65.9 | 73.6 | +10.5% | 72.6 | +9.2% | 2.2% | **better** vs 10.1; **better** vs 7.14 |
-| alltoall 1K, Tree/LL | 5.4 | 4.8 | -12.5% | 7.5 | +28.0% | 3.8% | **worse** vs 10.1; **better** vs 7.14 |
-| alltoall 8K, Tree/LL | 6.7 | 6.7 | +0.0% | 9.7 | +30.9% | 2.0% | same vs 10.1; **better** vs 7.14 |
-| alltoall 64K, Tree/LL | 11.6 | 7.8 | -48.7% | 10.5 | -10.5% | 2.0% | **worse** vs 10.1; **worse** vs 7.14 |
-| alltoall 1M, Tree/LL | 12.8 | 9.1 | -40.7% | 14.0 | +8.6% | 2.8% | **worse** vs 10.1; **better** vs 7.14 |
-| alltoall 4M, Tree/LL | 20.8 | 17.4 | -19.5% | 30.8 | +32.5% | 2.0% | **worse** vs 10.1; **better** vs 7.14 |
+| broadcast 4M, Tree/LL | 65.9 | 73.6 | +10.5% | 72.6 | +9.2% | 2.2% | $\color{red}{\textbf{better}}$ vs 10.1; **better** vs 7.14 |
+| alltoall 1K, Tree/LL | 5.4 | 4.8 | -12.5% | 7.5 | +28.0% | 3.8% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{better}}$ vs 7.14 |
+| alltoall 8K, Tree/LL | 6.7 | 6.7 | +0.0% | 9.7 | +30.9% | 2.0% | same vs 10.1; $\color{red}{\textbf{better}}$ vs 7.14 |
+| alltoall 64K, Tree/LL | 11.6 | 7.8 | -48.7% | 10.5 | -10.5% | 2.0% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| alltoall 1M, Tree/LL | 12.8 | 9.1 | -40.7% | 14.0 | +8.6% | 2.8% | $\color{red}{\textbf{worse}}$ vs 10.1; **better** vs 7.14 |
+| alltoall 4M, Tree/LL | 20.8 | 17.4 | -19.5% | 30.8 | +32.5% | 2.0% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{better}}$ vs 7.14 |
 
 What the versions and logs show:
 
@@ -552,42 +553,42 @@ Sources: 10.2, count of "impl selected: algo DDA-IPC" lines over the rank logs i
 
 | test | Ubuntu, 10.2 | Ubuntu, 10.1 | change vs 10.1 | Ubuntu, 7.14 | change vs 7.14 | noise level | verdict |
 |---|---:|---:|---:|---:|---:|---:|---|
-| sendrecv 8, default | 7.09 | 6.95 † | -2.0% | 6.15 | -15.3% | 3.4%; † 23.9% | same vs 10.1; **worse** vs 7.14 |
-| sendrecv 64, default | 7.94 | 8.42 † | +5.7% | 6.26 | -26.8% | 2.0%; † 2.8% | **better** vs 10.1; **worse** vs 7.14 |
-| sendrecv 1K, default | 8.11 | 8.44 † | +3.9% | 6.51 | -24.6% | 3.2%; † 3.5% | **better** vs 10.1; **worse** vs 7.14 |
-| sendrecv 8K, default | 9.78 | 10.39 † | +5.9% | 8.63 | -13.3% | 3.0%; † 3.1% | **better** vs 10.1; **worse** vs 7.14 |
+| sendrecv 8, default | 7.09 | 6.95 † | -2.0% | 6.15 | -15.3% | 3.4%; † 23.9% | same vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| sendrecv 64, default | 7.94 | 8.42 † | +5.7% | 6.26 | -26.8% | 2.0%; † 2.8% | **better** vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| sendrecv 1K, default | 8.11 | 8.44 † | +3.9% | 6.51 | -24.6% | 3.2%; † 3.5% | **better** vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| sendrecv 8K, default | 9.78 | 10.39 † | +5.9% | 8.63 | -13.3% | 3.0%; † 3.1% | **better** vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
 | sendrecv 64K, default | 13.92 | 13.94 † | +0.1% | 13.44 | -3.6% | 2.7%; † 3.0% | same vs 10.1; **worse** vs 7.14 |
 | sendrecv 1M, default | 29.85 | 30.06 † | +0.7% | 29.54 | -1.0% | 2.0%; † 2.2% | same within noise |
 | sendrecv 4M, default | 91.34 | 91.76 † | +0.5% | 91.11 | -0.3% | 2.1%; † 2.6% | same within noise |
 | all_reduce 8, default | 15.00 | 15.25 † | +1.6% | 14.78 | -1.5% | 7.8%; † 9.0% | same within noise |
-| all_reduce 64, default | 6.32 | 4.88 † | -29.5% | 4.92 | -28.5% | 2.0%; † 3.4% | **worse** vs 10.1; **worse** vs 7.14 |
-| all_reduce 1K, default | 6.19 | 4.98 † | -24.3% | 5.00 | -23.8% | 5.2%; † 7.9% | **worse** vs 10.1; **worse** vs 7.14 |
+| all_reduce 64, default | 6.32 | 4.88 † | -29.5% | 4.92 | -28.5% | 2.0%; † 3.4% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| all_reduce 1K, default | 6.19 | 4.98 † | -24.3% | 5.00 | -23.8% | 5.2%; † 7.9% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
 | all_reduce 8K, default | 6.38 | 6.04 † | -5.6% | 6.06 | -5.3% | 2.0%; † 5.1% | **worse** vs 10.1; **worse** vs 7.14 |
 | all_reduce 64K, default | 6.52 | 6.34 † | -2.8% | 6.52 | +0.0% | 6.6%; † 8.0% | same within noise |
-| all_reduce 1M, default | 20.40 | 13.74 † | -48.5% | 17.35 | -17.6% | 2.0%; † 2.5% | **worse** vs 10.1; **worse** vs 7.14 |
-| all_reduce 4M, default | 37.10 | 27.60 † | -34.4% | 35.11 | -5.7% | 2.0%; † 2.2% | **worse** vs 10.1; **worse** vs 7.14 |
-| all_gather 1K, default | 6.01 | 5.01 † | -20.0% | 7.78 | +22.8% | 5.3%; † 5.4% | **worse** vs 10.1; **better** vs 7.14 |
-| all_gather 8K, default | 5.98 | 4.96 † | -20.6% | 7.91 | +24.4% | 7.0%; † 7.1% | **worse** vs 10.1; **better** vs 7.14 |
-| all_gather 64K, default | 6.52 | 6.29 † | -3.7% | 8.94 | +27.1% | 3.6%; † 4.2% | same vs 10.1; **better** vs 7.14 |
-| all_gather 1M, default | 7.79 | 7.89 † | +1.3% | 11.78 | +33.9% | 2.0%; † 2.4% | same vs 10.1; **better** vs 7.14 |
-| all_gather 4M, default | 16.10 | 15.93 † | -1.1% | 27.24 | +40.9% | 2.0%; † 2.5% | same vs 10.1; **better** vs 7.14 |
-| reduce_scatter 1K, default | 10.23 | 6.29 † | -62.6% | 6.01 | -70.2% | 3.0%; † 4.0% | **worse** vs 10.1; **worse** vs 7.14 |
-| reduce_scatter 8K, default | 10.30 | 6.33 † | -62.7% | 6.09 | -69.1% | 3.9%; † 4.4% | **worse** vs 10.1; **worse** vs 7.14 |
-| reduce_scatter 64K, default | 11.38 | 7.10 † | -60.3% | 7.10 | -60.3% | 2.9%; † 2.9% | **worse** vs 10.1; **worse** vs 7.14 |
-| reduce_scatter 1M, default | 12.40 | 8.88 † | -39.6% | 8.73 | -42.0% | 2.0%; † 2.8% | **worse** vs 10.1; **worse** vs 7.14 |
-| reduce_scatter 4M, default | 19.17 | 15.71 † | -22.0% | 15.95 | -20.2% | 2.5%; † 3.2% | **worse** vs 10.1; **worse** vs 7.14 |
+| all_reduce 1M, default | 20.40 | 13.74 † | -48.5% | 17.35 | -17.6% | 2.0%; † 2.5% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| all_reduce 4M, default | 37.10 | 27.60 † | -34.4% | 35.11 | -5.7% | 2.0%; † 2.2% | $\color{red}{\textbf{worse}}$ vs 10.1; **worse** vs 7.14 |
+| all_gather 1K, default | 6.01 | 5.01 † | -20.0% | 7.78 | +22.8% | 5.3%; † 5.4% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{better}}$ vs 7.14 |
+| all_gather 8K, default | 5.98 | 4.96 † | -20.6% | 7.91 | +24.4% | 7.0%; † 7.1% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{better}}$ vs 7.14 |
+| all_gather 64K, default | 6.52 | 6.29 † | -3.7% | 8.94 | +27.1% | 3.6%; † 4.2% | same vs 10.1; $\color{red}{\textbf{better}}$ vs 7.14 |
+| all_gather 1M, default | 7.79 | 7.89 † | +1.3% | 11.78 | +33.9% | 2.0%; † 2.4% | same vs 10.1; $\color{red}{\textbf{better}}$ vs 7.14 |
+| all_gather 4M, default | 16.10 | 15.93 † | -1.1% | 27.24 | +40.9% | 2.0%; † 2.5% | same vs 10.1; $\color{red}{\textbf{better}}$ vs 7.14 |
+| reduce_scatter 1K, default | 10.23 | 6.29 † | -62.6% | 6.01 | -70.2% | 3.0%; † 4.0% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| reduce_scatter 8K, default | 10.30 | 6.33 † | -62.7% | 6.09 | -69.1% | 3.9%; † 4.4% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| reduce_scatter 64K, default | 11.38 | 7.10 † | -60.3% | 7.10 | -60.3% | 2.9%; † 2.9% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| reduce_scatter 1M, default | 12.40 | 8.88 † | -39.6% | 8.73 | -42.0% | 2.0%; † 2.8% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| reduce_scatter 4M, default | 19.17 | 15.71 † | -22.0% | 15.95 | -20.2% | 2.5%; † 3.2% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
 | broadcast 8, default | 6.47 | 6.13 † | -5.5% | 6.22 | -4.0% | 2.0%; † 12.9% | same vs 10.1; **worse** vs 7.14 |
-| broadcast 64, default | 7.56 | 7.80 † | +3.1% | 5.73 | -31.9% | 2.0%; † 2.3% | **better** vs 10.1; **worse** vs 7.14 |
-| broadcast 1K, default | 7.61 | 7.71 † | +1.3% | 5.75 | -32.3% | 2.0%; † 2.9% | same vs 10.1; **worse** vs 7.14 |
-| broadcast 8K, default | 8.83 | 9.12 † | +3.2% | 7.76 | -13.8% | 2.0%; † 3.4% | same vs 10.1; **worse** vs 7.14 |
+| broadcast 64, default | 7.56 | 7.80 † | +3.1% | 5.73 | -31.9% | 2.0%; † 2.3% | **better** vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| broadcast 1K, default | 7.61 | 7.71 † | +1.3% | 5.75 | -32.3% | 2.0%; † 2.9% | same vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| broadcast 8K, default | 8.83 | 9.12 † | +3.2% | 7.76 | -13.8% | 2.0%; † 3.4% | same vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
 | broadcast 64K, default | 15.79 | 15.60 † | -1.2% | 15.22 | -3.7% | 2.0%; † 3.3% | same vs 10.1; **worse** vs 7.14 |
 | broadcast 1M, default | 38.96 | 42.44 † | +8.2% | 41.74 | +6.7% | 2.3%; † 2.4% | **better** vs 10.1; **better** vs 7.14 |
-| broadcast 4M, default | 65.72 | 73.29 † | +10.3% | 72.53 | +9.4% | 2.0%; † 2.1% | **better** vs 10.1; **better** vs 7.14 |
-| alltoall 1K, default | 5.70 | 4.88 † | -16.8% | 7.43 | +23.3% | 3.8%; † 4.6% | **worse** vs 10.1; **better** vs 7.14 |
-| alltoall 8K, default | 6.80 | 6.86 † | +0.9% | 9.76 | +30.3% | 2.0%; † 2.2% | same vs 10.1; **better** vs 7.14 |
-| alltoall 64K, default | 11.69 | 7.56 † | -54.6% | 10.39 | -12.5% | 2.9%; † 3.1% | **worse** vs 10.1; **worse** vs 7.14 |
-| alltoall 1M, default | 12.88 | 9.22 † | -39.7% | 14.12 | +8.8% | 2.8%; † 3.9% | **worse** vs 10.1; **better** vs 7.14 |
-| alltoall 4M, default | 20.78 | 17.32 † | -20.0% | 30.68 | +32.3% | 2.0%; † 4.1% | **worse** vs 10.1; **better** vs 7.14 |
+| broadcast 4M, default | 65.72 | 73.29 † | +10.3% | 72.53 | +9.4% | 2.0%; † 2.1% | $\color{red}{\textbf{better}}$ vs 10.1; **better** vs 7.14 |
+| alltoall 1K, default | 5.70 | 4.88 † | -16.8% | 7.43 | +23.3% | 3.8%; † 4.6% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{better}}$ vs 7.14 |
+| alltoall 8K, default | 6.80 | 6.86 † | +0.9% | 9.76 | +30.3% | 2.0%; † 2.2% | same vs 10.1; $\color{red}{\textbf{better}}$ vs 7.14 |
+| alltoall 64K, default | 11.69 | 7.56 † | -54.6% | 10.39 | -12.5% | 2.9%; † 3.1% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{worse}}$ vs 7.14 |
+| alltoall 1M, default | 12.88 | 9.22 † | -39.7% | 14.12 | +8.8% | 2.8%; † 3.9% | $\color{red}{\textbf{worse}}$ vs 10.1; **better** vs 7.14 |
+| alltoall 4M, default | 20.78 | 17.32 † | -20.0% | 30.68 | +32.3% | 2.0%; † 4.1% | $\color{red}{\textbf{worse}}$ vs 10.1; $\color{red}{\textbf{better}}$ vs 7.14 |
 
 ### 6.3 Timing, `RCCL_DDA_ENABLE=0`
 
@@ -606,24 +607,24 @@ Sources: 10.2, count of "impl selected: algo DDA-IPC" lines over the rank logs i
 | all_reduce 8K, RCCL_DDA_ENABLE=0 | 24.31 | 24.22 † | -0.4% | not run | – | 7.8% * | same within noise |
 | all_reduce 64K, RCCL_DDA_ENABLE=0 | 23.93 | 23.39 † | -2.3% | not run | – | 7.8% * | same within noise |
 | all_reduce 1M, RCCL_DDA_ENABLE=0 | 35.53 | 35.13 † | -1.1% | not run | – | 7.8% * | same within noise |
-| all_reduce 4M, RCCL_DDA_ENABLE=0 | 63.92 | 75.64 † | +15.5% | not run | – | 7.8% * | **better** vs 10.1 |
-| all_gather 1K, RCCL_DDA_ENABLE=0 | 8.83 | 13.42 † | +34.2% | not run | – | 7.8% * | **better** vs 10.1 |
-| all_gather 8K, RCCL_DDA_ENABLE=0 | 9.00 | 13.76 † | +34.6% | not run | – | 7.8% * | **better** vs 10.1 |
-| all_gather 64K, RCCL_DDA_ENABLE=0 | 10.58 | 14.73 † | +28.2% | not run | – | 7.8% * | **better** vs 10.1 |
-| all_gather 1M, RCCL_DDA_ENABLE=0 | 15.69 | 30.48 † | +48.5% | not run | – | 7.8% * | **better** vs 10.1 |
-| all_gather 4M, RCCL_DDA_ENABLE=0 | 21.88 | 38.61 † | +43.3% | not run | – | 7.8% * | **better** vs 10.1 |
+| all_reduce 4M, RCCL_DDA_ENABLE=0 | 63.92 | 75.64 † | +15.5% | not run | – | 7.8% * | $\color{red}{\textbf{better}}$ vs 10.1 |
+| all_gather 1K, RCCL_DDA_ENABLE=0 | 8.83 | 13.42 † | +34.2% | not run | – | 7.8% * | $\color{red}{\textbf{better}}$ vs 10.1 |
+| all_gather 8K, RCCL_DDA_ENABLE=0 | 9.00 | 13.76 † | +34.6% | not run | – | 7.8% * | $\color{red}{\textbf{better}}$ vs 10.1 |
+| all_gather 64K, RCCL_DDA_ENABLE=0 | 10.58 | 14.73 † | +28.2% | not run | – | 7.8% * | $\color{red}{\textbf{better}}$ vs 10.1 |
+| all_gather 1M, RCCL_DDA_ENABLE=0 | 15.69 | 30.48 † | +48.5% | not run | – | 7.8% * | $\color{red}{\textbf{better}}$ vs 10.1 |
+| all_gather 4M, RCCL_DDA_ENABLE=0 | 21.88 | 38.61 † | +43.3% | not run | – | 7.8% * | $\color{red}{\textbf{better}}$ vs 10.1 |
 | reduce_scatter 1K, RCCL_DDA_ENABLE=0 | 14.28 | 14.00 † | -2.0% | not run | – | 7.8% * | same within noise |
 | reduce_scatter 8K, RCCL_DDA_ENABLE=0 | 14.60 | 14.20 † | -2.8% | not run | – | 7.8% * | same within noise |
 | reduce_scatter 64K, RCCL_DDA_ENABLE=0 | 15.24 | 14.75 † | -3.3% | not run | – | 7.8% * | same within noise |
 | reduce_scatter 1M, RCCL_DDA_ENABLE=0 | 16.19 | 16.11 † | -0.5% | not run | – | 7.8% * | same within noise |
 | reduce_scatter 4M, RCCL_DDA_ENABLE=0 | 30.98 | 30.96 † | -0.1% | not run | – | 7.8% * | same within noise |
-| broadcast 8, RCCL_DDA_ENABLE=0 | 6.51 | 7.76 † | +16.1% | not run | – | 7.8% * | **better** vs 10.1 |
+| broadcast 8, RCCL_DDA_ENABLE=0 | 6.51 | 7.76 † | +16.1% | not run | – | 7.8% * | $\color{red}{\textbf{better}}$ vs 10.1 |
 | broadcast 64, RCCL_DDA_ENABLE=0 | 7.91 | 8.16 † | +3.1% | not run | – | 7.8% * | same within noise |
 | broadcast 1K, RCCL_DDA_ENABLE=0 | 8.00 | 7.95 † | -0.6% | not run | – | 7.8% * | same within noise |
 | broadcast 8K, RCCL_DDA_ENABLE=0 | 9.24 | 9.30 † | +0.6% | not run | – | 7.8% * | same within noise |
 | broadcast 64K, RCCL_DDA_ENABLE=0 | 15.67 | 15.57 † | -0.6% | not run | – | 7.8% * | same within noise |
 | broadcast 1M, RCCL_DDA_ENABLE=0 | 39.25 | 42.64 † | +8.0% | not run | – | 7.8% * | **better** vs 10.1 |
-| broadcast 4M, RCCL_DDA_ENABLE=0 | 66.00 | 73.48 † | +10.2% | not run | – | 7.8% * | **better** vs 10.1 |
+| broadcast 4M, RCCL_DDA_ENABLE=0 | 66.00 | 73.48 † | +10.2% | not run | – | 7.8% * | $\color{red}{\textbf{better}}$ vs 10.1 |
 | alltoall 1K, RCCL_DDA_ENABLE=0 | 8.66 | 9.20 † | +5.9% | not run | – | 7.8% * | same within noise |
 | alltoall 8K, RCCL_DDA_ENABLE=0 | 8.69 | 9.21 † | +5.6% | not run | – | 7.8% * | same within noise |
 | alltoall 64K, RCCL_DDA_ENABLE=0 | 10.40 | 11.16 † | +6.8% | not run | – | 7.8% * | same within noise |
