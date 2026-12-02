@@ -21,7 +21,7 @@ export MPI_LOCAL_HOST=localhost NET_IF=mv0
 # PMIx gds/shmem2 cannot attach its segment at the requested address in the container (rc=14 on every
 # mpirun); the hash component stores the job data in process memory instead.
 export PMIX_MCA_gds=hash
-export ROCM_STACK=10.2 OUT_RESULTS=$A/results/rocky8-rocm10.2/node6100 OUT_LOGS=$A/logs/node6100/rocky8-rocm10.2
+export ROCM_STACK=10.2 OUT_RESULTS=${OUT_RESULTS:-$A/results/rocky8-rocm10.2/node6100} OUT_LOGS=${OUT_LOGS:-$A/logs/node6100/rocky8-rocm10.2}
 mkdir -p "$OUT_RESULTS" "$OUT_LOGS/driver"
 DRV=$OUT_LOGS/driver; ST=$DRV/CHAIN.txt
 rm -f "$DRV/DONE_tests"
