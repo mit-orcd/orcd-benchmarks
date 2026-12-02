@@ -18,7 +18,7 @@ node6100: Rocky Linux 8.10 container `node6100-c1` on the node6100 host, Slurm j
 
 Change = (node6100 − node6101) / node6101 for throughput, and (node6101 − node6100) / node6101 for time. Negative = Rocky 8 worse, positive = Rocky 8 better.
 
-Noise level of a row = run-to-run spread + 2%, at least 2%. The spread is |r1 − r2| / mean of the two ROCm 10.2 runs of the same test on node6101 (2026-12-01): `results/rocm-10.2/recheck/recheck_data.csv`, columns `10.2 r1` and `10.2 r2`. A row differs when |change| is larger than its noise level.
+Noise level of a row = run-to-run spread + 2%, at least 2%. The spread is |r1 − r2| / mean of the two ROCm 10.2 runs of the same test on node6101 (2026-12-01): `results/rocm-10.2/recheck/recheck_data.csv`, columns `10.2 r1` and `10.2 r2`. Verdict: "same within noise" when |change| is not larger than the noise level; otherwise "better" (change positive, Rocky 8 better) or "worse" (change negative, Rocky 8 worse).
 
 Where a row has no recheck data (marked `*` in the tables), the noise level is 2% + the largest spread of the same benchmark in the recheck file:
 
@@ -71,11 +71,11 @@ One GPU, `hipblaslt-bench`, 8192³, TFLOP/s = GFLOP/s / 1000. node6100: 2026-12-
 | test | node6100 (Rocky 8) | node6101 (Ubuntu) | change | noise level | verdict |
 |---|---:|---:|---:|---:|---|
 | status, all 7 cases | PASS | PASS | – | – | same |
-| MXFP8 (E4M3), TFLOP/s | 2,095.3 | 2,023.2 | +3.6% | 2.9% | **differs** |
-| MXBF8 (E5M2), TFLOP/s | 2,094.4 | 2,008.1 | +4.3% | 2.6% | **differs** |
+| MXFP8 (E4M3), TFLOP/s | 2,095.3 | 2,023.2 | +3.6% | 2.9% | **better** |
+| MXBF8 (E5M2), TFLOP/s | 2,094.4 | 2,008.1 | +4.3% | 2.6% | **better** |
 | MXFP6 (E2M3), TFLOP/s | 1,254.0 | 1,252.0 | +0.2% | 2.0% | same within noise |
 | MXBF6 (E3M2), TFLOP/s | 1,252.5 | 1,260.9 | -0.7% | 2.6% | same within noise |
-| MXFP4 (E2M1), TFLOP/s | 3,386.4 | 3,252.0 | +4.1% | 2.3% | **differs** |
+| MXFP4 (E2M1), TFLOP/s | 3,386.4 | 3,252.0 | +4.1% | 2.3% | **better** |
 | FP8 x FP4, TFLOP/s | 2,256.5 | 2,228.1 | +1.3% | 3.5% | same within noise |
 | FP4 x FP8, TFLOP/s | 2,288.7 | 2,266.5 | +1.0% | 2.2% | same within noise |
 
@@ -88,76 +88,76 @@ node6100: 2026-12-01 16:46-17:56 EST. node6101: sweep `logs/node6101/rocm10.2/rv
 
 | test | node6100 (Rocky 8) | node6101 (Ubuntu) | change | noise level | verdict |
 |---|---:|---:|---:|---:|---|
-| fp4, N=1 | 4,078.9 | 3,973.1 | +2.7% | 2.5% * | **differs** |
+| fp4, N=1 | 4,078.9 | 3,973.1 | +2.7% | 2.5% * | **better** |
 | fp6, N=1 | 1,241.2 | 1,241.2 | +0.0% | 2.5% * | same within noise |
 | bf6, N=1 | 1,241.2 | 1,242.0 | -0.1% | 2.5% * | same within noise |
-| fp8, N=1 | 3,771.9 | 3,622.8 | +4.1% | 2.5% * | **differs** |
+| fp8, N=1 | 3,771.9 | 3,622.8 | +4.1% | 2.5% * | **better** |
 | bf8, N=1 | 3,352.2 | 3,291.9 | +1.8% | 2.5% * | same within noise |
-| fp16, N=1 | 1,567.8 | 1,522.7 | +3.0% | 2.5% * | **differs** |
-| bf16, N=1 | 1,677.3 | 1,624.5 | +3.2% | 2.5% * | **differs** |
+| fp16, N=1 | 1,567.8 | 1,522.7 | +3.0% | 2.5% * | **better** |
+| bf16, N=1 | 1,677.3 | 1,624.5 | +3.2% | 2.5% * | **better** |
 | fp32, N=1 | 150.0 | 151.8 | -1.2% | 2.1% | same within noise |
 | fp64, N=1 | 76.8 | 77.7 | -1.2% | 2.5% * | same within noise |
 | fp4, N=2 | 8,036.5 | 7,866.0 | +2.2% | 2.5% * | same within noise |
 | fp6, N=2 | 2,483.0 | 2,479.2 | +0.2% | 2.5% * | same within noise |
 | bf6, N=2 | 2,484.2 | 2,480.8 | +0.1% | 2.5% * | same within noise |
-| fp8, N=2 | 7,448.6 | 7,194.8 | +3.5% | 2.5% * | **differs** |
-| bf8, N=2 | 6,714.6 | 6,392.9 | +5.0% | 2.5% * | **differs** |
-| fp16, N=2 | 3,163.0 | 3,002.0 | +5.4% | 2.5% * | **differs** |
-| bf16, N=2 | 3,351.4 | 3,225.1 | +3.9% | 2.5% * | **differs** |
+| fp8, N=2 | 7,448.6 | 7,194.8 | +3.5% | 2.5% * | **better** |
+| bf8, N=2 | 6,714.6 | 6,392.9 | +5.0% | 2.5% * | **better** |
+| fp16, N=2 | 3,163.0 | 3,002.0 | +5.4% | 2.5% * | **better** |
+| bf16, N=2 | 3,351.4 | 3,225.1 | +3.9% | 2.5% * | **better** |
 | fp32, N=2 | 302.6 | 301.6 | +0.3% | 2.1% | same within noise |
 | fp64, N=2 | 154.5 | 154.6 | -0.0% | 2.5% * | same within noise |
-| fp4, N=3 | 11,520.0 | 11,924.0 | -3.4% | 2.5% * | **differs** |
+| fp4, N=3 | 11,520.0 | 11,924.0 | -3.4% | 2.5% * | **worse** |
 | fp6, N=3 | 3,723.5 | 3,718.8 | +0.1% | 2.5% * | same within noise |
 | bf6, N=3 | 3,721.9 | 3,722.0 | -0.0% | 2.5% * | same within noise |
-| fp8, N=3 | 11,169.2 | 10,835.0 | +3.1% | 2.5% * | **differs** |
-| bf8, N=3 | 10,139.6 | 9,736.8 | +4.1% | 2.5% * | **differs** |
-| fp16, N=3 | 4,744.8 | 4,617.1 | +2.8% | 2.5% * | **differs** |
-| bf16, N=3 | 5,060.1 | 4,865.1 | +4.0% | 2.5% * | **differs** |
+| fp8, N=3 | 11,169.2 | 10,835.0 | +3.1% | 2.5% * | **better** |
+| bf8, N=3 | 10,139.6 | 9,736.8 | +4.1% | 2.5% * | **better** |
+| fp16, N=3 | 4,744.8 | 4,617.1 | +2.8% | 2.5% * | **better** |
+| bf16, N=3 | 5,060.1 | 4,865.1 | +4.0% | 2.5% * | **better** |
 | fp32, N=3 | 453.5 | 452.2 | +0.3% | 2.0% | same within noise |
 | fp64, N=3 | 231.6 | 231.3 | +0.1% | 2.5% * | same within noise |
-| fp4, N=4 | 12,190.5 | 12,859.9 | -5.2% | 2.5% * | **differs** |
+| fp4, N=4 | 12,190.5 | 12,859.9 | -5.2% | 2.5% * | **worse** |
 | fp6, N=4 | 4,965.6 | 4,954.9 | +0.2% | 2.5% * | same within noise |
 | bf6, N=4 | 4,965.8 | 4,954.4 | +0.2% | 2.5% * | same within noise |
-| fp8, N=4 | 15,163.5 | 14,642.5 | +3.6% | 2.5% * | **differs** |
-| bf8, N=4 | 13,497.9 | 13,144.1 | +2.7% | 2.5% * | **differs** |
-| fp16, N=4 | 6,366.4 | 6,161.3 | +3.3% | 2.5% * | **differs** |
-| bf16, N=4 | 6,783.9 | 6,507.6 | +4.2% | 2.5% * | **differs** |
+| fp8, N=4 | 15,163.5 | 14,642.5 | +3.6% | 2.5% * | **better** |
+| bf8, N=4 | 13,497.9 | 13,144.1 | +2.7% | 2.5% * | **better** |
+| fp16, N=4 | 6,366.4 | 6,161.3 | +3.3% | 2.5% * | **better** |
+| bf16, N=4 | 6,783.9 | 6,507.6 | +4.2% | 2.5% * | **better** |
 | fp32, N=4 | 604.9 | 602.3 | +0.4% | 2.1% | same within noise |
 | fp64, N=4 | 308.8 | 307.9 | +0.3% | 2.5% * | same within noise |
-| fp4, N=5 | 12,937.2 | 15,201.5 | -14.9% | 2.5% * | **differs** |
+| fp4, N=5 | 12,937.2 | 15,201.5 | -14.9% | 2.5% * | **worse** |
 | fp6, N=5 | 6,206.8 | 6,196.9 | +0.2% | 2.5% * | same within noise |
 | bf6, N=5 | 6,204.8 | 6,196.0 | +0.1% | 2.5% * | same within noise |
-| fp8, N=5 | 18,887.9 | 18,417.9 | +2.6% | 2.5% * | **differs** |
+| fp8, N=5 | 18,887.9 | 18,417.9 | +2.6% | 2.5% * | **better** |
 | bf8, N=5 | 16,973.7 | 16,574.5 | +2.4% | 2.5% * | same within noise |
-| fp16, N=5 | 7,981.6 | 7,720.4 | +3.4% | 2.5% * | **differs** |
-| bf16, N=5 | 8,487.2 | 8,164.0 | +4.0% | 2.5% * | **differs** |
+| fp16, N=5 | 7,981.6 | 7,720.4 | +3.4% | 2.5% * | **better** |
+| bf16, N=5 | 8,487.2 | 8,164.0 | +4.0% | 2.5% * | **better** |
 | fp32, N=5 | 755.8 | 752.8 | +0.4% | 2.0% | same within noise |
 | fp64, N=5 | 386.4 | 384.8 | +0.4% | 2.5% * | same within noise |
 | fp4, N=6 | 15,655.8 | 15,320.8 | +2.2% | 2.5% * | same within noise |
 | fp6, N=6 | 7,444.2 | 7,437.4 | +0.1% | 2.5% * | same within noise |
 | bf6, N=6 | 7,444.5 | 7,418.2 | +0.4% | 2.5% * | same within noise |
-| fp8, N=6 | 22,818.7 | 22,053.9 | +3.5% | 2.5% * | **differs** |
-| bf8, N=6 | 20,399.1 | 19,648.6 | +3.8% | 2.5% * | **differs** |
+| fp8, N=6 | 22,818.7 | 22,053.9 | +3.5% | 2.5% * | **better** |
+| bf8, N=6 | 20,399.1 | 19,648.6 | +3.8% | 2.5% * | **better** |
 | fp16, N=6 | 9,601.0 | 9,373.9 | +2.4% | 2.5% * | same within noise |
-| bf16, N=6 | 10,219.5 | 9,893.7 | +3.3% | 2.5% * | **differs** |
+| bf16, N=6 | 10,219.5 | 9,893.7 | +3.3% | 2.5% * | **better** |
 | fp32, N=6 | 906.2 | 904.3 | +0.2% | 2.0% | same within noise |
 | fp64, N=6 | 463.3 | 462.6 | +0.2% | 2.5% * | same within noise |
 | fp4, N=7 | 17,661.2 | 17,562.2 | +0.6% | 2.5% * | same within noise |
 | fp6, N=7 | 8,686.0 | 8,663.0 | +0.3% | 2.5% * | same within noise |
 | bf6, N=7 | 8,681.0 | 8,673.1 | +0.1% | 2.5% * | same within noise |
 | fp8, N=7 | 26,368.0 | 25,832.4 | +2.1% | 2.5% * | same within noise |
-| bf8, N=7 | 23,832.6 | 23,120.8 | +3.1% | 2.5% * | **differs** |
-| fp16, N=7 | 11,222.8 | 10,895.3 | +3.0% | 2.5% * | **differs** |
-| bf16, N=7 | 11,930.5 | 11,533.3 | +3.4% | 2.5% * | **differs** |
+| bf8, N=7 | 23,832.6 | 23,120.8 | +3.1% | 2.5% * | **better** |
+| fp16, N=7 | 11,222.8 | 10,895.3 | +3.0% | 2.5% * | **better** |
+| bf16, N=7 | 11,930.5 | 11,533.3 | +3.4% | 2.5% * | **better** |
 | fp32, N=7 | 1,056.5 | 1,055.1 | +0.1% | 2.0% | same within noise |
 | fp64, N=7 | 540.1 | 539.6 | +0.1% | 2.5% * | same within noise |
-| fp4, N=8 | 15,239.0 | 17,620.8 | -13.5% | 2.5% * | **differs** |
+| fp4, N=8 | 15,239.0 | 17,620.8 | -13.5% | 2.5% * | **worse** |
 | fp6, N=8 | 9,927.9 | 9,845.7 | +0.8% | 2.5% * | same within noise |
 | bf6, N=8 | 9,922.3 | 9,914.3 | +0.1% | 2.5% * | same within noise |
 | fp8, N=8 | 30,082.5 | 29,504.4 | +2.0% | 2.5% * | same within noise |
-| bf8, N=8 | 27,249.3 | 26,547.9 | +2.6% | 2.5% * | **differs** |
-| fp16, N=8 | 12,740.2 | 12,412.9 | +2.6% | 2.5% | **differs** |
-| bf16, N=8 | 13,580.4 | 13,120.8 | +3.5% | 2.5% * | **differs** |
+| bf8, N=8 | 27,249.3 | 26,547.9 | +2.6% | 2.5% * | **better** |
+| fp16, N=8 | 12,740.2 | 12,412.9 | +2.6% | 2.5% | **better** |
+| bf16, N=8 | 13,580.4 | 13,120.8 | +3.5% | 2.5% * | **better** |
 | fp32, N=8 | 1,207.7 | 1,206.0 | +0.1% | 2.0% | same within noise |
 | fp64, N=8 | 617.3 | 616.5 | +0.1% | 2.5% * | same within noise |
 
@@ -176,7 +176,7 @@ The node6100 script summary shows 0 because of a parser error (field shift from 
 |---|---:|---:|---:|---:|---|
 | one process per GPU, sum of 8 GPUs | 32,826 | 32,210 | +1.9% | 2.5% * | same within noise |
 | one process per GPU, mean per GPU | 4,103 | 4,026 | +1.9% | 2.5% * | same within noise |
-| one process for 8 GPUs, sum | 18,465 | 19,155 | -3.6% | 2.5% * | **differs** |
+| one process for 8 GPUs, sum | 18,465 | 19,155 | -3.6% | 2.5% * | **worse** |
 
 - One process per GPU: per GPU 4,034.4-4,174.4 TFLOP/s on node6100, 3,901.5-4,083.3 on node6101.
 - **One process for 8 GPUs differs (-3.6%).** The same run varies more than that between two runs on one node (node6100: 15,239.0 and 18,465; node6101: 17,620.8 and 19,155). Deduction: run-to-run variation of the single-process FP4 run, not a Rocky 8 effect.
@@ -336,151 +336,151 @@ Default settings:
 | sendrecv 64 | 8.1 | 8.1 | -0.8% | 2.0% | same within noise |
 | sendrecv 1K | 8.3 | 8.2 | -1.2% | 3.2% | same within noise |
 | sendrecv 8K | 10.1 | 9.8 | -2.7% | 3.0% | same within noise |
-| sendrecv 64K | 14.4 | 14.0 | -2.9% | 2.7% | **differs** |
-| sendrecv 1M | 31.0 | 29.9 | -3.9% | 2.0% | **differs** |
-| sendrecv 4M | 95.1 | 91.5 | -3.9% | 2.1% | **differs** |
+| sendrecv 64K | 14.4 | 14.0 | -2.9% | 2.7% | **worse** |
+| sendrecv 1M | 31.0 | 29.9 | -3.9% | 2.0% | **worse** |
+| sendrecv 4M | 95.1 | 91.5 | -3.9% | 2.1% | **worse** |
 | all_reduce 8 | 15.7 | 15.3 | -2.6% | 7.8% | same within noise |
 | all_reduce 64 | 6.3 | 6.4 | +1.0% | 2.0% | same within noise |
 | all_reduce 1K | 6.3 | 6.3 | -0.5% | 5.2% | same within noise |
 | all_reduce 8K | 6.5 | 6.4 | -1.0% | 2.0% | same within noise |
 | all_reduce 64K | 6.6 | 6.5 | -2.6% | 6.6% | same within noise |
-| all_reduce 1M | 21.4 | 20.4 | -5.1% | 2.0% | **differs** |
-| all_reduce 4M | 38.7 | 37.1 | -4.3% | 2.0% | **differs** |
+| all_reduce 1M | 21.4 | 20.4 | -5.1% | 2.0% | **worse** |
+| all_reduce 4M | 38.7 | 37.1 | -4.3% | 2.0% | **worse** |
 | all_gather 1K | 5.9 | 6.0 | +1.1% | 5.3% | same within noise |
 | all_gather 8K | 5.8 | 6.0 | +2.8% | 7.0% | same within noise |
-| all_gather 64K | 6.8 | 6.4 | -5.7% | 3.6% | **differs** |
+| all_gather 64K | 6.8 | 6.4 | -5.7% | 3.6% | **worse** |
 | all_gather 1M | 7.9 | 7.8 | -0.9% | 2.0% | same within noise |
-| all_gather 4M | 16.5 | 16.1 | -2.9% | 2.0% | **differs** |
-| reduce_scatter 1K | 10.8 | 10.2 | -5.2% | 3.0% | **differs** |
-| reduce_scatter 8K | 10.8 | 10.3 | -4.8% | 3.9% | **differs** |
-| reduce_scatter 64K | 11.9 | 11.4 | -4.1% | 2.9% | **differs** |
-| reduce_scatter 1M | 12.8 | 12.5 | -2.7% | 2.0% | **differs** |
-| reduce_scatter 4M | 19.8 | 19.2 | -2.9% | 2.5% | **differs** |
+| all_gather 4M | 16.5 | 16.1 | -2.9% | 2.0% | **worse** |
+| reduce_scatter 1K | 10.8 | 10.2 | -5.2% | 3.0% | **worse** |
+| reduce_scatter 8K | 10.8 | 10.3 | -4.8% | 3.9% | **worse** |
+| reduce_scatter 64K | 11.9 | 11.4 | -4.1% | 2.9% | **worse** |
+| reduce_scatter 1M | 12.8 | 12.5 | -2.7% | 2.0% | **worse** |
+| reduce_scatter 4M | 19.8 | 19.2 | -2.9% | 2.5% | **worse** |
 | broadcast 8 | 6.6 | 6.5 | -1.5% | 2.0% | same within noise |
-| broadcast 64 | 7.9 | 7.7 | -2.6% | 2.0% | **differs** |
-| broadcast 1K | 7.8 | 7.6 | -3.1% | 2.0% | **differs** |
+| broadcast 64 | 7.9 | 7.7 | -2.6% | 2.0% | **worse** |
+| broadcast 1K | 7.8 | 7.6 | -3.1% | 2.0% | **worse** |
 | broadcast 8K | 8.9 | 9.0 | +0.7% | 2.0% | same within noise |
 | broadcast 64K | 15.7 | 15.8 | +0.4% | 2.0% | same within noise |
 | broadcast 1M | 39.2 | 39.0 | -0.6% | 2.3% | same within noise |
 | broadcast 4M | 66.3 | 65.8 | -0.8% | 2.0% | same within noise |
 | alltoall 1K | 5.7 | 5.6 | -1.8% | 3.8% | same within noise |
-| alltoall 8K | 7.2 | 6.8 | -6.4% | 2.0% | **differs** |
-| alltoall 64K | 12.3 | 11.7 | -4.8% | 2.9% | **differs** |
-| alltoall 1M | 13.5 | 12.8 | -4.9% | 2.8% | **differs** |
-| alltoall 4M | 21.5 | 20.8 | -3.5% | 2.0% | **differs** |
+| alltoall 8K | 7.2 | 6.8 | -6.4% | 2.0% | **worse** |
+| alltoall 64K | 12.3 | 11.7 | -4.8% | 2.9% | **worse** |
+| alltoall 1M | 13.5 | 12.8 | -4.9% | 2.8% | **worse** |
+| alltoall 4M | 21.5 | 20.8 | -3.5% | 2.0% | **worse** |
 
 Forced settings (`NCCL_PROTO=LL`, `NCCL_ALGO=Ring NCCL_PROTO=LL`, `NCCL_ALGO=Tree NCCL_PROTO=LL`):
 
 | test | node6100 (Rocky 8) | node6101 (Ubuntu) | change | noise level | verdict |
 |---|---:|---:|---:|---:|---|
-| sendrecv 8, LL | 7.4 | 7.1 | -4.2% | 2.0% | **differs** |
+| sendrecv 8, LL | 7.4 | 7.1 | -4.2% | 2.0% | **worse** |
 | sendrecv 64, LL | 8.0 | 8.1 | +1.2% | 4.5% | same within noise |
-| sendrecv 1K, LL | 8.5 | 8.0 | -6.2% | 3.2% | **differs** |
-| sendrecv 8K, LL | 10.1 | 9.9 | -2.02% | 2.0% | **differs** |
-| sendrecv 64K, LL | 14.5 | 14.0 | -3.6% | 2.0% | **differs** |
-| sendrecv 1M, LL | 31.0 | 29.8 | -4.0% | 2.0% | **differs** |
-| sendrecv 4M, LL | 94.8 | 91.4 | -3.7% | 2.1% | **differs** |
-| all_reduce 8, LL | 16.3 | 15.2 | -7.2% | 4.6% | **differs** |
+| sendrecv 1K, LL | 8.5 | 8.0 | -6.2% | 3.2% | **worse** |
+| sendrecv 8K, LL | 10.1 | 9.9 | -2.02% | 2.0% | **worse** |
+| sendrecv 64K, LL | 14.5 | 14.0 | -3.6% | 2.0% | **worse** |
+| sendrecv 1M, LL | 31.0 | 29.8 | -4.0% | 2.0% | **worse** |
+| sendrecv 4M, LL | 94.8 | 91.4 | -3.7% | 2.1% | **worse** |
+| all_reduce 8, LL | 16.3 | 15.2 | -7.2% | 4.6% | **worse** |
 | all_reduce 64, LL | 6.6 | 6.6 | +0.0% | 3.6% | same within noise |
 | all_reduce 1K, LL | 6.6 | 6.4 | -3.1% | 6.7% | same within noise |
 | all_reduce 8K, LL | 6.4 | 6.4 | +0.0% | 6.6% | same within noise |
 | all_reduce 64K, LL | 6.6 | 6.8 | +2.9% | 5.1% | same within noise |
-| all_reduce 1M, LL | 21.9 | 20.4 | -7.4% | 2.0% | **differs** |
-| all_reduce 4M, LL | 38.8 | 37.1 | -4.6% | 2.3% | **differs** |
+| all_reduce 1M, LL | 21.9 | 20.4 | -7.4% | 2.0% | **worse** |
+| all_reduce 4M, LL | 38.8 | 37.1 | -4.6% | 2.3% | **worse** |
 | all_gather 1K, LL | 6.1 | 6.2 | +1.6% | 7.0% | same within noise |
-| all_gather 8K, LL | 5.8 | 6.1 | +4.9% | 3.7% | **differs** |
-| all_gather 64K, LL | 7.0 | 6.4 | -9.4% | 2.0% | **differs** |
+| all_gather 8K, LL | 5.8 | 6.1 | +4.9% | 3.7% | **better** |
+| all_gather 64K, LL | 7.0 | 6.4 | -9.4% | 2.0% | **worse** |
 | all_gather 1M, LL | 7.8 | 7.8 | +0.0% | 2.0% | same within noise |
-| all_gather 4M, LL | 16.9 | 16.2 | -4.3% | 2.6% | **differs** |
+| all_gather 4M, LL | 16.9 | 16.2 | -4.3% | 2.6% | **worse** |
 | reduce_scatter 1K, LL | 10.6 | 10.3 | -2.9% | 3.0% | same within noise |
 | reduce_scatter 8K, LL | 10.6 | 10.4 | -1.9% | 2.0% | same within noise |
-| reduce_scatter 64K, LL | 11.8 | 11.4 | -3.5% | 2.9% | **differs** |
-| reduce_scatter 1M, LL | 12.8 | 12.4 | -3.2% | 2.8% | **differs** |
+| reduce_scatter 64K, LL | 11.8 | 11.4 | -3.5% | 2.9% | **worse** |
+| reduce_scatter 1M, LL | 12.8 | 12.4 | -3.2% | 2.8% | **worse** |
 | reduce_scatter 4M, LL | 19.7 | 19.2 | -2.6% | 3.0% | same within noise |
-| broadcast 8, LL | 6.8 | 6.5 | -4.6% | 3.6% | **differs** |
+| broadcast 8, LL | 6.8 | 6.5 | -4.6% | 3.6% | **worse** |
 | broadcast 64, LL | 8.0 | 7.8 | -2.6% | 3.3% | same within noise |
 | broadcast 1K, LL | 7.9 | 7.8 | -1.3% | 4.7% | same within noise |
 | broadcast 8K, LL | 9.1 | 9.0 | -1.1% | 2.0% | same within noise |
 | broadcast 64K, LL | 15.8 | 15.8 | +0.0% | 2.6% | same within noise |
 | broadcast 1M, LL | 20.6 | 20.3 | -1.5% | 2.0% | same within noise |
-| broadcast 4M, LL | 37.0 | 36.0 | -2.8% | 2.6% | **differs** |
-| alltoall 1K, LL | 5.8 | 6.0 | +3.3% | 2.0% | **differs** |
-| alltoall 8K, LL | 7.4 | 6.8 | -8.8% | 4.9% | **differs** |
-| alltoall 64K, LL | 12.2 | 11.8 | -3.4% | 2.0% | **differs** |
-| alltoall 1M, LL | 13.4 | 12.8 | -4.7% | 2.0% | **differs** |
-| alltoall 4M, LL | 21.8 | 20.8 | -4.8% | 2.5% | **differs** |
-| sendrecv 8, Ring/LL | 18.2 | 7.2 | -152.8% | 2.0% | **differs** |
-| sendrecv 64, Ring/LL | 7.3 | 8.2 | +11.0% | 3.3% | **differs** |
-| sendrecv 1K, Ring/LL | 7.6 | 8.1 | +6.2% | 4.5% | **differs** |
-| sendrecv 8K, Ring/LL | 20.9 | 9.8 | -113.3% | 3.0% | **differs** |
-| sendrecv 64K, Ring/LL | 24.9 | 14.0 | -77.9% | 2.0% | **differs** |
-| sendrecv 1M, Ring/LL | 63.3 | 29.8 | -112.4% | 2.0% | **differs** |
-| sendrecv 4M, Ring/LL | 192.0 | 91.3 | -110.3% | 2.0% | **differs** |
+| broadcast 4M, LL | 37.0 | 36.0 | -2.8% | 2.6% | **worse** |
+| alltoall 1K, LL | 5.8 | 6.0 | +3.3% | 2.0% | **better** |
+| alltoall 8K, LL | 7.4 | 6.8 | -8.8% | 4.9% | **worse** |
+| alltoall 64K, LL | 12.2 | 11.8 | -3.4% | 2.0% | **worse** |
+| alltoall 1M, LL | 13.4 | 12.8 | -4.7% | 2.0% | **worse** |
+| alltoall 4M, LL | 21.8 | 20.8 | -4.8% | 2.5% | **worse** |
+| sendrecv 8, Ring/LL | 18.2 | 7.2 | -152.8% | 2.0% | **worse** |
+| sendrecv 64, Ring/LL | 7.3 | 8.2 | +11.0% | 3.3% | **better** |
+| sendrecv 1K, Ring/LL | 7.6 | 8.1 | +6.2% | 4.5% | **better** |
+| sendrecv 8K, Ring/LL | 20.9 | 9.8 | -113.3% | 3.0% | **worse** |
+| sendrecv 64K, Ring/LL | 24.9 | 14.0 | -77.9% | 2.0% | **worse** |
+| sendrecv 1M, Ring/LL | 63.3 | 29.8 | -112.4% | 2.0% | **worse** |
+| sendrecv 4M, Ring/LL | 192.0 | 91.3 | -110.3% | 2.0% | **worse** |
 | all_reduce 8, Ring/LL | 14.3 | 14.1 | -1.4% | 2.7% | same within noise |
 | all_reduce 64, Ring/LL | 16.5 | 16.5 | +0.0% | 3.8% | same within noise |
-| all_reduce 1K, Ring/LL | 22.2 | 21.5 | -3.3% | 2.5% | **differs** |
-| all_reduce 8K, Ring/LL | 22.7 | 22.0 | -3.2% | 2.5% | **differs** |
+| all_reduce 1K, Ring/LL | 22.2 | 21.5 | -3.3% | 2.5% | **worse** |
+| all_reduce 8K, Ring/LL | 22.7 | 22.0 | -3.2% | 2.5% | **worse** |
 | all_reduce 64K, Ring/LL | 24.3 | 23.7 | -2.5% | 3.3% | same within noise |
-| all_reduce 1M, Ring/LL | 37.0 | 35.4 | -4.5% | 2.3% | **differs** |
-| all_reduce 4M, Ring/LL | 55.4 | 53.0 | -4.5% | 3.5% | **differs** |
-| all_gather 1K, Ring/LL | 9.0 | 8.8 | -2.3% | 2.0% | **differs** |
-| all_gather 8K, Ring/LL | 9.2 | 8.8 | -4.5% | 2.0% | **differs** |
-| all_gather 64K, Ring/LL | 10.8 | 10.5 | -2.9% | 2.0% | **differs** |
-| all_gather 1M, Ring/LL | 16.4 | 15.6 | -5.1% | 2.6% | **differs** |
-| all_gather 4M, Ring/LL | 22.7 | 22.0 | -3.2% | 2.0% | **differs** |
-| reduce_scatter 1K, Ring/LL | 14.6 | 13.9 | -5.0% | 2.0% | **differs** |
-| reduce_scatter 8K, Ring/LL | 15.2 | 14.2 | -7.0% | 2.7% | **differs** |
-| reduce_scatter 64K, Ring/LL | 15.9 | 15.2 | -4.6% | 2.7% | **differs** |
-| reduce_scatter 1M, Ring/LL | 16.6 | 16.1 | -3.1% | 2.6% | **differs** |
-| reduce_scatter 4M, Ring/LL | 32.2 | 30.9 | -4.2% | 2.0% | **differs** |
+| all_reduce 1M, Ring/LL | 37.0 | 35.4 | -4.5% | 2.3% | **worse** |
+| all_reduce 4M, Ring/LL | 55.4 | 53.0 | -4.5% | 3.5% | **worse** |
+| all_gather 1K, Ring/LL | 9.0 | 8.8 | -2.3% | 2.0% | **worse** |
+| all_gather 8K, Ring/LL | 9.2 | 8.8 | -4.5% | 2.0% | **worse** |
+| all_gather 64K, Ring/LL | 10.8 | 10.5 | -2.9% | 2.0% | **worse** |
+| all_gather 1M, Ring/LL | 16.4 | 15.6 | -5.1% | 2.6% | **worse** |
+| all_gather 4M, Ring/LL | 22.7 | 22.0 | -3.2% | 2.0% | **worse** |
+| reduce_scatter 1K, Ring/LL | 14.6 | 13.9 | -5.0% | 2.0% | **worse** |
+| reduce_scatter 8K, Ring/LL | 15.2 | 14.2 | -7.0% | 2.7% | **worse** |
+| reduce_scatter 64K, Ring/LL | 15.9 | 15.2 | -4.6% | 2.7% | **worse** |
+| reduce_scatter 1M, Ring/LL | 16.6 | 16.1 | -3.1% | 2.6% | **worse** |
+| reduce_scatter 4M, Ring/LL | 32.2 | 30.9 | -4.2% | 2.0% | **worse** |
 | broadcast 8, Ring/LL | 6.6 | 6.5 | -1.5% | 3.6% | same within noise |
 | broadcast 64, Ring/LL | 7.9 | 7.8 | -1.3% | 5.8% | same within noise |
-| broadcast 1K, Ring/LL | 7.9 | 7.7 | -2.6% | 2.0% | **differs** |
-| broadcast 8K, Ring/LL | 9.3 | 8.9 | -4.5% | 4.2% | **differs** |
+| broadcast 1K, Ring/LL | 7.9 | 7.7 | -2.6% | 2.0% | **worse** |
+| broadcast 8K, Ring/LL | 9.3 | 8.9 | -4.5% | 4.2% | **worse** |
 | broadcast 64K, Ring/LL | 15.9 | 15.9 | +0.0% | 2.0% | same within noise |
 | broadcast 1M, Ring/LL | 20.5 | 20.2 | -1.5% | 3.0% | same within noise |
 | broadcast 4M, Ring/LL | 36.6 | 35.8 | -2.2% | 2.8% | same within noise |
 | alltoall 1K, Ring/LL | 5.7 | 5.6 | -1.8% | 7.2% | same within noise |
-| alltoall 8K, Ring/LL | 7.3 | 6.7 | -9.0% | 3.5% | **differs** |
-| alltoall 64K, Ring/LL | 12.4 | 11.7 | -6.0% | 2.9% | **differs** |
-| alltoall 1M, Ring/LL | 13.7 | 12.8 | -7.0% | 2.8% | **differs** |
-| alltoall 4M, Ring/LL | 21.6 | 20.7 | -4.3% | 2.5% | **differs** |
+| alltoall 8K, Ring/LL | 7.3 | 6.7 | -9.0% | 3.5% | **worse** |
+| alltoall 64K, Ring/LL | 12.4 | 11.7 | -6.0% | 2.9% | **worse** |
+| alltoall 1M, Ring/LL | 13.7 | 12.8 | -7.0% | 2.8% | **worse** |
+| alltoall 4M, Ring/LL | 21.6 | 20.7 | -4.3% | 2.5% | **worse** |
 | sendrecv 8, Tree/LL | 7.5 | 7.6 | +1.3% | 2.0% | same within noise |
-| sendrecv 64, Tree/LL | 8.4 | 8.1 | -3.7% | 2.0% | **differs** |
+| sendrecv 64, Tree/LL | 8.4 | 8.1 | -3.7% | 2.0% | **worse** |
 | sendrecv 1K, Tree/LL | 8.0 | 8.0 | +0.0% | 3.2% | same within noise |
-| sendrecv 8K, Tree/LL | 10.2 | 9.8 | -4.1% | 2.0% | **differs** |
-| sendrecv 64K, Tree/LL | 14.3 | 13.9 | -2.9% | 2.7% | **differs** |
-| sendrecv 1M, Tree/LL | 31.3 | 29.9 | -4.7% | 2.3% | **differs** |
-| sendrecv 4M, Tree/LL | 95.5 | 91.5 | -4.4% | 2.2% | **differs** |
+| sendrecv 8K, Tree/LL | 10.2 | 9.8 | -4.1% | 2.0% | **worse** |
+| sendrecv 64K, Tree/LL | 14.3 | 13.9 | -2.9% | 2.7% | **worse** |
+| sendrecv 1M, Tree/LL | 31.3 | 29.9 | -4.7% | 2.3% | **worse** |
+| sendrecv 4M, Tree/LL | 95.5 | 91.5 | -4.4% | 2.2% | **worse** |
 | all_reduce 8, Tree/LL | 16.2 | 15.5 | -4.5% | 5.2% | same within noise |
-| all_reduce 64, Tree/LL | 16.3 | 15.3 | -6.54% | 6.5% | **differs** |
-| all_reduce 1K, Tree/LL | 17.7 | 16.7 | -6.0% | 5.6% | **differs** |
+| all_reduce 64, Tree/LL | 16.3 | 15.3 | -6.54% | 6.5% | **worse** |
+| all_reduce 1K, Tree/LL | 17.7 | 16.7 | -6.0% | 5.6% | **worse** |
 | all_reduce 8K, Tree/LL | 24.9 | 24.5 | -1.6% | 4.9% | same within noise |
-| all_reduce 64K, Tree/LL | 21.0 | 19.9 | -5.5% | 3.0% | **differs** |
-| all_reduce 1M, Tree/LL | 37.5 | 36.3 | -3.3% | 2.3% | **differs** |
-| all_reduce 4M, Tree/LL | 83.5 | 79.6 | -4.9% | 2.0% | **differs** |
-| all_gather 1K, Tree/LL | 9.2 | 8.7 | -5.7% | 2.0% | **differs** |
-| all_gather 8K, Tree/LL | 9.0 | 8.8 | -2.3% | 2.0% | **differs** |
-| all_gather 64K, Tree/LL | 11.1 | 10.6 | -4.7% | 3.0% | **differs** |
+| all_reduce 64K, Tree/LL | 21.0 | 19.9 | -5.5% | 3.0% | **worse** |
+| all_reduce 1M, Tree/LL | 37.5 | 36.3 | -3.3% | 2.3% | **worse** |
+| all_reduce 4M, Tree/LL | 83.5 | 79.6 | -4.9% | 2.0% | **worse** |
+| all_gather 1K, Tree/LL | 9.2 | 8.7 | -5.7% | 2.0% | **worse** |
+| all_gather 8K, Tree/LL | 9.0 | 8.8 | -2.3% | 2.0% | **worse** |
+| all_gather 64K, Tree/LL | 11.1 | 10.6 | -4.7% | 3.0% | **worse** |
 | all_gather 1M, Tree/LL | 16.0 | 15.7 | -1.9% | 2.6% | same within noise |
-| all_gather 4M, Tree/LL | 22.6 | 21.9 | -3.2% | 2.0% | **differs** |
-| reduce_scatter 1K, Tree/LL | 25.5 | 23.6 | -8.1% | 2.9% | **differs** |
-| reduce_scatter 8K, Tree/LL | 25.1 | 23.7 | -5.9% | 3.3% | **differs** |
-| reduce_scatter 64K, Tree/LL | 25.6 | 24.7 | -3.6% | 2.8% | **differs** |
-| reduce_scatter 1M, Tree/LL | 27.8 | 27.0 | -3.0% | 2.0% | **differs** |
-| reduce_scatter 4M, Tree/LL | 38.9 | 37.5 | -3.7% | 2.3% | **differs** |
-| broadcast 8, Tree/LL | 9.7 | 9.4 | -3.2% | 3.1% | **differs** |
-| broadcast 64, Tree/LL | 9.5 | 9.2 | -3.3% | 2.0% | **differs** |
+| all_gather 4M, Tree/LL | 22.6 | 21.9 | -3.2% | 2.0% | **worse** |
+| reduce_scatter 1K, Tree/LL | 25.5 | 23.6 | -8.1% | 2.9% | **worse** |
+| reduce_scatter 8K, Tree/LL | 25.1 | 23.7 | -5.9% | 3.3% | **worse** |
+| reduce_scatter 64K, Tree/LL | 25.6 | 24.7 | -3.6% | 2.8% | **worse** |
+| reduce_scatter 1M, Tree/LL | 27.8 | 27.0 | -3.0% | 2.0% | **worse** |
+| reduce_scatter 4M, Tree/LL | 38.9 | 37.5 | -3.7% | 2.3% | **worse** |
+| broadcast 8, Tree/LL | 9.7 | 9.4 | -3.2% | 3.1% | **worse** |
+| broadcast 64, Tree/LL | 9.5 | 9.2 | -3.3% | 2.0% | **worse** |
 | broadcast 1K, Tree/LL | 9.4 | 9.2 | -2.2% | 3.1% | same within noise |
-| broadcast 8K, Tree/LL | 10.2 | 9.9 | -3.03% | 3.0% | **differs** |
+| broadcast 8K, Tree/LL | 10.2 | 9.9 | -3.03% | 3.0% | **worse** |
 | broadcast 64K, Tree/LL | 27.0 | 26.4 | -2.3% | 2.4% | same within noise |
 | broadcast 1M, Tree/LL | 39.6 | 39.0 | -1.5% | 2.3% | same within noise |
 | broadcast 4M, Tree/LL | 67.3 | 65.9 | -2.1% | 2.2% | same within noise |
-| alltoall 1K, Tree/LL | 6.0 | 5.4 | -11.1% | 3.8% | **differs** |
-| alltoall 8K, Tree/LL | 7.0 | 6.7 | -4.5% | 2.0% | **differs** |
-| alltoall 64K, Tree/LL | 12.1 | 11.6 | -4.3% | 2.0% | **differs** |
-| alltoall 1M, Tree/LL | 13.2 | 12.8 | -3.1% | 2.8% | **differs** |
-| alltoall 4M, Tree/LL | 21.4 | 20.8 | -2.9% | 2.0% | **differs** |
+| alltoall 1K, Tree/LL | 6.0 | 5.4 | -11.1% | 3.8% | **worse** |
+| alltoall 8K, Tree/LL | 7.0 | 6.7 | -4.5% | 2.0% | **worse** |
+| alltoall 64K, Tree/LL | 12.1 | 11.6 | -4.3% | 2.0% | **worse** |
+| alltoall 1M, Tree/LL | 13.2 | 12.8 | -3.1% | 2.8% | **worse** |
+| alltoall 4M, Tree/LL | 21.4 | 20.8 | -2.9% | 2.0% | **worse** |
 
 What the setup and logs show for the rows that differ:
 
@@ -508,42 +508,42 @@ Default:
 
 | test | node6100 (Rocky 8) | node6101 (Ubuntu) | change | noise level | verdict |
 |---|---:|---:|---:|---:|---|
-| sendrecv 8, default | 7.36 | 7.09 | -3.8% | 3.4% | **differs** |
-| sendrecv 64, default | 8.16 | 7.94 | -2.8% | 2.0% | **differs** |
+| sendrecv 8, default | 7.36 | 7.09 | -3.8% | 3.4% | **worse** |
+| sendrecv 64, default | 8.16 | 7.94 | -2.8% | 2.0% | **worse** |
 | sendrecv 1K, default | 8.13 | 8.11 | -0.2% | 3.2% | same within noise |
-| sendrecv 8K, default | 10.12 | 9.78 | -3.5% | 3.0% | **differs** |
+| sendrecv 8K, default | 10.12 | 9.78 | -3.5% | 3.0% | **worse** |
 | sendrecv 64K, default | 14.12 | 13.92 | -1.4% | 2.7% | same within noise |
-| sendrecv 1M, default | 31.30 | 29.85 | -4.9% | 2.0% | **differs** |
-| sendrecv 4M, default | 95.72 | 91.34 | -4.8% | 2.1% | **differs** |
+| sendrecv 1M, default | 31.30 | 29.85 | -4.9% | 2.0% | **worse** |
+| sendrecv 4M, default | 95.72 | 91.34 | -4.8% | 2.1% | **worse** |
 | all_reduce 8, default | 15.86 | 15.00 | -5.7% | 7.8% | same within noise |
-| all_reduce 64, default | 6.00 | 6.32 | +5.1% | 2.0% | **differs** |
-| all_reduce 1K, default | 6.56 | 6.19 | -6.0% | 5.2% | **differs** |
+| all_reduce 64, default | 6.00 | 6.32 | +5.1% | 2.0% | **better** |
+| all_reduce 1K, default | 6.56 | 6.19 | -6.0% | 5.2% | **worse** |
 | all_reduce 8K, default | 6.31 | 6.38 | +1.1% | 2.0% | same within noise |
 | all_reduce 64K, default | 6.67 | 6.52 | -2.3% | 6.6% | same within noise |
-| all_reduce 1M, default | 21.25 | 20.40 | -4.2% | 2.0% | **differs** |
-| all_reduce 4M, default | 38.73 | 37.10 | -4.4% | 2.0% | **differs** |
+| all_reduce 1M, default | 21.25 | 20.40 | -4.2% | 2.0% | **worse** |
+| all_reduce 4M, default | 38.73 | 37.10 | -4.4% | 2.0% | **worse** |
 | all_gather 1K, default | 5.84 | 6.01 | +2.8% | 5.3% | same within noise |
 | all_gather 8K, default | 5.69 | 5.98 | +4.8% | 7.0% | same within noise |
 | all_gather 64K, default | 6.64 | 6.52 | -1.8% | 3.6% | same within noise |
-| all_gather 1M, default | 8.08 | 7.79 | -3.7% | 2.0% | **differs** |
+| all_gather 1M, default | 8.08 | 7.79 | -3.7% | 2.0% | **worse** |
 | all_gather 4M, default | 16.31 | 16.10 | -1.3% | 2.0% | same within noise |
-| reduce_scatter 1K, default | 10.80 | 10.23 | -5.6% | 3.0% | **differs** |
-| reduce_scatter 8K, default | 10.83 | 10.30 | -5.1% | 3.9% | **differs** |
-| reduce_scatter 64K, default | 11.91 | 11.38 | -4.7% | 2.9% | **differs** |
-| reduce_scatter 1M, default | 12.92 | 12.40 | -4.2% | 2.0% | **differs** |
-| reduce_scatter 4M, default | 20.16 | 19.17 | -5.2% | 2.5% | **differs** |
+| reduce_scatter 1K, default | 10.80 | 10.23 | -5.6% | 3.0% | **worse** |
+| reduce_scatter 8K, default | 10.83 | 10.30 | -5.1% | 3.9% | **worse** |
+| reduce_scatter 64K, default | 11.91 | 11.38 | -4.7% | 2.9% | **worse** |
+| reduce_scatter 1M, default | 12.92 | 12.40 | -4.2% | 2.0% | **worse** |
+| reduce_scatter 4M, default | 20.16 | 19.17 | -5.2% | 2.5% | **worse** |
 | broadcast 8, default | 6.46 | 6.47 | +0.2% | 2.0% | same within noise |
-| broadcast 64, default | 7.84 | 7.56 | -3.7% | 2.0% | **differs** |
-| broadcast 1K, default | 8.03 | 7.61 | -5.5% | 2.0% | **differs** |
-| broadcast 8K, default | 9.16 | 8.83 | -3.7% | 2.0% | **differs** |
+| broadcast 64, default | 7.84 | 7.56 | -3.7% | 2.0% | **worse** |
+| broadcast 1K, default | 8.03 | 7.61 | -5.5% | 2.0% | **worse** |
+| broadcast 8K, default | 9.16 | 8.83 | -3.7% | 2.0% | **worse** |
 | broadcast 64K, default | 15.74 | 15.79 | +0.3% | 2.0% | same within noise |
 | broadcast 1M, default | 38.96 | 38.96 | +0.0% | 2.3% | same within noise |
 | broadcast 4M, default | 65.89 | 65.72 | -0.3% | 2.0% | same within noise |
 | alltoall 1K, default | 5.60 | 5.70 | +1.8% | 3.8% | same within noise |
-| alltoall 8K, default | 7.45 | 6.80 | -9.6% | 2.0% | **differs** |
-| alltoall 64K, default | 12.27 | 11.69 | -5.0% | 2.9% | **differs** |
-| alltoall 1M, default | 13.64 | 12.88 | -5.9% | 2.8% | **differs** |
-| alltoall 4M, default | 21.43 | 20.78 | -3.1% | 2.0% | **differs** |
+| alltoall 8K, default | 7.45 | 6.80 | -9.6% | 2.0% | **worse** |
+| alltoall 64K, default | 12.27 | 11.69 | -5.0% | 2.9% | **worse** |
+| alltoall 1M, default | 13.64 | 12.88 | -5.9% | 2.8% | **worse** |
+| alltoall 4M, default | 21.43 | 20.78 | -3.1% | 2.0% | **worse** |
 
 `RCCL_DDA_ENABLE=0`:
 
@@ -560,7 +560,7 @@ Default:
 | all_reduce 64, RCCL_DDA_ENABLE=0 | 15.28 | 15.23 | -0.3% | 7.8% * | same within noise |
 | all_reduce 1K, RCCL_DDA_ENABLE=0 | 16.95 | 16.72 | -1.4% | 7.8% * | same within noise |
 | all_reduce 8K, RCCL_DDA_ENABLE=0 | 25.23 | 24.31 | -3.8% | 7.8% * | same within noise |
-| all_reduce 64K, RCCL_DDA_ENABLE=0 | 26.84 | 23.93 | -12.2% | 7.8% * | **differs** |
+| all_reduce 64K, RCCL_DDA_ENABLE=0 | 26.84 | 23.93 | -12.2% | 7.8% * | **worse** |
 | all_reduce 1M, RCCL_DDA_ENABLE=0 | 37.11 | 35.53 | -4.4% | 7.8% * | same within noise |
 | all_reduce 4M, RCCL_DDA_ENABLE=0 | 66.85 | 63.92 | -4.6% | 7.8% * | same within noise |
 | all_gather 1K, RCCL_DDA_ENABLE=0 | 8.92 | 8.83 | -1.0% | 7.8% * | same within noise |
@@ -580,7 +580,7 @@ Default:
 | broadcast 64K, RCCL_DDA_ENABLE=0 | 16.01 | 15.67 | -2.2% | 7.8% * | same within noise |
 | broadcast 1M, RCCL_DDA_ENABLE=0 | 39.03 | 39.25 | +0.6% | 7.8% * | same within noise |
 | broadcast 4M, RCCL_DDA_ENABLE=0 | 66.45 | 66.00 | -0.7% | 7.8% * | same within noise |
-| alltoall 1K, RCCL_DDA_ENABLE=0 | 9.35 | 8.66 | -8.0% | 7.8% * | **differs** |
+| alltoall 1K, RCCL_DDA_ENABLE=0 | 9.35 | 8.66 | -8.0% | 7.8% * | **worse** |
 | alltoall 8K, RCCL_DDA_ENABLE=0 | 9.27 | 8.69 | -6.7% | 7.8% * | same within noise |
 | alltoall 64K, RCCL_DDA_ENABLE=0 | 11.03 | 10.40 | -6.1% | 7.8% * | same within noise |
 | alltoall 1M, RCCL_DDA_ENABLE=0 | 16.08 | 15.60 | -3.1% | 7.8% * | same within noise |
@@ -596,14 +596,14 @@ Default:
 
 | test | node6100 (Rocky 8), TFLOP/s | node6101 (Ubuntu), TFLOP/s | change | noise level | verdict |
 |---|---:|---:|---:|---:|---|
-| 1 GPU | 62.2 | 60.9 | +2.13% | 2.1% * | **differs** |
-| 2 GPUs | 128.5 | 123.3 | +4.2% | 2.1% * | **differs** |
-| 3 GPUs | 195.2 | 187.2 | +4.3% | 2.1% * | **differs** |
-| 4 GPUs | 253.5 | 243.9 | +3.9% | 2.1% | **differs** |
-| 5 GPUs | 328.3 | 315.3 | +4.1% | 2.1% * | **differs** |
-| 6 GPUs | 385.5 | 370.3 | +4.1% | 2.0% | **differs** |
-| 7 GPUs | 460.8 | 443.2 | +4.0% | 2.1% * | **differs** |
-| 8 GPUs | 512.0 | 496.4 | +3.1% | 2.1% | **differs** |
+| 1 GPU | 62.2 | 60.9 | +2.13% | 2.1% * | **better** |
+| 2 GPUs | 128.5 | 123.3 | +4.2% | 2.1% * | **better** |
+| 3 GPUs | 195.2 | 187.2 | +4.3% | 2.1% * | **better** |
+| 4 GPUs | 253.5 | 243.9 | +3.9% | 2.1% | **better** |
+| 5 GPUs | 328.3 | 315.3 | +4.1% | 2.1% * | **better** |
+| 6 GPUs | 385.5 | 370.3 | +4.1% | 2.0% | **better** |
+| 7 GPUs | 460.8 | 443.2 | +4.0% | 2.1% * | **better** |
+| 8 GPUs | 512.0 | 496.4 | +3.1% | 2.1% | **better** |
 
 What the setup and logs show:
 
