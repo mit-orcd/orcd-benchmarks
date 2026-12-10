@@ -48,7 +48,7 @@ MPIARGS=(--prefix "$MPI" -np "$G" --bind-to none --map-by "ppr:$(( G > 8 ? 8 : G
 #            same-subnet ones (UCX_IB_ROCE_LOCAL_SUBNET); TCP on $NET_IF only for connection setup.
 if (( G > 8 )); then
   RAILS=$(printf 'ionic_%d:1,' 0 1 2 3 4 5 6 7)
-  MPIARGS+=(--host "$(hostname -s).inband:8,$PEER:8" --mca plm_rsh_args "-o BatchMode=yes"
+  MPIARGS+=(--host "${HPL_HOSTS:-$(hostname -s).inband:8,$PEER:8}" --mca plm_rsh_args "-o BatchMode=yes"
             --mca oob_tcp_if_include "$NET_IF"
             -x UCX_TLS="${UCX_TLS:-self,sm,rocm,rc_verbs,tcp}" -x UCX_NET_DEVICES="${UCX_NET_DEVICES:-$RAILS$NET_IF}"
             -x UCX_IB_ROCE_LOCAL_SUBNET=y)

@@ -18,8 +18,14 @@ B=$(readlink -f ~/orcd/scratch)/rocky8-$TAG-build
 J=$(nproc); ST=$LOGS/BUILD_rccl_new.txt
 say() { echo "[$(date -Iseconds)] $*" | tee -a "$ST"; }
 rm -f "$PREFIX/READY" "$PREFIX/FAILED"
+# The library must run on the Rocky 8.10 containers (glibc 2.28): build only on Rocky 8.
+if ! grep -q '^VERSION_ID="8' /etc/os-release || [[ $(ldd --version | head -1) != *2.28 ]]; then
+  say "ABORT: $(hostname -s) is $(. /etc/os-release; echo $PRETTY_NAME), $(ldd --version | head -1); build needs Rocky 8 / glibc 2.28"
+  echo "wrong OS on $(hostname -s)" > "$PREFIX.FAILED"; exit 1
+fi
 GCCROOT=$(dirname "$(dirname "$(command -v g++)")")
 say "RCCL $TAG build start on $(hostname -s) ($(. /etc/os-release; echo $PRETTY_NAME), $(ldd --version | head -1)), gcc $(g++ -dumpfullversion), cmake $(cmake --version | head -1 | awk '{print $3}'), python $(python3 -V 2>&1), $J cores; source $(git -C "$S" log -1 --format='%h %cI')"
+export ROCM_PATH="$R" HIP_PATH="$R"   # RCCL toolchain-linux.cmake reads $ROCM_PATH again inside try_compile (-D is not passed there)
 build() {
   rm -rf "$B"; mkdir -p "$B"
   cmake -S "$S" -B "$B" -DCMAKE_BUILD_TYPE=Release -DROCM_PATH="$R" -DCMAKE_PREFIX_PATH="$R" \

@@ -42,10 +42,10 @@ rccl() {
   echo "$1|$2|$3|$5|$d" >> "$OUT/rccl_runs.txt"
   say "rccl $1 (PPN=$3, ${5:-default}): $(awk '$1!="collective" && $2 ~ /^[0-9]+$/ {printf "%s %sus; ", $1, $6}' "$d/rccl_summary.txt" 2>/dev/null)"
 }
-TWO="node6100.inband node6101.inband"; ONE="node6100.inband"
+TWO=${LAT_TWO:-"node6100.inband node6101.inband"}; ONE=${LAT_ONE:-"node6100.inband"}
 COLLS="sendrecv all_reduce all_gather reduce_scatter broadcast alltoall"
 SETTINGS=("default|")
-SETTINGS+=("netib|NCCL_NET=IB")   # as the ROCm 7.14 run
+[[ ${LAT_NO_NETIB:-0} == 1 ]] || SETTINGS+=("netib|NCCL_NET=IB")   # as the ROCm 7.14 run (needs RDMA devices)
 # extra "tag|ENV" setting, e.g. the all_reduce fix chosen by pick_fix_rocm10.2.py
 [[ -n ${LAT_EXTRA_SETTINGS:-} ]] && SETTINGS+=("$LAT_EXTRA_SETTINGS")
 for s in "${SETTINGS[@]}"; do

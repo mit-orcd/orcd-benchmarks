@@ -43,7 +43,9 @@ if [[ $rc -ne 0 || -z "$busbw" || "$busbw" == "-" ]]; then
   exit 1
 fi
 info=$(ls "$smoke_dir"/nccl_info_*.log 2>/dev/null | head -1)
-if [[ -z $info ]] || grep -aq 'via NET/Socket' "$info" || ! grep -aq 'via NET/IB' "$info"; then
+if [[ ${ALLOW_SOCKET:-0} == 1 ]]; then   # Rocky 8 Slurm containers: no RDMA devices, TCP on $NET_IF
+  say "ALLOW_SOCKET=1: transport check skipped; channels: $(grep -a -oE 'via NET/[A-Za-z-]+' "$info" | sort | uniq -c | tr -s ' ' | tr '\n' ';')"
+elif [[ -z $info ]] || grep -aq 'via NET/Socket' "$info" || ! grep -aq 'via NET/IB' "$info"; then
   say "ABORT: RCCL is not on NET/IB (RoCE ionic_*) -- see ${info:-$smoke_dir}"
   exit 1
 fi

@@ -1,0 +1,169 @@
+== node6100-c1  Rocky Linux 8.10 (Green Obsidian)  kernel 6.17.0-42-generic
+net: lo               UNKNOWN        127.0.0.1/8 ::1/128  mv0@if2          UP             10.1.61.64/16 fe80::d0cd:5cff:feae:ba05/64  
+container rdma-core: libibverbs-2604.0.7-1.el8.x86_64 rdma-core-2604.0.7-1.el8.x86_64 ; providers: libmlx5-rdmav59.so 
+kernel modules: ionic_rdma ib_peer_mem mlx5_ib ib_uverbs ionic 
+ionic module version: 26.08.17.001 ionic_rdma: 26.08.17.001
+ibp212s0       drv=mlx5_core pci=0000:d4:00.0 numa=0 4: ACTIVE 400 Gb/sec (4X NDR) InfiniBand gid1=fe80:0000:0000:0000:0000:0000:0000:0000 (IB/RoCE v1)
+rocep171s0     drv=ionic     pci=0000:ab:00.0 numa=0 4: ACTIVE 400 Gb/sec (4X NDR) Ethernet gid1=0000:0000:0000:0000:0000:ffff:ac19:3dc1 (RoCE v2)
+roceP1p169s0   drv=ionic     pci=0001:a9:00.0 numa=1 4: ACTIVE 400 Gb/sec (4X NDR) Ethernet gid1=0000:0000:0000:0000:0000:ffff:ac19:3d01 (RoCE v2)
+roceP1p214s0   drv=ionic     pci=0001:d6:00.0 numa=1 4: ACTIVE 400 Gb/sec (4X NDR) Ethernet gid1=0000:0000:0000:0000:0000:ffff:ac19:3da1 (RoCE v2)
+roceP1p56s0    drv=ionic     pci=0001:38:00.0 numa=1 4: ACTIVE 400 Gb/sec (4X NDR) Ethernet gid1=0000:0000:0000:0000:0000:ffff:ac19:3d41 (RoCE v2)
+roceP1p6s0     drv=ionic     pci=0001:06:00.0 numa=1 4: ACTIVE 400 Gb/sec (4X NDR) Ethernet gid1=0000:0000:0000:0000:0000:ffff:ac19:3de1 (RoCE v2)
+rocep216s0     drv=ionic     pci=0000:d8:00.0 numa=0 4: ACTIVE 400 Gb/sec (4X NDR) Ethernet gid1=0000:0000:0000:0000:0000:ffff:ac19:3d61 (RoCE v2)
+rocep57s0      drv=ionic     pci=0000:39:00.0 numa=0 4: ACTIVE 400 Gb/sec (4X NDR) Ethernet gid1=0000:0000:0000:0000:0000:ffff:ac19:3d81 (RoCE v2)
+rocep6s0       drv=ionic     pci=0000:06:00.0 numa=0 4: ACTIVE 400 Gb/sec (4X NDR) Ethernet gid1=0000:0000:0000:0000:0000:ffff:ac19:3d21 (RoCE v2)
+--- rdma link
+link ibp212s0/1 subnet_prefix fe80:0000:0000:0000 lid 612 sm_lid 1817 lmc 0 state ACTIVE physical_state LINK_UP 
+link rocep6s0/1 state ACTIVE physical_state LINK_UP 
+link rocep57s0/1 state ACTIVE physical_state LINK_UP 
+link rocep171s0/1 state ACTIVE physical_state LINK_UP 
+link rocep216s0/1 state ACTIVE physical_state LINK_UP 
+link roceP1p6s0/1 state ACTIVE physical_state LINK_UP 
+link roceP1p56s0/1 state ACTIVE physical_state LINK_UP 
+link roceP1p169s0/1 state ACTIVE physical_state LINK_UP 
+link roceP1p214s0/1 state ACTIVE physical_state LINK_UP 
+--- rdma system
+netns shared copy-on-fork on
+--- ibv_devices, container rdma-core
+    device          	   node GUID
+    ------          	----------------
+    ibp212s0        	5c25730300ca5e6e
+--- ibv_devices, rdma-core 66.0
+    device          	   node GUID
+    ------          	----------------
+    rocep216s0      	069081fffe668a48
+    rocep57s0       	069081fffe66ad40
+    ibp212s0        	5c25730300ca5e6e
+    roceP1p169s0    	069081fffe685050
+    roceP1p6s0      	069081fffe66f5d0
+    rocep171s0      	069081fffe6704d0
+    rocep6s0        	069081fffe670cb0
+    roceP1p214s0    	069081fffe66aab8
+    roceP1p56s0     	069081fffe66ada0
+--- ibv_devinfo rocep6s0, rdma-core 66.0
+hca_id:	rocep6s0
+	transport:			InfiniBand (0)
+	fw_ver:				1.117.5-a-196
+	node_guid:			0690:81ff:fe67:0cb0
+	sys_image_guid:			0690:81ff:fe67:0cb0
+	vendor_id:			0x1dd8
+	vendor_part_id:			4098
+	hw_ver:				0x0
+	phys_port_cnt:			1
+	max_mr_size:			0xffffffffffffffff
+	page_size_cap:			0x40201000
+	max_qp:				4096
+	max_qp_wr:			65535
+	device_cap_flags:		0x01220000
+					MEM_WINDOW
+					MEM_MGT_EXTENSIONS
+					MEM_WINDOW_TYPE_2B
+	max_sge:			8
+	max_sge_rd:			8
+	max_cq:				3968
+	max_cqe:			65435
+	max_mr:				16383
+	max_pd:				1024
+	max_qp_rd_atom:			16
+	max_ee_rd_atom:			0
+	max_res_rd_atom:		16
+	max_qp_init_rd_atom:		16
+	max_ee_init_rd_atom:		0
+	atomic_cap:			ATOMIC_GLOB (2)
+	max_ee:				0
+	max_rdd:			0
+	max_mw:				16384
+	max_raw_ipv6_qp:		0
+	max_raw_ethy_qp:		0
+	max_mcast_grp:			0
+	max_mcast_qp_attach:		0
+	max_total_mcast_qp_attach:	0
+	max_ah:				4096
+	max_fmr:			0
+	max_srq:			256
+--- GPUs (PCI order)
+0000:0b:00.0 0000:3c:00.0 0000:9b:00.0 0000:a7:00.0 0000:db:00.0 0001:0c:00.0 0001:3c:00.0 0001:a5:00.0 0001:db:00.0 amdgpu_xcp_0 amdgpu_xcp_1 amdgpu_xcp_10 amdgpu_xcp_11 amdgpu_xcp_12 amdgpu_xcp_13 amdgpu_xcp_14 amdgpu_xcp_15 amdgpu_xcp_16 amdgpu_xcp_17 amdgpu_xcp_18 amdgpu_xcp_19 amdgpu_xcp_2 amdgpu_xcp_20 amdgpu_xcp_21 amdgpu_xcp_22 amdgpu_xcp_23 amdgpu_xcp_24 amdgpu_xcp_25 amdgpu_xcp_26 amdgpu_xcp_27 amdgpu_xcp_28 amdgpu_xcp_29 amdgpu_xcp_3 amdgpu_xcp_30 amdgpu_xcp_31 amdgpu_xcp_32 amdgpu_xcp_33 amdgpu_xcp_34 amdgpu_xcp_35 amdgpu_xcp_36 amdgpu_xcp_37 amdgpu_xcp_38 amdgpu_xcp_39 amdgpu_xcp_4 amdgpu_xcp_40 amdgpu_xcp_41 amdgpu_xcp_42 amdgpu_xcp_43 amdgpu_xcp_44 amdgpu_xcp_45 amdgpu_xcp_46 amdgpu_xcp_47 amdgpu_xcp_48 amdgpu_xcp_49 amdgpu_xcp_5 amdgpu_xcp_50 amdgpu_xcp_51 amdgpu_xcp_52 amdgpu_xcp_53 amdgpu_xcp_54 amdgpu_xcp_55 amdgpu_xcp_6 amdgpu_xcp_7 amdgpu_xcp_8 amdgpu_xcp_9 card0 
+== node6101-c1  Rocky Linux 8.10 (Green Obsidian)  kernel 6.17.0-42-generic
+net: lo               UNKNOWN        127.0.0.1/8 ::1/128  mv0@if2          UP             10.1.61.80/16 fe80::d023:edff:fe0f:3cfe/64  
+container rdma-core: libibverbs-48.0-1.el8.x86_64 ; providers: libbnxt_re-rdmav34.so libcxgb4-rdmav34.so libefa-rdmav34.so libhfi1verbs-rdmav34.so libhns-rdmav34.so libirdma-rdmav34.so libmana-rdmav34.so libmlx4-rdmav34.so libmlx5-rdmav34.so libqedr-rdmav34.so librxe-rdmav34.so libsiw-rdmav34.so libvmw_pvrdma-rdmav34.so 
+kernel modules: mlx5_ib ionic_rdma ib_peer_mem ib_uverbs ionic 
+ionic module version: 26.08.17.001 ionic_rdma: 26.08.17.001
+ibp212s0       drv=mlx5_core pci=0000:d4:00.0 numa=0 4: ACTIVE 400 Gb/sec (4X NDR) InfiniBand gid1=fe80:0000:0000:0000:0000:0000:0000:0000 (IB/RoCE v1)
+rocep171s0     drv=ionic     pci=0000:ab:00.0 numa=0 4: ACTIVE 400 Gb/sec (4X NDR) Ethernet gid1=0000:0000:0000:0000:0000:ffff:ac19:3dc2 (RoCE v2)
+roceP1p169s0   drv=ionic     pci=0001:a9:00.0 numa=1 4: ACTIVE 400 Gb/sec (4X NDR) Ethernet gid1=0000:0000:0000:0000:0000:ffff:ac19:3d02 (RoCE v2)
+roceP1p214s0   drv=ionic     pci=0001:d6:00.0 numa=1 4: ACTIVE 400 Gb/sec (4X NDR) Ethernet gid1=0000:0000:0000:0000:0000:ffff:ac19:3da2 (RoCE v2)
+roceP1p56s0    drv=ionic     pci=0001:38:00.0 numa=1 4: ACTIVE 400 Gb/sec (4X NDR) Ethernet gid1=0000:0000:0000:0000:0000:ffff:ac19:3d42 (RoCE v2)
+roceP1p6s0     drv=ionic     pci=0001:06:00.0 numa=1 4: ACTIVE 400 Gb/sec (4X NDR) Ethernet gid1=0000:0000:0000:0000:0000:ffff:ac19:3de2 (RoCE v2)
+rocep216s0     drv=ionic     pci=0000:d8:00.0 numa=0 4: ACTIVE 400 Gb/sec (4X NDR) Ethernet gid1=0000:0000:0000:0000:0000:ffff:ac19:3d62 (RoCE v2)
+rocep57s0      drv=ionic     pci=0000:39:00.0 numa=0 4: ACTIVE 400 Gb/sec (4X NDR) Ethernet gid1=0000:0000:0000:0000:0000:ffff:ac19:3d82 (RoCE v2)
+rocep6s0       drv=ionic     pci=0000:06:00.0 numa=0 4: ACTIVE 400 Gb/sec (4X NDR) Ethernet gid1=0000:0000:0000:0000:0000:ffff:ac19:3d22 (RoCE v2)
+--- rdma link
+link ibp212s0/1 subnet_prefix fe80:0000:0000:0000 lid 611 sm_lid 1817 lmc 0 state ACTIVE physical_state LINK_UP 
+link rocep6s0/1 state ACTIVE physical_state LINK_UP 
+link rocep57s0/1 state ACTIVE physical_state LINK_UP 
+link rocep171s0/1 state ACTIVE physical_state LINK_UP 
+link rocep216s0/1 state ACTIVE physical_state LINK_UP 
+link roceP1p6s0/1 state ACTIVE physical_state LINK_UP 
+link roceP1p56s0/1 state ACTIVE physical_state LINK_UP 
+link roceP1p169s0/1 state ACTIVE physical_state LINK_UP 
+link roceP1p214s0/1 state ACTIVE physical_state LINK_UP 
+--- rdma system
+netns shared copy-on-fork on
+--- ibv_devices, container rdma-core
+environment: line 17: /usr/bin/ibv_devices: No such file or directory
+(no ibv_devices in container)
+--- ibv_devices, rdma-core 66.0
+    device          	   node GUID
+    ------          	----------------
+    rocep216s0      	069081fffe6d1088
+    rocep57s0       	069081fffe6c1c68
+    ibp212s0        	5c25730300ca604e
+    roceP1p169s0    	069081fffe669a20
+    roceP1p6s0      	069081fffe6bf1c0
+    rocep171s0      	069081fffe6bba70
+    rocep6s0        	069081fffe668028
+    roceP1p214s0    	069081fffe66b220
+    roceP1p56s0     	069081fffe6c2eb0
+--- ibv_devinfo rocep6s0, rdma-core 66.0
+hca_id:	rocep6s0
+	transport:			InfiniBand (0)
+	fw_ver:				1.117.5-a-196
+	node_guid:			0690:81ff:fe66:8028
+	sys_image_guid:			0690:81ff:fe66:8028
+	vendor_id:			0x1dd8
+	vendor_part_id:			4098
+	hw_ver:				0x0
+	phys_port_cnt:			1
+	max_mr_size:			0xffffffffffffffff
+	page_size_cap:			0x40201000
+	max_qp:				4096
+	max_qp_wr:			65535
+	device_cap_flags:		0x01220000
+					MEM_WINDOW
+					MEM_MGT_EXTENSIONS
+					MEM_WINDOW_TYPE_2B
+	max_sge:			8
+	max_sge_rd:			8
+	max_cq:				3968
+	max_cqe:			65435
+	max_mr:				16383
+	max_pd:				1024
+	max_qp_rd_atom:			16
+	max_ee_rd_atom:			0
+	max_res_rd_atom:		16
+	max_qp_init_rd_atom:		16
+	max_ee_init_rd_atom:		0
+	atomic_cap:			ATOMIC_GLOB (2)
+	max_ee:				0
+	max_rdd:			0
+	max_mw:				16384
+	max_raw_ipv6_qp:		0
+	max_raw_ethy_qp:		0
+	max_mcast_grp:			0
+	max_mcast_qp_attach:		0
+	max_total_mcast_qp_attach:	0
+	max_ah:				4096
+	max_fmr:			0
+	max_srq:			256
+--- GPUs (PCI order)
+0000:0b:00.0 0000:3c:00.0 0000:9b:00.0 0000:a7:00.0 0000:db:00.0 0001:0c:00.0 0001:3c:00.0 0001:a5:00.0 0001:db:00.0 amdgpu_xcp_0 amdgpu_xcp_1 amdgpu_xcp_10 amdgpu_xcp_11 amdgpu_xcp_12 amdgpu_xcp_13 amdgpu_xcp_14 amdgpu_xcp_15 amdgpu_xcp_16 amdgpu_xcp_17 amdgpu_xcp_18 amdgpu_xcp_19 amdgpu_xcp_2 amdgpu_xcp_20 amdgpu_xcp_21 amdgpu_xcp_22 amdgpu_xcp_23 amdgpu_xcp_24 amdgpu_xcp_25 amdgpu_xcp_26 amdgpu_xcp_27 amdgpu_xcp_28 amdgpu_xcp_29 amdgpu_xcp_3 amdgpu_xcp_30 amdgpu_xcp_31 amdgpu_xcp_32 amdgpu_xcp_33 amdgpu_xcp_34 amdgpu_xcp_35 amdgpu_xcp_36 amdgpu_xcp_37 amdgpu_xcp_38 amdgpu_xcp_39 amdgpu_xcp_4 amdgpu_xcp_40 amdgpu_xcp_41 amdgpu_xcp_42 amdgpu_xcp_43 amdgpu_xcp_44 amdgpu_xcp_45 amdgpu_xcp_46 amdgpu_xcp_47 amdgpu_xcp_48 amdgpu_xcp_49 amdgpu_xcp_5 amdgpu_xcp_50 amdgpu_xcp_51 amdgpu_xcp_52 amdgpu_xcp_53 amdgpu_xcp_54 amdgpu_xcp_55 amdgpu_xcp_6 amdgpu_xcp_7 amdgpu_xcp_8 amdgpu_xcp_9 card0 

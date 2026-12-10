@@ -12,6 +12,7 @@ node6100 ran as the Slurm node `node6100-c1`: a Rocky Linux 8.10 container on th
 - Why runs: debug logs and timing with and without `RCCL_DDA_ENABLE=0` ran.
 - rocHPL: 1-8 GPUs, all 8 runs passed the residual check, 512.0 TFLOP/s on 8 GPUs.
 - Earlier attempts of latency, why runs and rocHPL failed. Section 8 lists them with the reasons.
+- node6102-c1 and node6103-c1 (same tests, 2026-12-10) do not give the same 1-node results as node6100-c1 in every row: rows with |change| > 10% are RVS FP4 with several GPUs in one process (both nodes), FP4 one process for 8 GPUs (node6103-c1), single RCCL bandwidth points (both nodes, -10.1% to -18.3%), RCCL latency `NCCL_ALGO=Ring NCCL_PROTO=LL` sendrecv at 8 B and 8K-4M (both nodes 43.8-60.4% faster than node6100-c1), Ring/LL alltoall 1K (node6102-c1), all_reduce 1K (node6103-c1) and all_reduce 64K with `RCCL_DDA_ENABLE=0` (both nodes); details in [`node-comparison-rocky8.md`](node-comparison-rocky8.md).
 
 ## Setup
 

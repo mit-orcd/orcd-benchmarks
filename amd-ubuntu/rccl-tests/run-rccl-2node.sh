@@ -39,6 +39,7 @@ SUM=$OUT/rccl_summary.txt
 assert_gpus_idle
 for h in "${HOSTS[@]}"; do
   [[ $h == localhost ]] && continue   # local 1-node run (MPI_LOCAL_HOST=localhost): no ssh
+  [[ ${SKIP_SSH_CHECK:-0} == 1 ]] && continue   # Slurm allocation: mpirun starts ranks via srun (plm slurm)
   ssh -o BatchMode=yes -o ConnectTimeout=10 "$h" true || { echo "ERROR: cannot ssh to $h" >&2; exit 1; }
   b=$(ssh -o BatchMode=yes "$h" "rocm-smi --showuse 2>/dev/null | awk '/GPU use/ {print \$NF}' | grep -cv '^0\$'")
   [[ "${b:-0}" -eq 0 ]] || echo "WARNING: $b GPU(s) busy on $h"
