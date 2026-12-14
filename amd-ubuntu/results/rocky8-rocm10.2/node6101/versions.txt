@@ -1,0 +1,16 @@
+[rocm10.2]
+rocm=10.2.0
+hip=7.17.26434-0000000
+rccl=2.32.3
+hipblaslt=1.5.0
+rocblas=5.8.0
+clang=AMD clang version 24.0.0git (https://github.com/ROCm/llvm-project.git bdc35841c97ff51400273b91d7bc05c96e19c2d9)
+[host]
+driver=6.19.14.31400100
+kernel=6.17.0-42-generic
+os=Rocky Linux 8.10 (Green Obsidian)
+ucx=1.18.0
+openmpi=mpirun (Open MPI) 5.0.8
+rochpl=d76d0c3
+rvs_commit=c82e4aeb
+builds=amd-software/rocky8, rccl-tests build-rocm10.2-rocky8, rochpl/build-rocm10.2-rocky8

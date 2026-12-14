@@ -1,0 +1,22 @@
+nodes=node6100-c1,node6101-c1
+--- node6100-c1
+node6100-c1
+lo               UNKNOWN        127.0.0.1/8 ::1/128  mv0@if2          UP             10.1.61.64/16 fe80::d0cd:5cff:feae:ba05/64  
+by-ibdev
+by-path
+issm0
+ibp212s0
+rocep171s0
+roceP1p169s0
+--- node6101-c1
+node6101-c1
+lo               UNKNOWN        127.0.0.1/8 ::1/128  mv0@if2          UP             10.1.61.80/16 fe80::d023:edff:fe0f:3cfe/64  
+by-ibdev
+by-path
+issm0
+ibp212s0
+rocep171s0
+roceP1p169s0
+--- mpirun hostname test
+node6100-c1
+node6101-c1
