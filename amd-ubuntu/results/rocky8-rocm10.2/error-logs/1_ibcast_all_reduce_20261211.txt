@@ -1,0 +1,647 @@
+[node6100-c1:108278] SET NCCL_IB_DISABLE=0
+[node6100-c1:108278] SET NCCL_IB_HCA=rocep6s0,rocep57s0,rocep171s0,rocep216s0,roceP1p6s0,roceP1p56s0,roceP1p169s0,roceP1p214s0
+[node6100-c1:108278] SET NCCL_IB_GID_INDEX=1
+[node6100-c1:108278] SET NCCL_SOCKET_IFNAME=mv0
+[node6100-c1:108278] SET NCCL_DEBUG_SUBSYS=INIT,NET
+[node6100-c1:108278] SET NCCL_DEBUG=WARN
+[1797011257.380954] [node6100-c1:108299:0]        rc_iface.c:514  UCX  ERROR rocep216s0: ibv_create_srq() failed: Operation not supported
+[1797011257.382262] [node6100-c1:108297:0]        rc_iface.c:514  UCX  ERROR rocep216s0: ibv_create_srq() failed: Operation not supported
+[1797011257.390159] [node6100-c1:108299:0]      ucp_worker.c:1413 UCX  ERROR uct_iface_open(rc_verbs/rocep216s0:1) failed: Input/output error
+[node6100-c1:108299] pml_ucx.c:313  Error: Failed to create UCP worker
+[1797011257.390673] [node6100-c1:108297:0]      ucp_worker.c:1413 UCX  ERROR uct_iface_open(rc_verbs/rocep216s0:1) failed: Input/output error
+[node6100-c1:108297] pml_ucx.c:313  Error: Failed to create UCP worker
+[1797011257.410750] [node6100-c1:108294:0]        rc_iface.c:514  UCX  ERROR rocep216s0: ibv_create_srq() failed: Operation not supported
+[1797011257.421164] [node6100-c1:108295:0]        rc_iface.c:514  UCX  ERROR rocep216s0: ibv_create_srq() failed: Operation not supported
+[1797011257.425967] [node6100-c1:108294:0]      ucp_worker.c:1413 UCX  ERROR uct_iface_open(rc_verbs/rocep216s0:1) failed: Input/output error
+[node6100-c1:108294] pml_ucx.c:313  Error: Failed to create UCP worker
+[1797011257.430768] [node6100-c1:108295:0]      ucp_worker.c:1413 UCX  ERROR uct_iface_open(rc_verbs/rocep216s0:1) failed: Input/output error
+[node6100-c1:108295] pml_ucx.c:313  Error: Failed to create UCP worker
+[1797011257.474660] [node6100-c1:108300:0]        rc_iface.c:514  UCX  ERROR rocep216s0: ibv_create_srq() failed: Operation not supported
+[1797011257.488253] [node6100-c1:108296:0]        rc_iface.c:514  UCX  ERROR rocep216s0: ibv_create_srq() failed: Operation not supported
+[1797011257.494649] [node6100-c1:108301:0]        rc_iface.c:514  UCX  ERROR rocep216s0: ibv_create_srq() failed: Operation not supported
+[1797011257.498656] [node6100-c1:108298:0]        rc_iface.c:514  UCX  ERROR rocep216s0: ibv_create_srq() failed: Operation not supported
+[1797011257.506660] [node6100-c1:108300:0]      ucp_worker.c:1413 UCX  ERROR uct_iface_open(rc_verbs/rocep216s0:1) failed: Input/output error
+[node6100-c1:108300] pml_ucx.c:313  Error: Failed to create UCP worker
+[1797011257.514661] [node6100-c1:108296:0]      ucp_worker.c:1413 UCX  ERROR uct_iface_open(rc_verbs/rocep216s0:1) failed: Input/output error
+[node6100-c1:108296] pml_ucx.c:313  Error: Failed to create UCP worker
+[1797011257.517864] [node6100-c1:108301:0]      ucp_worker.c:1413 UCX  ERROR uct_iface_open(rc_verbs/rocep216s0:1) failed: Input/output error
+[node6100-c1:108301] pml_ucx.c:313  Error: Failed to create UCP worker
+[1797011257.519467] [node6100-c1:108298:0]      ucp_worker.c:1413 UCX  ERROR uct_iface_open(rc_verbs/rocep216s0:1) failed: Input/output error
+[node6100-c1:108298] pml_ucx.c:313  Error: Failed to create UCP worker
+[1797011262.903000] [node6101-c1:7463 :0]        rc_iface.c:514  UCX  ERROR rocep216s0: ibv_create_srq() failed: Operation not supported
+[1797011262.909415] [node6101-c1:7463 :0]      ucp_worker.c:1413 UCX  ERROR uct_iface_open(rc_verbs/rocep216s0:1) failed: Input/output error
+[node6101-c1:07463] pml_ucx.c:313  Error: Failed to create UCP worker
+[1797011262.945199] [node6101-c1:7467 :0]        rc_iface.c:514  UCX  ERROR rocep216s0: ibv_create_srq() failed: Operation not supported
+[1797011262.955142] [node6101-c1:7467 :0]      ucp_worker.c:1413 UCX  ERROR uct_iface_open(rc_verbs/rocep216s0:1) failed: Input/output error
+[node6101-c1:07467] pml_ucx.c:313  Error: Failed to create UCP worker
+[1797011262.961108] [node6101-c1:7466 :0]        rc_iface.c:514  UCX  ERROR rocep216s0: ibv_create_srq() failed: Operation not supported
+[1797011262.981811] [node6101-c1:7470 :0]        rc_iface.c:514  UCX  ERROR rocep216s0: ibv_create_srq() failed: Operation not supported
+[1797011262.985499] [node6101-c1:7472 :0]        rc_iface.c:514  UCX  ERROR rocep216s0: ibv_create_srq() failed: Operation not supported
+[1797011262.992098] [node6101-c1:7465 :0]        rc_iface.c:514  UCX  ERROR rocep216s0: ibv_create_srq() failed: Operation not supported
+[1797011262.995654] [node6101-c1:7466 :0]      ucp_worker.c:1413 UCX  ERROR uct_iface_open(rc_verbs/rocep216s0:1) failed: Input/output error
+[node6101-c1:07466] pml_ucx.c:313  Error: Failed to create UCP worker
+[1797011263.009208] [node6101-c1:7470 :0]      ucp_worker.c:1413 UCX  ERROR uct_iface_open(rc_verbs/rocep216s0:1) failed: Input/output error
+[node6101-c1:07470] pml_ucx.c:313  Error: Failed to create UCP worker
+[1797011263.012105] [node6101-c1:7472 :0]      ucp_worker.c:1413 UCX  ERROR uct_iface_open(rc_verbs/rocep216s0:1) failed: Input/output error
+[node6101-c1:07472] pml_ucx.c:313  Error: Failed to create UCP worker
+[1797011263.018403] [node6101-c1:7468 :0]        rc_iface.c:514  UCX  ERROR rocep216s0: ibv_create_srq() failed: Operation not supported
+[1797011263.020799] [node6101-c1:7464 :0]        rc_iface.c:514  UCX  ERROR rocep216s0: ibv_create_srq() failed: Operation not supported
+[1797011263.022407] [node6101-c1:7465 :0]      ucp_worker.c:1413 UCX  ERROR uct_iface_open(rc_verbs/rocep216s0:1) failed: Input/output error
+[node6101-c1:07465] pml_ucx.c:313  Error: Failed to create UCP worker
+[1797011263.033613] [node6101-c1:7468 :0]      ucp_worker.c:1413 UCX  ERROR uct_iface_open(rc_verbs/rocep216s0:1) failed: Input/output error
+[node6101-c1:07468] pml_ucx.c:313  Error: Failed to create UCP worker
+[1797011263.035216] [node6101-c1:7464 :0]      ucp_worker.c:1413 UCX  ERROR uct_iface_open(rc_verbs/rocep216s0:1) failed: Input/output error
+[node6101-c1:07464] pml_ucx.c:313  Error: Failed to create UCP worker
+# Collective test starting: all_reduce_perf
+# nThread 1 nGpus 1 minBytes 8 maxBytes 1073741824 step: 2(factor) warmup iters: 5 iters: 20 agg iters: 1 validation: 1 graph: 0
+#
+rccl-tests: Version develop_deprecated:40b1b17
+# Using devices
+#  Rank  0 Group  0 Pid 108294 on node6100-c1 device  0 [0000:0b:00] AMD Instinct MI355X
+#  Rank  1 Group  0 Pid 108295 on node6100-c1 device  1 [0000:3c:00] AMD Instinct MI355X
+#  Rank  2 Group  0 Pid 108296 on node6100-c1 device  2 [0000:a7:00] AMD Instinct MI355X
+#  Rank  3 Group  0 Pid 108297 on node6100-c1 device  3 [0000:db:00] AMD Instinct MI355X
+#  Rank  4 Group  0 Pid 108298 on node6100-c1 device  4 [0001:0c:00] AMD Instinct MI355X
+#  Rank  5 Group  0 Pid 108299 on node6100-c1 device  5 [0001:3c:00] AMD Instinct MI355X
+#  Rank  6 Group  0 Pid 108300 on node6100-c1 device  6 [0001:a5:00] AMD Instinct MI355X
+#  Rank  7 Group  0 Pid 108301 on node6100-c1 device  7 [0001:db:00] AMD Instinct MI355X
+#  Rank  8 Group  0 Pid   7463 on node6101-c1 device  0 [0000:0b:00] AMD Instinct MI355X
+#  Rank  9 Group  0 Pid   7464 on node6101-c1 device  1 [0000:3c:00] AMD Instinct MI355X
+#  Rank 10 Group  0 Pid   7465 on node6101-c1 device  2 [0000:a7:00] AMD Instinct MI355X
+#  Rank 11 Group  0 Pid   7472 on node6101-c1 device  3 [0000:db:00] AMD Instinct MI355X
+#  Rank 12 Group  0 Pid   7466 on node6101-c1 device  4 [0001:0c:00] AMD Instinct MI355X
+#  Rank 13 Group  0 Pid   7470 on node6101-c1 device  5 [0001:3c:00] AMD Instinct MI355X
+#  Rank 14 Group  0 Pid   7467 on node6101-c1 device  6 [0001:a5:00] AMD Instinct MI355X
+#  Rank 15 Group  0 Pid   7468 on node6101-c1 device  7 [0001:db:00] AMD Instinct MI355X
+RCCL version : 2.32.3-HEAD:2a0e6e6
+HIP version  : 7.17.26434-0000000
+ROCm version : 10.2.0.0-9999-2a0e6e67
+Hostname     : node6100-c1
+Librccl path : /orcd/data/orcd/022/benchmarks/amd-software/rocm-10.2.0/lib/librccl.so.1
+
+[2026-12-11 17:47:44] node6100-c1:108297:108297 [3] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/scheduler.cc:49 NCCL WARN NET/IB: BY_ORDER matching requested (NCCL_IB_RECEIVER_SIDE_MATCHING_SCHEME=2): disabling the QP scheduler, split-data and WRR
+
+[2026-12-11 17:47:44] node6100-c1:108297:108297 [3] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/scheduler.cc:49 NCCL WARN NET/IB: BY_ORDER matching requested (NCCL_IB_RECEIVER_SIDE_MATCHING_SCHEME=2): disabling the QP scheduler, split-data and WRR
+
+[2026-12-11 17:47:44] node6100-c1:108296:108296 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/scheduler.cc:49 NCCL WARN NET/IB: BY_ORDER matching requested (NCCL_IB_RECEIVER_SIDE_MATCHING_SCHEME=2): disabling the QP scheduler, split-data and WRR
+
+[2026-12-11 17:47:44] node6100-c1:108296:108296 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/scheduler.cc:49 NCCL WARN NET/IB: BY_ORDER matching requested (NCCL_IB_RECEIVER_SIDE_MATCHING_SCHEME=2): disabling the QP scheduler, split-data and WRR
+
+[2026-12-11 17:47:44] node6100-c1:108295:108295 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/scheduler.cc:49 NCCL WARN NET/IB: BY_ORDER matching requested (NCCL_IB_RECEIVER_SIDE_MATCHING_SCHEME=2): disabling the QP scheduler, split-data and WRR
+
+[2026-12-11 17:47:44] node6100-c1:108295:108295 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/scheduler.cc:49 NCCL WARN NET/IB: BY_ORDER matching requested (NCCL_IB_RECEIVER_SIDE_MATCHING_SCHEME=2): disabling the QP scheduler, split-data and WRR
+
+[2026-12-11 17:47:44] node6100-c1:108294:108294 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/scheduler.cc:49 NCCL WARN NET/IB: BY_ORDER matching requested (NCCL_IB_RECEIVER_SIDE_MATCHING_SCHEME=2): disabling the QP scheduler, split-data and WRR
+
+[2026-12-11 17:47:44] node6100-c1:108294:108294 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/scheduler.cc:49 NCCL WARN NET/IB: BY_ORDER matching requested (NCCL_IB_RECEIVER_SIDE_MATCHING_SCHEME=2): disabling the QP scheduler, split-data and WRR
+
+[2026-12-11 17:47:44] node6100-c1:108299:108299 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/scheduler.cc:49 NCCL WARN NET/IB: BY_ORDER matching requested (NCCL_IB_RECEIVER_SIDE_MATCHING_SCHEME=2): disabling the QP scheduler, split-data and WRR
+
+[2026-12-11 17:47:44] node6100-c1:108299:108299 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/scheduler.cc:49 NCCL WARN NET/IB: BY_ORDER matching requested (NCCL_IB_RECEIVER_SIDE_MATCHING_SCHEME=2): disabling the QP scheduler, split-data and WRR
+
+[2026-12-11 17:47:44] node6101-c1:7464:7464 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/scheduler.cc:49 NCCL WARN NET/IB: BY_ORDER matching requested (NCCL_IB_RECEIVER_SIDE_MATCHING_SCHEME=2): disabling the QP scheduler, split-data and WRR
+
+[2026-12-11 17:47:44] node6101-c1:7464:7464 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/scheduler.cc:49 NCCL WARN NET/IB: BY_ORDER matching requested (NCCL_IB_RECEIVER_SIDE_MATCHING_SCHEME=2): disabling the QP scheduler, split-data and WRR
+
+[2026-12-11 17:47:44] node6101-c1:7472:7472 [3] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/scheduler.cc:49 NCCL WARN NET/IB: BY_ORDER matching requested (NCCL_IB_RECEIVER_SIDE_MATCHING_SCHEME=2): disabling the QP scheduler, split-data and WRR
+
+[2026-12-11 17:47:44] node6101-c1:7472:7472 [3] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/scheduler.cc:49 NCCL WARN NET/IB: BY_ORDER matching requested (NCCL_IB_RECEIVER_SIDE_MATCHING_SCHEME=2): disabling the QP scheduler, split-data and WRR
+
+[2026-12-11 17:47:44] node6101-c1:7468:7468 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/scheduler.cc:49 NCCL WARN NET/IB: BY_ORDER matching requested (NCCL_IB_RECEIVER_SIDE_MATCHING_SCHEME=2): disabling the QP scheduler, split-data and WRR
+
+[2026-12-11 17:47:44] node6101-c1:7468:7468 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/scheduler.cc:49 NCCL WARN NET/IB: BY_ORDER matching requested (NCCL_IB_RECEIVER_SIDE_MATCHING_SCHEME=2): disabling the QP scheduler, split-data and WRR
+
+[2026-12-11 17:47:44] node6100-c1:108300:108300 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/scheduler.cc:49 NCCL WARN NET/IB: BY_ORDER matching requested (NCCL_IB_RECEIVER_SIDE_MATCHING_SCHEME=2): disabling the QP scheduler, split-data and WRR
+
+[2026-12-11 17:47:44] node6100-c1:108300:108300 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/scheduler.cc:49 NCCL WARN NET/IB: BY_ORDER matching requested (NCCL_IB_RECEIVER_SIDE_MATCHING_SCHEME=2): disabling the QP scheduler, split-data and WRR
+
+[2026-12-11 17:47:44] node6101-c1:7465:7465 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/scheduler.cc:49 NCCL WARN NET/IB: BY_ORDER matching requested (NCCL_IB_RECEIVER_SIDE_MATCHING_SCHEME=2): disabling the QP scheduler, split-data and WRR
+
+[2026-12-11 17:47:44] node6101-c1:7465:7465 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/scheduler.cc:49 NCCL WARN NET/IB: BY_ORDER matching requested (NCCL_IB_RECEIVER_SIDE_MATCHING_SCHEME=2): disabling the QP scheduler, split-data and WRR
+
+[2026-12-11 17:47:44] node6100-c1:108301:108301 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/scheduler.cc:49 NCCL WARN NET/IB: BY_ORDER matching requested (NCCL_IB_RECEIVER_SIDE_MATCHING_SCHEME=2): disabling the QP scheduler, split-data and WRR
+
+[2026-12-11 17:47:44] node6100-c1:108301:108301 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/scheduler.cc:49 NCCL WARN NET/IB: BY_ORDER matching requested (NCCL_IB_RECEIVER_SIDE_MATCHING_SCHEME=2): disabling the QP scheduler, split-data and WRR
+
+[2026-12-11 17:47:44] node6100-c1:108298:108298 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/scheduler.cc:49 NCCL WARN NET/IB: BY_ORDER matching requested (NCCL_IB_RECEIVER_SIDE_MATCHING_SCHEME=2): disabling the QP scheduler, split-data and WRR
+
+[2026-12-11 17:47:44] node6100-c1:108298:108298 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/scheduler.cc:49 NCCL WARN NET/IB: BY_ORDER matching requested (NCCL_IB_RECEIVER_SIDE_MATCHING_SCHEME=2): disabling the QP scheduler, split-data and WRR
+
+[2026-12-11 17:47:44] node6101-c1:7464:7464 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7464:7464 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7464:7464 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7464:7464 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7464:7464 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7464:7464 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7464:7464 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7464:7464 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7472:7472 [3] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7472:7472 [3] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7472:7472 [3] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7472:7472 [3] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7472:7472 [3] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7472:7472 [3] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7472:7472 [3] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7472:7472 [3] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7463:7463 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/scheduler.cc:49 NCCL WARN NET/IB: BY_ORDER matching requested (NCCL_IB_RECEIVER_SIDE_MATCHING_SCHEME=2): disabling the QP scheduler, split-data and WRR
+
+[2026-12-11 17:47:44] node6101-c1:7463:7463 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/scheduler.cc:49 NCCL WARN NET/IB: BY_ORDER matching requested (NCCL_IB_RECEIVER_SIDE_MATCHING_SCHEME=2): disabling the QP scheduler, split-data and WRR
+
+[2026-12-11 17:47:44] node6101-c1:7468:7468 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7468:7468 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7468:7468 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7468:7468 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7468:7468 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7468:7468 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7465:7465 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7468:7468 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7465:7465 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7468:7468 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7465:7465 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7465:7465 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7465:7465 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7465:7465 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7465:7465 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7465:7465 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7467:7467 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/scheduler.cc:49 NCCL WARN NET/IB: BY_ORDER matching requested (NCCL_IB_RECEIVER_SIDE_MATCHING_SCHEME=2): disabling the QP scheduler, split-data and WRR
+
+[2026-12-11 17:47:44] node6101-c1:7467:7467 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/scheduler.cc:49 NCCL WARN NET/IB: BY_ORDER matching requested (NCCL_IB_RECEIVER_SIDE_MATCHING_SCHEME=2): disabling the QP scheduler, split-data and WRR
+
+[2026-12-11 17:47:44] node6101-c1:7463:7463 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7463:7463 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7463:7463 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7463:7463 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7463:7463 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7463:7463 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7463:7463 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7463:7463 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7467:7467 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7467:7467 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7467:7467 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7467:7467 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7467:7467 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7467:7467 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7467:7467 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7467:7467 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7466:7466 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/scheduler.cc:49 NCCL WARN NET/IB: BY_ORDER matching requested (NCCL_IB_RECEIVER_SIDE_MATCHING_SCHEME=2): disabling the QP scheduler, split-data and WRR
+
+[2026-12-11 17:47:44] node6101-c1:7466:7466 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/scheduler.cc:49 NCCL WARN NET/IB: BY_ORDER matching requested (NCCL_IB_RECEIVER_SIDE_MATCHING_SCHEME=2): disabling the QP scheduler, split-data and WRR
+
+[2026-12-11 17:47:44] node6101-c1:7470:7470 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/scheduler.cc:49 NCCL WARN NET/IB: BY_ORDER matching requested (NCCL_IB_RECEIVER_SIDE_MATCHING_SCHEME=2): disabling the QP scheduler, split-data and WRR
+
+[2026-12-11 17:47:44] node6101-c1:7470:7470 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/scheduler.cc:49 NCCL WARN NET/IB: BY_ORDER matching requested (NCCL_IB_RECEIVER_SIDE_MATCHING_SCHEME=2): disabling the QP scheduler, split-data and WRR
+
+[2026-12-11 17:47:44] node6101-c1:7466:7466 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7466:7466 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7466:7466 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7466:7466 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7466:7466 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7466:7466 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7466:7466 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7466:7466 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7470:7470 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7470:7470 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7470:7470 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7470:7470 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7470:7470 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7470:7470 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7470:7470 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7470:7470 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108301:108301 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108301:108301 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108301:108301 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108301:108301 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108301:108301 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108301:108301 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108301:108301 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108301:108301 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108297:108297 [3] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108297:108297 [3] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108297:108297 [3] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108297:108297 [3] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108297:108297 [3] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108297:108297 [3] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108297:108297 [3] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108297:108297 [3] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108296:108296 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108296:108296 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108296:108296 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108296:108296 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108296:108296 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108296:108296 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108296:108296 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108296:108296 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108295:108295 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108295:108295 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108295:108295 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108295:108295 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108295:108295 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108295:108295 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108295:108295 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108295:108295 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108299:108299 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108299:108299 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108299:108299 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108299:108299 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108299:108299 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108299:108299 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108299:108299 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108299:108299 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108300:108300 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108300:108300 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108300:108300 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108300:108300 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108300:108300 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108300:108300 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108300:108300 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108300:108300 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108294:108294 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108298:108298 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108294:108294 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108298:108298 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108294:108294 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108298:108298 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108294:108294 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108298:108298 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108298:108298 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108294:108294 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108298:108298 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108294:108294 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108294:108294 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108298:108298 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108294:108294 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6100-c1:108298:108298 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 17:47:44] node6101-c1:7465:7722 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/connect_tmp.cc:527 NCCL WARN NET/IB-CAST : ionic_dv_qp_set_gda is unavailable or failed; IB-CAST QPs are created without GDA receive mode. Upgrade libionic for full IB-CAST support.
+
+[2026-12-11 17:47:44] node6101-c1:7472:7716 [3] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/connect_tmp.cc:527 NCCL WARN NET/IB-CAST : ionic_dv_qp_set_gda is unavailable or failed; IB-CAST QPs are created without GDA receive mode. Upgrade libionic for full IB-CAST support.
+
+[2026-12-11 17:47:44] node6101-c1:7466:7721 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/connect_tmp.cc:527 NCCL WARN NET/IB-CAST : ionic_dv_qp_set_gda is unavailable or failed; IB-CAST QPs are created without GDA receive mode. Upgrade libionic for full IB-CAST support.
+
+[2026-12-11 17:47:44] node6101-c1:7463:7715 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/connect_tmp.cc:527 NCCL WARN NET/IB-CAST : ionic_dv_qp_set_gda is unavailable or failed; IB-CAST QPs are created without GDA receive mode. Upgrade libionic for full IB-CAST support.
+
+[2026-12-11 17:47:44] node6101-c1:7464:7723 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/connect_tmp.cc:527 NCCL WARN NET/IB-CAST : ionic_dv_qp_set_gda is unavailable or failed; IB-CAST QPs are created without GDA receive mode. Upgrade libionic for full IB-CAST support.
+
+[2026-12-11 17:47:44] node6101-c1:7467:7712 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/connect_tmp.cc:527 NCCL WARN NET/IB-CAST : ionic_dv_qp_set_gda is unavailable or failed; IB-CAST QPs are created without GDA receive mode. Upgrade libionic for full IB-CAST support.
+
+[2026-12-11 17:47:44] node6101-c1:7468:7711 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/connect_tmp.cc:527 NCCL WARN NET/IB-CAST : ionic_dv_qp_set_gda is unavailable or failed; IB-CAST QPs are created without GDA receive mode. Upgrade libionic for full IB-CAST support.
+
+[2026-12-11 17:47:44] node6101-c1:7470:7713 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/connect_tmp.cc:527 NCCL WARN NET/IB-CAST : ionic_dv_qp_set_gda is unavailable or failed; IB-CAST QPs are created without GDA receive mode. Upgrade libionic for full IB-CAST support.
+
+[2026-12-11 17:47:44] node6100-c1:108294:108552 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/connect_tmp.cc:527 NCCL WARN NET/IB-CAST : ionic_dv_qp_set_gda is unavailable or failed; IB-CAST QPs are created without GDA receive mode. Upgrade libionic for full IB-CAST support.
+
+[2026-12-11 17:47:44] node6100-c1:108298:108560 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/connect_tmp.cc:527 NCCL WARN NET/IB-CAST : ionic_dv_qp_set_gda is unavailable or failed; IB-CAST QPs are created without GDA receive mode. Upgrade libionic for full IB-CAST support.
+
+[2026-12-11 17:47:44] node6100-c1:108301:108561 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/connect_tmp.cc:527 NCCL WARN NET/IB-CAST : ionic_dv_qp_set_gda is unavailable or failed; IB-CAST QPs are created without GDA receive mode. Upgrade libionic for full IB-CAST support.
+
+[2026-12-11 17:47:44] node6100-c1:108299:108559 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/connect_tmp.cc:527 NCCL WARN NET/IB-CAST : ionic_dv_qp_set_gda is unavailable or failed; IB-CAST QPs are created without GDA receive mode. Upgrade libionic for full IB-CAST support.
+
+[2026-12-11 17:47:44] node6100-c1:108300:108562 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/connect_tmp.cc:527 NCCL WARN NET/IB-CAST : ionic_dv_qp_set_gda is unavailable or failed; IB-CAST QPs are created without GDA receive mode. Upgrade libionic for full IB-CAST support.
+
+[2026-12-11 17:47:44] node6100-c1:108295:108551 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/connect_tmp.cc:527 NCCL WARN NET/IB-CAST : ionic_dv_qp_set_gda is unavailable or failed; IB-CAST QPs are created without GDA receive mode. Upgrade libionic for full IB-CAST support.
+
+[2026-12-11 17:47:44] node6100-c1:108297:108553 [3] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/connect_tmp.cc:527 NCCL WARN NET/IB-CAST : ionic_dv_qp_set_gda is unavailable or failed; IB-CAST QPs are created without GDA receive mode. Upgrade libionic for full IB-CAST support.
+
+[2026-12-11 17:47:44] node6100-c1:108296:108554 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/connect_tmp.cc:527 NCCL WARN NET/IB-CAST : ionic_dv_qp_set_gda is unavailable or failed; IB-CAST QPs are created without GDA receive mode. Upgrade libionic for full IB-CAST support.
+#
+#                                                              out-of-place                       in-place          
+#       size         count      type   redop    root     time   algbw   busbw #wrong     time   algbw   busbw #wrong                               
+#        (B)    (elements)                               (us)  (GB/s)  (GB/s)            (us)  (GB/s)  (GB/s)                                      
+
+[2026-12-11 17:47:46] node6100-c1:108300:108580 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:1328 NCCL WARN NET/IB: IbCastTest: Got CQE with error (devIndex=0, req=0x5bc88048028, comm=0x5bc88048000 (send), wr_id=0x0, qp_num=2)
+
+[2026-12-11 17:47:46] node6100-c1:108300:108580 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:991 NCCL WARN NET/IB: Got completion from peer 10.1.61.80<43363> with status=IBV_WC_REM_ACCESS_ERR(10) opcode=IBV_WC_SEND(0) vendor_err=9  localGid ::ffff:172.25.61.1 remoteGids::ffff:172.25.61.2 hca roceP1p169s0
+
+[2026-12-11 17:47:46] node6100-c1:108300:108580 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:1328 NCCL WARN NET/IB: IbCastTest: Got CQE with error (devIndex=0, req=0x5bc88134028, comm=0x5bc88134000 (send), wr_id=0x0, qp_num=2048)
+
+[2026-12-11 17:47:46] node6100-c1:108300:108580 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:991 NCCL WARN NET/IB: Got completion from peer 10.1.61.80<56613> with status=IBV_WC_REM_ACCESS_ERR(10) opcode=IBV_WC_SEND(0) vendor_err=9  localGid ::ffff:172.25.61.1 remoteGids::ffff:172.25.61.2 hca roceP1p169s0
+
+[2026-12-11 17:47:46] node6101-c1:7467:7740 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:1328 NCCL WARN NET/IB: IbCastTest: Got CQE with error (devIndex=0, req=0xb94a4048028, comm=0xb94a4048000 (recv), wr_id=0x0, qp_num=4)
+
+[2026-12-11 17:47:46] node6101-c1:7467:7740 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:991 NCCL WARN NET/IB: Got completion from peer 10.1.61.64<35424> with status=IBV_WC_LOC_ACCESS_ERR(8) opcode=IBV_WC_SEND(0) vendor_err=7  localGid ::ffff:172.25.61.2 remoteGids::ffff:172.25.61.1 hca roceP1p169s0
+
+[2026-12-11 17:47:46] node6101-c1:7467:7740 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:1328 NCCL WARN NET/IB: IbCastTest: Got CQE with error (devIndex=0, req=0xb94a40f4028, comm=0xb94a40f4000 (recv), wr_id=0x0, qp_num=2048)
+
+[2026-12-11 17:47:46] node6101-c1:7467:7740 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:991 NCCL WARN NET/IB: Got completion from peer 10.1.61.64<48302> with status=IBV_WC_LOC_ACCESS_ERR(8) opcode=IBV_WC_SEND(0) vendor_err=7  localGid ::ffff:172.25.61.2 remoteGids::ffff:172.25.61.1 hca roceP1p169s0
+
+[2026-12-11 17:47:46] node6101-c1:7467:7740 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:1328 NCCL WARN NET/IB: IbCastTest: Got CQE with error (devIndex=0, req=0xb94a41f4028, comm=0xb94a41f4000 (recv), wr_id=0x0, qp_num=12)
+
+[2026-12-11 17:47:46] node6101-c1:7467:7740 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:991 NCCL WARN NET/IB: Got completion from peer 10.1.61.64<59148> with status=IBV_WC_LOC_ACCESS_ERR(8) opcode=IBV_WC_SEND(0) vendor_err=7  localGid ::ffff:172.25.61.2 remoteGids::ffff:172.25.61.1 hca roceP1p169s0
+
+[2026-12-11 17:47:46] node6101-c1:7467:7740 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:1328 NCCL WARN NET/IB: IbCastTest: Got CQE with error (devIndex=0, req=0xb94a42a0028, comm=0xb94a42a0000 (recv), wr_id=0x0, qp_num=2058)
+
+[2026-12-11 17:47:46] node6101-c1:7467:7740 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:991 NCCL WARN NET/IB: Got completion from peer 10.1.61.64<37432> with status=IBV_WC_LOC_ACCESS_ERR(8) opcode=IBV_WC_SEND(0) vendor_err=7  localGid ::ffff:172.25.61.2 remoteGids::ffff:172.25.61.1 hca roceP1p169s0
+
+[2026-12-11 17:47:46] node6101-c1:7467:7740 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:1328 NCCL WARN NET/IB: IbCastTest: Got CQE with error (devIndex=0, req=0xb94a434c028, comm=0xb94a434c000 (recv), wr_id=0x0, qp_num=14)
+
+[2026-12-11 17:47:46] node6101-c1:7467:7740 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:991 NCCL WARN NET/IB: Got completion from peer 10.1.61.64<41262> with status=IBV_WC_LOC_ACCESS_ERR(8) opcode=IBV_WC_SEND(0) vendor_err=7  localGid ::ffff:172.25.61.2 remoteGids::ffff:172.25.61.1 hca roceP1p169s0
+
+[2026-12-11 17:47:46] node6101-c1:7467:7740 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:1328 NCCL WARN NET/IB: IbCastTest: Got CQE with error (devIndex=0, req=0xb94a43f8028, comm=0xb94a43f8000 (recv), wr_id=0x0, qp_num=2060)
+
+[2026-12-11 17:47:46] node6101-c1:7467:7740 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:991 NCCL WARN NET/IB: Got completion from peer 10.1.61.64<48196> with status=IBV_WC_LOC_ACCESS_ERR(8) opcode=IBV_WC_SEND(0) vendor_err=7  localGid ::ffff:172.25.61.2 remoteGids::ffff:172.25.61.1 hca roceP1p169s0
+
+[2026-12-11 17:47:46] node6101-c1:7467:7740 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:1328 NCCL WARN NET/IB: IbCastTest: Got CQE with error (devIndex=0, req=0xb94a44a4028, comm=0xb94a44a4000 (recv), wr_id=0x0, qp_num=16)
+
+[2026-12-11 17:47:46] node6101-c1:7467:7740 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:991 NCCL WARN NET/IB: Got completion from peer 10.1.61.64<46788> with status=IBV_WC_LOC_ACCESS_ERR(8) opcode=IBV_WC_SEND(0) vendor_err=7  localGid ::ffff:172.25.61.2 remoteGids::ffff:172.25.61.1 hca roceP1p169s0
+
+[2026-12-11 17:47:46] node6101-c1:7467:7740 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:1328 NCCL WARN NET/IB: IbCastTest: Got CQE with error (devIndex=0, req=0xb94a44fc028, comm=0xb94a44fc000 (recv), wr_id=0x0, qp_num=2062)
+
+[2026-12-11 17:47:46] node6101-c1:7467:7740 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:991 NCCL WARN NET/IB: Got completion from peer 10.1.61.64<59622> with status=IBV_WC_LOC_ACCESS_ERR(8) opcode=IBV_WC_SEND(0) vendor_err=7  localGid ::ffff:172.25.61.2 remoteGids::ffff:172.25.61.1 hca roceP1p169s0
+
+[2026-12-11 17:47:46] node6100-c1:108297:108576 [3] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:1328 NCCL WARN NET/IB: IbCastTest: Got CQE with error (devIndex=0, req=0x8c6e80a0028, comm=0x8c6e80a0000 (send), wr_id=0x0, qp_num=4)
+
+[2026-12-11 17:47:46] node6100-c1:108297:108576 [3] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:991 NCCL WARN NET/IB: Got completion from peer 10.1.61.80<40807> with status=IBV_WC_REM_ACCESS_ERR(10) opcode=IBV_WC_SEND(0) vendor_err=9  localGid ::ffff:172.25.61.97 remoteGids::ffff:172.25.61.98 hca rocep216s0
+
+[2026-12-11 17:47:46] node6101-c1:7472:7735 [3] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:1328 NCCL WARN NET/IB: IbCastTest: Got CQE with error (devIndex=0, req=0x119b5809c1d0, comm=0x119b5809c000 (recv), wr_id=0x0, qp_num=10)
+
+[2026-12-11 17:47:46] node6101-c1:7472:7735 [3] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:991 NCCL WARN NET/IB: Got completion from peer 10.1.61.64<48688> with status=IBV_WC_LOC_ACCESS_ERR(8) opcode=IBV_WC_SEND(0) vendor_err=7  localGid ::ffff:172.25.61.98 remoteGids::ffff:172.25.61.97 hca rocep216s0
+
+[2026-12-11 17:47:46] node6101-c1:7472:7735 [3] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:1328 NCCL WARN NET/IB: IbCastTest: Got CQE with error (devIndex=0, req=0x119b58148028, comm=0x119b58148000 (recv), wr_id=0x0, qp_num=2056)
+
+[2026-12-11 17:47:46] node6101-c1:7472:7735 [3] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:991 NCCL WARN NET/IB: Got completion from peer 10.1.61.64<56318> with status=IBV_WC_LOC_ACCESS_ERR(8) opcode=IBV_WC_SEND(0) vendor_err=7  localGid ::ffff:172.25.61.98 remoteGids::ffff:172.25.61.97 hca rocep216s0
+
+[2026-12-11 17:47:46] node6100-c1:108294:108582 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:1328 NCCL WARN NET/IB: IbCastTest: Got CQE with error (devIndex=0, req=0xfd2d80a0028, comm=0xfd2d80a0000 (send), wr_id=0x0, qp_num=4)
+
+[2026-12-11 17:47:46] node6100-c1:108294:108582 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:991 NCCL WARN NET/IB: Got completion from peer 10.1.61.80<58715> with status=IBV_WC_REM_ACCESS_ERR(10) opcode=IBV_WC_SEND(0) vendor_err=9  localGid ::ffff:172.25.61.33 remoteGids::ffff:172.25.61.34 hca rocep6s0
+
+[2026-12-11 17:47:46] node6100-c1:108294:108582 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:1328 NCCL WARN NET/IB: IbCastTest: Got CQE with error (devIndex=0, req=0xfd2d80f4028, comm=0xfd2d80f4000 (send), wr_id=0x0, qp_num=2048)
+
+[2026-12-11 17:47:46] node6100-c1:108294:108582 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:991 NCCL WARN NET/IB: Got completion from peer 10.1.61.80<60253> with status=IBV_WC_REM_ACCESS_ERR(10) opcode=IBV_WC_SEND(0) vendor_err=9  localGid ::ffff:172.25.61.33 remoteGids::ffff:172.25.61.34 hca rocep6s0
+
+[2026-12-11 17:47:46] node6101-c1:7463:7742 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:1328 NCCL WARN NET/IB: IbCastTest: Got CQE with error (devIndex=0, req=0x666b809c1d0, comm=0x666b809c000 (recv), wr_id=0x0, qp_num=10)
+
+[2026-12-11 17:47:46] node6101-c1:7463:7742 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:991 NCCL WARN NET/IB: Got completion from peer 10.1.61.64<60480> with status=IBV_WC_LOC_ACCESS_ERR(8) opcode=IBV_WC_SEND(0) vendor_err=7  localGid ::ffff:172.25.61.34 remoteGids::ffff:172.25.61.33 hca rocep6s0
+
+[2026-12-11 17:47:46] node6101-c1:7463:7742 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:1328 NCCL WARN NET/IB: IbCastTest: Got CQE with error (devIndex=0, req=0x666b80f41d0, comm=0x666b80f4000 (recv), wr_id=0x0, qp_num=2056)
+
+[2026-12-11 17:47:46] node6101-c1:7463:7742 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:991 NCCL WARN NET/IB: Got completion from peer 10.1.61.64<45502> with status=IBV_WC_LOC_ACCESS_ERR(8) opcode=IBV_WC_SEND(0) vendor_err=7  localGid ::ffff:172.25.61.34 remoteGids::ffff:172.25.61.33 hca rocep6s0
+
+[2026-12-11 17:47:46] node6101-c1:7468:7741 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:1328 NCCL WARN NET/IB: IbCastTest: Got CQE with error (devIndex=0, req=0x1484900481d0, comm=0x148490048000 (recv), wr_id=0x0, qp_num=4)
+
+[2026-12-11 17:47:46] node6101-c1:7468:7741 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:991 NCCL WARN NET/IB: Got completion from peer 10.1.61.64<52624> with status=IBV_WC_LOC_ACCESS_ERR(8) opcode=IBV_WC_SEND(0) vendor_err=7  localGid ::ffff:172.25.61.162 remoteGids::ffff:172.25.61.161 hca roceP1p214s0
+
+[2026-12-11 17:47:46] node6101-c1:7468:7741 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:1328 NCCL WARN NET/IB: IbCastTest: Got CQE with error (devIndex=0, req=0x148490148028, comm=0x148490148000 (recv), wr_id=0x0, qp_num=2056)
+
+[2026-12-11 17:47:46] node6101-c1:7468:7741 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:991 NCCL WARN NET/IB: Got completion from peer 10.1.61.64<42506> with status=IBV_WC_LOC_ACCESS_ERR(8) opcode=IBV_WC_SEND(0) vendor_err=7  localGid ::ffff:172.25.61.162 remoteGids::ffff:172.25.61.161 hca roceP1p214s0
+
+[2026-12-11 17:47:46] node6100-c1:108301:108581 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:1328 NCCL WARN NET/IB: IbCastTest: Got CQE with error (devIndex=0, req=0x6d824048028, comm=0x6d824048000 (send), wr_id=0x0, qp_num=2)
+
+[2026-12-11 17:47:46] node6100-c1:108301:108581 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:991 NCCL WARN NET/IB: Got completion from peer 10.1.61.80<42045> with status=IBV_WC_REM_ACCESS_ERR(10) opcode=IBV_WC_SEND(0) vendor_err=9  localGid ::ffff:172.25.61.161 remoteGids::ffff:172.25.61.162 hca roceP1p214s0
+
+[2026-12-11 17:47:46] node6100-c1:108298:108575 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:1328 NCCL WARN NET/IB: IbCastTest: Got CQE with error (devIndex=0, req=0x8de4c048028, comm=0x8de4c048000 (send), wr_id=0x0, qp_num=2)
+
+[2026-12-11 17:47:46] node6100-c1:108298:108575 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:991 NCCL WARN NET/IB: Got completion from peer 10.1.61.80<51013> with status=IBV_WC_REM_ACCESS_ERR(10) opcode=IBV_WC_SEND(0) vendor_err=9  localGid ::ffff:172.25.61.225 remoteGids::ffff:172.25.61.226 hca roceP1p6s0
+
+[2026-12-11 17:47:46] node6100-c1:108298:108575 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:1328 NCCL WARN NET/IB: IbCastTest: Got CQE with error (devIndex=0, req=0x8de4c134028, comm=0x8de4c134000 (send), wr_id=0x0, qp_num=2048)
+
+[2026-12-11 17:47:46] node6100-c1:108298:108575 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:991 NCCL WARN NET/IB: Got completion from peer 10.1.61.80<41629> with status=IBV_WC_REM_ACCESS_ERR(10) opcode=IBV_WC_SEND(0) vendor_err=9  localGid ::ffff:172.25.61.225 remoteGids::ffff:172.25.61.226 hca roceP1p6s0
+
+[2026-12-11 17:47:46] node6100-c1:108301:108581 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:1328 NCCL WARN NET/IB: IbCastTest: Got CQE with error (devIndex=0, req=0x6d82418c028, comm=0x6d82418c000 (send), wr_id=0x0, qp_num=2050)
+
+[2026-12-11 17:47:46] node6100-c1:108301:108581 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:991 NCCL WARN NET/IB: Got completion from peer 10.1.61.80<55219> with status=IBV_WC_REM_ACCESS_ERR(10) opcode=IBV_WC_SEND(0) vendor_err=9  localGid ::ffff:172.25.61.161 remoteGids::ffff:172.25.61.162 hca roceP1p214s0
+
+[2026-12-11 17:47:46] node6100-c1:108295:108579 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:1328 NCCL WARN NET/IB: IbCastTest: Got CQE with error (devIndex=0, req=0xc6a300a0028, comm=0xc6a300a0000 (send), wr_id=0x0, qp_num=4)
+
+[2026-12-11 17:47:46] node6100-c1:108295:108579 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:991 NCCL WARN NET/IB: Got completion from peer 10.1.61.80<57317> with status=IBV_WC_REM_ACCESS_ERR(10) opcode=IBV_WC_SEND(0) vendor_err=9  localGid ::ffff:172.25.61.129 remoteGids::ffff:172.25.61.130 hca rocep57s0
+
+[2026-12-11 17:47:46] node6100-c1:108295:108579 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:1328 NCCL WARN NET/IB: IbCastTest: Got CQE with error (devIndex=0, req=0xc6a3014c028, comm=0xc6a3014c000 (send), wr_id=0x0, qp_num=2050)
+
+[2026-12-11 17:47:46] node6100-c1:108295:108579 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:991 NCCL WARN NET/IB: Got completion from peer 10.1.61.80<35789> with status=IBV_WC_REM_ACCESS_ERR(10) opcode=IBV_WC_SEND(0) vendor_err=9  localGid ::ffff:172.25.61.129 remoteGids::ffff:172.25.61.130 hca rocep57s0
+
+[2026-12-11 17:47:46] node6101-c1:7466:7737 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:1328 NCCL WARN NET/IB: IbCastTest: Got CQE with error (devIndex=0, req=0x7a7e80481d0, comm=0x7a7e8048000 (recv), wr_id=0x0, qp_num=4)
+
+[2026-12-11 17:47:46] node6101-c1:7466:7737 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:991 NCCL WARN NET/IB: Got completion from peer 10.1.61.64<36878> with status=IBV_WC_LOC_ACCESS_ERR(8) opcode=IBV_WC_SEND(0) vendor_err=7  localGid ::ffff:172.25.61.226 remoteGids::ffff:172.25.61.225 hca roceP1p6s0
+
+[2026-12-11 17:47:46] node6101-c1:7466:7737 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:1328 NCCL WARN NET/IB: IbCastTest: Got CQE with error (devIndex=0, req=0x7a7e80f4028, comm=0x7a7e80f4000 (recv), wr_id=0x0, qp_num=2048)
+
+[2026-12-11 17:47:46] node6101-c1:7466:7737 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:991 NCCL WARN NET/IB: Got completion from peer 10.1.61.64<37716> with status=IBV_WC_LOC_ACCESS_ERR(8) opcode=IBV_WC_SEND(0) vendor_err=7  localGid ::ffff:172.25.61.226 remoteGids::ffff:172.25.61.225 hca roceP1p6s0
+
+[2026-12-11 17:47:46] node6101-c1:7464:7738 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:1328 NCCL WARN NET/IB: IbCastTest: Got CQE with error (devIndex=0, req=0xe65f809c1d0, comm=0xe65f809c000 (recv), wr_id=0x0, qp_num=10)
+
+[2026-12-11 17:47:46] node6101-c1:7464:7738 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:991 NCCL WARN NET/IB: Got completion from peer 10.1.61.64<41776> with status=IBV_WC_LOC_ACCESS_ERR(8) opcode=IBV_WC_SEND(0) vendor_err=7  localGid ::ffff:172.25.61.130 remoteGids::ffff:172.25.61.129 hca rocep57s0
+
+[2026-12-11 17:47:46] node6101-c1:7464:7738 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:1328 NCCL WARN NET/IB: IbCastTest: Got CQE with error (devIndex=0, req=0xe65f8148028, comm=0xe65f8148000 (recv), wr_id=0x0, qp_num=2056)
+
+[2026-12-11 17:47:46] node6101-c1:7464:7738 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:991 NCCL WARN NET/IB: Got completion from peer 10.1.61.64<47962> with status=IBV_WC_LOC_ACCESS_ERR(8) opcode=IBV_WC_SEND(0) vendor_err=7  localGid ::ffff:172.25.61.130 remoteGids::ffff:172.25.61.129 hca rocep57s0
+
+[2026-12-11 17:47:46] node6100-c1:108296:108578 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:1328 NCCL WARN NET/IB: IbCastTest: Got CQE with error (devIndex=0, req=0x92b680a0028, comm=0x92b680a0000 (send), wr_id=0x0, qp_num=4)
+
+[2026-12-11 17:47:46] node6100-c1:108296:108578 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:991 NCCL WARN NET/IB: Got completion from peer 10.1.61.80<53181> with status=IBV_WC_REM_ACCESS_ERR(10) opcode=IBV_WC_SEND(0) vendor_err=9  localGid ::ffff:172.25.61.193 remoteGids::ffff:172.25.61.194 hca rocep171s0
+
+[2026-12-11 17:47:46] node6100-c1:108296:108578 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:1328 NCCL WARN NET/IB: IbCastTest: Got CQE with error (devIndex=0, req=0x92b6814c028, comm=0x92b6814c000 (send), wr_id=0x0, qp_num=2050)
+
+[2026-12-11 17:47:46] node6100-c1:108296:108578 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:991 NCCL WARN NET/IB: Got completion from peer 10.1.61.80<39581> with status=IBV_WC_REM_ACCESS_ERR(10) opcode=IBV_WC_SEND(0) vendor_err=9  localGid ::ffff:172.25.61.193 remoteGids::ffff:172.25.61.194 hca rocep171s0
+
+[2026-12-11 17:47:46] node6101-c1:7465:7736 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:1328 NCCL WARN NET/IB: IbCastTest: Got CQE with error (devIndex=0, req=0xa7a0809c1d0, comm=0xa7a0809c000 (recv), wr_id=0x0, qp_num=10)
+
+[2026-12-11 17:47:46] node6101-c1:7465:7736 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:991 NCCL WARN NET/IB: Got completion from peer 10.1.61.64<36982> with status=IBV_WC_LOC_ACCESS_ERR(8) opcode=IBV_WC_SEND(0) vendor_err=7  localGid ::ffff:172.25.61.194 remoteGids::ffff:172.25.61.193 hca rocep171s0
+
+[2026-12-11 17:47:46] node6101-c1:7465:7736 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:1328 NCCL WARN NET/IB: IbCastTest: Got CQE with error (devIndex=0, req=0xa7a08148028, comm=0xa7a08148000 (recv), wr_id=0x0, qp_num=2056)
+
+[2026-12-11 17:47:46] node6101-c1:7465:7736 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:991 NCCL WARN NET/IB: Got completion from peer 10.1.61.64<33944> with status=IBV_WC_LOC_ACCESS_ERR(8) opcode=IBV_WC_SEND(0) vendor_err=7  localGid ::ffff:172.25.61.194 remoteGids::ffff:172.25.61.193 hca rocep171s0
+
+[2026-12-11 17:47:46] node6100-c1:108299:108577 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:1328 NCCL WARN NET/IB: IbCastTest: Got CQE with error (devIndex=0, req=0xb33dc048028, comm=0xb33dc048000 (send), wr_id=0x0, qp_num=2)
+
+[2026-12-11 17:47:46] node6100-c1:108299:108577 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:991 NCCL WARN NET/IB: Got completion from peer 10.1.61.80<49375> with status=IBV_WC_REM_ACCESS_ERR(10) opcode=IBV_WC_SEND(0) vendor_err=9  localGid ::ffff:172.25.61.65 remoteGids::ffff:172.25.61.66 hca roceP1p56s0
+
+[2026-12-11 17:47:46] node6101-c1:7470:7739 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:1328 NCCL WARN NET/IB: IbCastTest: Got CQE with error (devIndex=0, req=0xa60780481d0, comm=0xa6078048000 (recv), wr_id=0x0, qp_num=4)
+
+[2026-12-11 17:47:46] node6101-c1:7470:7739 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:991 NCCL WARN NET/IB: Got completion from peer 10.1.61.64<52744> with status=IBV_WC_LOC_ACCESS_ERR(8) opcode=IBV_WC_SEND(0) vendor_err=7  localGid ::ffff:172.25.61.66 remoteGids::ffff:172.25.61.65 hca roceP1p56s0
+
+[2026-12-11 17:47:46] node6101-c1:7470:7739 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:1328 NCCL WARN NET/IB: IbCastTest: Got CQE with error (devIndex=0, req=0xa60780f41d0, comm=0xa60780f4000 (recv), wr_id=0x0, qp_num=2052)
+
+[2026-12-11 17:47:46] node6101-c1:7470:7739 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:991 NCCL WARN NET/IB: Got completion from peer 10.1.61.64<48528> with status=IBV_WC_LOC_ACCESS_ERR(8) opcode=IBV_WC_SEND(0) vendor_err=7  localGid ::ffff:172.25.61.66 remoteGids::ffff:172.25.61.65 hca roceP1p56s0
+
+[2026-12-11 17:47:46] node6100-c1:108299:108577 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:1328 NCCL WARN NET/IB: IbCastTest: Got CQE with error (devIndex=0, req=0xb33dc134028, comm=0xb33dc134000 (send), wr_id=0x0, qp_num=2048)
+
+[2026-12-11 17:47:46] node6100-c1:108299:108577 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/transport/net_ib_cast/p2p_tmp.cc:991 NCCL WARN NET/IB: Got completion from peer 10.1.61.80<44363> with status=IBV_WC_REM_ACCESS_ERR(10) opcode=IBV_WC_SEND(0) vendor_err=9  localGid ::ffff:172.25.61.65 remoteGids::ffff:172.25.61.66 hca roceP1p56s0
+node6101-c1: Test NCCL failure /orcd/data/orcd/022/benchmarks/amd-software/src/rccl-tests/build-mpi-rocm10.2-rocky8/hipify/common.cu.cpp:544 'remote process exited or there was a network error / '
+ .. node6101-c1 pid 7468: Test failure /orcd/data/orcd/022/benchmarks/amd-software/src/rccl-tests/build-mpi-rocm10.2-rocky8/hipify/common.cu.cpp:661
+ .. node6101-c1 pid 7468: Test failure /orcd/data/orcd/022/benchmarks/amd-software/src/rccl-tests/build-mpi-rocm10.2-rocky8/hipify/common.cu.cpp:894
+ .. node6101-c1 pid 7468: Test failure /orcd/data/orcd/022/benchmarks/amd-software/src/rccl-tests/build-mpi-rocm10.2-rocky8/hipify/all_reduce.cu.cpp:102
+ .. node6101-c1 pid 7468: Test failure /orcd/data/orcd/022/benchmarks/amd-software/src/rccl-tests/build-mpi-rocm10.2-rocky8/hipify/common.cu.cpp:1003
+ .. node6101-c1 pid 7468: Test failure /orcd/data/orcd/022/benchmarks/amd-software/src/rccl-tests/build-mpi-rocm10.2-rocky8/hipify/common.cu.cpp:1744
+ .. node6101-c1 pid 7468: Test failure /orcd/data/orcd/022/benchmarks/amd-software/src/rccl-tests/build-mpi-rocm10.2-rocky8/hipify/common.cu.cpp:1414
+node6101-c1: Test NCCL failure /orcd/data/orcd/022/benchmarks/amd-software/src/rccl-tests/build-mpi-rocm10.2-rocky8/hipify/common.cu.cpp:544 'remote process exited or there was a network error / '
+ .. node6101-c1 pid 7470: Test failure /orcd/data/orcd/022/benchmarks/amd-software/src/rccl-tests/build-mpi-rocm10.2-rocky8/hipify/common.cu.cpp:661
+ .. node6101-c1 pid 7470: Test failure /orcd/data/orcd/022/benchmarks/amd-software/src/rccl-tests/build-mpi-rocm10.2-rocky8/hipify/common.cu.cpp:894
+ .. node6101-c1 pid 7470: Test failure /orcd/data/orcd/022/benchmarks/amd-software/src/rccl-tests/build-mpi-rocm10.2-rocky8/hipify/all_reduce.cu.cpp:102
+ .. node6101-c1 pid 7470: Test failure /orcd/data/orcd/022/benchmarks/amd-software/src/rccl-tests/build-mpi-rocm10.2-rocky8/hipify/common.cu.cpp:1003
+ .. node6101-c1 pid 7470: Test failure /orcd/data/orcd/022/benchmarks/amd-software/src/rccl-tests/build-mpi-rocm10.2-rocky8/hipify/common.cu.cpp:1744
+ .. node6101-c1 pid 7470: Test failure /orcd/data/orcd/022/benchmarks/amd-software/src/rccl-tests/build-mpi-rocm10.2-rocky8/hipify/common.cu.cpp:1414
+node6101-c1: Test NCCL failure /orcd/data/orcd/022/benchmarks/amd-software/src/rccl-tests/build-mpi-rocm10.2-rocky8/hipify/common.cu.cpp:544 'remote process exited or there was a network error / '
+ .. node6101-c1 pid 7463: Test failure /orcd/data/orcd/022/benchmarks/amd-software/src/rccl-tests/build-mpi-rocm10.2-rocky8/hipify/common.cu.cpp:661
+ .. node6101-c1 pid 7463: Test failure /orcd/data/orcd/022/benchmarks/amd-software/src/rccl-tests/build-mpi-rocm10.2-rocky8/hipify/common.cu.cpp:894
+ .. node6101-c1 pid 7463: Test failure /orcd/data/orcd/022/benchmarks/amd-software/src/rccl-tests/build-mpi-rocm10.2-rocky8/hipify/all_reduce.cu.cpp:102
+ .. node6101-c1 pid 7463: Test failure /orcd/data/orcd/022/benchmarks/amd-software/src/rccl-tests/build-mpi-rocm10.2-rocky8/hipify/common.cu.cpp:1003
+ .. node6101-c1 pid 7463: Test failure /orcd/data/orcd/022/benchmarks/amd-software/src/rccl-tests/build-mpi-rocm10.2-rocky8/hipify/common.cu.cpp:1744
+ .. node6101-c1 pid 7463: Test failure /orcd/data/orcd/022/benchmarks/amd-software/src/rccl-tests/build-mpi-rocm10.2-rocky8/hipify/common.cu.cpp:1414
+node6101-c1: Test NCCL failure /orcd/data/orcd/022/benchmarks/amd-software/src/rccl-tests/build-mpi-rocm10.2-rocky8/hipify/common.cu.cpp:544 'remote process exited or there was a network error / '
+ .. node6101-c1 pid 7464: Test failure /orcd/data/orcd/022/benchmarks/amd-software/src/rccl-tests/build-mpi-rocm10.2-rocky8/hipify/common.cu.cpp:661
+ .. node6101-c1 pid 7464: Test failure /orcd/data/orcd/022/benchmarks/amd-software/src/rccl-tests/build-mpi-rocm10.2-rocky8/hipify/common.cu.cpp:894
+ .. node6101-c1 pid 7464: Test failure /orcd/data/orcd/022/benchmarks/amd-software/src/rccl-tests/build-mpi-rocm10.2-rocky8/hipify/all_reduce.cu.cpp:102
+ .. node6101-c1 pid 7464: Test failure /orcd/data/orcd/022/benchmarks/amd-software/src/rccl-tests/build-mpi-rocm10.2-rocky8/hipify/common.cu.cpp:1003
+ .. node6101-c1 pid 7464: Test failure /orcd/data/orcd/022/benchmarks/amd-software/src/rccl-tests/build-mpi-rocm10.2-rocky8/hipify/common.cu.cpp:1744
+ .. node6101-c1 pid 7464: Test failure /orcd/data/orcd/022/benchmarks/amd-software/src/rccl-tests/build-mpi-rocm10.2-rocky8/hipify/common.cu.cpp:1414
+node6101-c1: Test NCCL failure /orcd/data/orcd/022/benchmarks/amd-software/src/rccl-tests/build-mpi-rocm10.2-rocky8/hipify/common.cu.cpp:544 'remote process exited or there was a network error / '
+ .. node6101-c1 pid 7472: Test failure /orcd/data/orcd/022/benchmarks/amd-software/src/rccl-tests/build-mpi-rocm10.2-rocky8/hipify/common.cu.cpp:661
+ .. node6101-c1 pid 7472: Test failure /orcd/data/orcd/022/benchmarks/amd-software/src/rccl-tests/build-mpi-rocm10.2-rocky8/hipify/common.cu.cpp:894
+ .. node6101-c1 pid 7472: Test failure /orcd/data/orcd/022/benchmarks/amd-software/src/rccl-tests/build-mpi-rocm10.2-rocky8/hipify/all_reduce.cu.cpp:102
+ .. node6101-c1 pid 7472: Test failure /orcd/data/orcd/022/benchmarks/amd-software/src/rccl-tests/build-mpi-rocm10.2-rocky8/hipify/common.cu.cpp:1003
+ .. node6101-c1 pid 7472: Test failure /orcd/data/orcd/022/benchmarks/amd-software/src/rccl-tests/build-mpi-rocm10.2-rocky8/hipify/common.cu.cpp:1744
+ .. node6101-c1 pid 7472: Test failure /orcd/data/orcd/022/benchmarks/amd-software/src/rccl-tests/build-mpi-rocm10.2-rocky8/hipify/common.cu.cpp:1414
+node6101-c1: Test NCCL failure /orcd/data/orcd/022/benchmarks/amd-software/src/rccl-tests/build-mpi-rocm10.2-rocky8/hipify/common.cu.cpp:544 'remote process exited or there was a network error / '
+ .. node6101-c1 pid 7467: Test failure /orcd/data/orcd/022/benchmarks/amd-software/src/rccl-tests/build-mpi-rocm10.2-rocky8/hipify/common.cu.cpp:661
+ .. node6101-c1 pid 7467: Test failure /orcd/data/orcd/022/benchmarks/amd-software/src/rccl-tests/build-mpi-rocm10.2-rocky8/hipify/common.cu.cpp:894
+ .. node6101-c1 pid 7467: Test failure /orcd/data/orcd/022/benchmarks/amd-software/src/rccl-tests/build-mpi-rocm10.2-rocky8/hipify/all_reduce.cu.cpp:102
+ .. node6101-c1 pid 7467: Test failure /orcd/data/orcd/022/benchmarks/amd-software/src/rccl-tests/build-mpi-rocm10.2-rocky8/hipify/common.cu.cpp:1003
+ .. node6101-c1 pid 7467: Test failure /orcd/data/orcd/022/benchmarks/amd-software/src/rccl-tests/build-mpi-rocm10.2-rocky8/hipify/common.cu.cpp:1744
+ .. node6101-c1 pid 7467: Test failure /orcd/data/orcd/022/benchmarks/amd-software/src/rccl-tests/build-mpi-rocm10.2-rocky8/hipify/common.cu.cpp:1414
+node6101-c1: Test NCCL failure /orcd/data/orcd/022/benchmarks/amd-software/src/rccl-tests/build-mpi-rocm10.2-rocky8/hipify/common.cu.cpp:544 'remote process exited or there was a network error / '
+ .. node6101-c1 pid 7466: Test failure /orcd/data/orcd/022/benchmarks/amd-software/src/rccl-tests/build-mpi-rocm10.2-rocky8/hipify/common.cu.cpp:661
+ .. node6101-c1 pid 7466: Test failure /orcd/data/orcd/022/benchmarks/amd-software/src/rccl-tests/build-mpi-rocm10.2-rocky8/hipify/common.cu.cpp:894
+ .. node6101-c1 pid 7466: Test failure /orcd/data/orcd/022/benchmarks/amd-software/src/rccl-tests/build-mpi-rocm10.2-rocky8/hipify/all_reduce.cu.cpp:102
+ .. node6101-c1 pid 7466: Test failure /orcd/data/orcd/022/benchmarks/amd-software/src/rccl-tests/build-mpi-rocm10.2-rocky8/hipify/common.cu.cpp:1003
+ .. node6101-c1 pid 7466: Test failure /orcd/data/orcd/022/benchmarks/amd-software/src/rccl-tests/build-mpi-rocm10.2-rocky8/hipify/common.cu.cpp:1744
+ .. node6101-c1 pid 7466: Test failure /orcd/data/orcd/022/benchmarks/amd-software/src/rccl-tests/build-mpi-rocm10.2-rocky8/hipify/common.cu.cpp:1414
+node6101-c1: Test NCCL failure /orcd/data/orcd/022/benchmarks/amd-software/src/rccl-tests/build-mpi-rocm10.2-rocky8/hipify/common.cu.cpp:544 'remote process exited or there was a network error / '
+ .. node6101-c1 pid 7465: Test failure /orcd/data/orcd/022/benchmarks/amd-software/src/rccl-tests/build-mpi-rocm10.2-rocky8/hipify/common.cu.cpp:661
+ .. node6101-c1 pid 7465: Test failure /orcd/data/orcd/022/benchmarks/amd-software/src/rccl-tests/build-mpi-rocm10.2-rocky8/hipify/common.cu.cpp:894
+ .. node6101-c1 pid 7465: Test failure /orcd/data/orcd/022/benchmarks/amd-software/src/rccl-tests/build-mpi-rocm10.2-rocky8/hipify/all_reduce.cu.cpp:102
+ .. node6101-c1 pid 7465: Test failure /orcd/data/orcd/022/benchmarks/amd-software/src/rccl-tests/build-mpi-rocm10.2-rocky8/hipify/common.cu.cpp:1003
+ .. node6101-c1 pid 7465: Test failure /orcd/data/orcd/022/benchmarks/amd-software/src/rccl-tests/build-mpi-rocm10.2-rocky8/hipify/common.cu.cpp:1744
+ .. node6101-c1 pid 7465: Test failure /orcd/data/orcd/022/benchmarks/amd-software/src/rccl-tests/build-mpi-rocm10.2-rocky8/hipify/common.cu.cpp:1414
+--------------------------------------------------------------------------
+prterun detected that one or more processes exited with non-zero status,
+thus causing the job to be terminated. The first process to do so was:
+
+   Process name: [prterun-node6100-c1-108278@1,8]
+   Exit code:    3
+--------------------------------------------------------------------------

@@ -1,0 +1,120 @@
+srun: job 32522796 queued and waiting for resources
+srun: job 32522796 has been allocated resources
+== node6100-c1
+crw-rw-rw- 1 root 993 226, 128 Dec  9 20:36 /dev/dri/renderD
+crw-rw-rw- 1 root 993 505,   0 Dec  9 20:36 /dev/kfd
+16
+ansys-staging
+bak
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> ;mv0@if2          UP             d2:cd:5c:ae:ba:05 <BROADCAST,MULTICAST,UP,LOWER_UP> ;
+/dev/infiniband: by-ibdev by-path issm0 rdma_cm umad0 umad1 umad2 umad3 umad4 umad5 umad6 umad7 umad8 uverbs0 uverbs1 uverbs2 uverbs3 uverbs4 uverbs5 uverbs6 uverbs7 uverbs8  /sys/class/infiniband: ibp212s0 rocep171s0 roceP1p169s0 roceP1p214s0 roceP1p56s0 roceP1p6s0 rocep216s0 rocep57s0 rocep6s0 
+rpcrdma               425984  4;sunrpc                811008  22 rpcrdma,nfsv4,auth_rpcgss,lockd,amdgpu,rpcsec_gss_krb5,nfs;rdma_ucm               36864  0;ib_iser                53248  0;libiscsi               77824  1 ib_iser;scsi_transport_iscsi   176128  2 ib_iser,libiscsi;rdma_cm               147456  3 rpcrdma,ib_iser,rdma_ucm;iw_cm                  61440  1 rdma_cm;ib_umad                45056  2;ib_ipoib              139264  0;ib_cm                 147456  2 rdma_cm,ib_ipoib;ionic_rdma            258048  0;ib_peer_mem            20480  3 ionic_rdma;ib_uverbs             196608  12 ib_peer_mem,ionic_rdma,bnxt_re,rdma_ucm,mlx5_ib;ib_core               520192  13 rdma_cm,ib_ipoib,rpcrdma,ionic_rdma,iw_cm,bnxt_re,ib_iser,ib_umad,rdma_ucm,ib_uverbs,mlx5_ib,ib_cm;ionic                 286720  1 ionic_rdma;
+0000:03:00.0 PCI bridge: AMD Pensando Systems Device 0008
+0000:04:00.0 PCI bridge: AMD Pensando Systems DSC Virtual Downstream Port
+0000:04:01.0 PCI bridge: AMD Pensando Systems DSC Virtual Downstream Port
+0000:05:00.0 Processing accelerators: AMD Pensando Systems Device 1012
+0000:05:00.1 Processing accelerators: AMD Pensando Systems Device 100f
+0000:05:00.2 Processing accelerators: AMD Pensando Systems DSC PDS Core Management
+0000:06:00.0 Ethernet controller: AMD Pensando Systems DSC Ethernet Controller
+0000:36:00.0 PCI bridge: AMD Pensando Systems Device 0008
+0000:37:00.0 PCI bridge: AMD Pensando Systems DSC Virtual Downstream Port
+0000:37:01.0 PCI bridge: AMD Pensando Systems DSC Virtual Downstream Port
+0000:38:00.0 Processing accelerators: AMD Pensando Systems Device 1012
+0000:38:00.1 Processing accelerators: AMD Pensando Systems Device 100f
+grep: write error: Broken pipe
+ibv_devices=/usr/bin/ibv_devices ibv_devinfo=/usr/bin/ibv_devinfo rdma=/usr/sbin/rdma ib_write_bw=/usr/bin/ib_write_bw iperf3=/usr/bin/iperf3 ethtool=/usr/sbin/ethtool 
+/usr/lib64/libibverbs.a
+/usr/lib64/libibverbs.so
+/usr/lib64/libibverbs.so.1
+/usr/lib64/libibverbs.so.1.16.63.0
+
+srun: job 32522803 queued and waiting for resources
+srun: job 32522803 has been allocated resources
+== node6101-c1
+crw-rw-rw- 1 root 993 226, 128 Dec  9 20:34 /dev/dri/renderD
+crw-rw-rw- 1 root 993 506,   0 Dec  9 20:34 /dev/kfd
+16
+ansys-staging
+bak
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> ;mv0@if2          UP             d2:23:ed:0f:3c:fe <BROADCAST,MULTICAST,UP,LOWER_UP> ;
+/dev/infiniband: by-ibdev by-path issm0 rdma_cm umad0 umad1 umad2 umad3 umad4 umad5 umad6 umad7 umad8 uverbs0 uverbs1 uverbs2 uverbs3 uverbs4 uverbs5 uverbs6 uverbs7 uverbs8  /sys/class/infiniband: ibp212s0 rocep171s0 roceP1p169s0 roceP1p214s0 roceP1p56s0 roceP1p6s0 rocep216s0 rocep57s0 rocep6s0 
+rpcrdma               425984  2;sunrpc                811008  20 rpcrdma,nfsv4,auth_rpcgss,lockd,amdgpu,rpcsec_gss_krb5,nfs;rdma_ucm               36864  0;ib_iser                53248  0;libiscsi               77824  1 ib_iser;scsi_transport_iscsi   176128  2 ib_iser,libiscsi;rdma_cm               147456  3 rpcrdma,ib_iser,rdma_ucm;iw_cm                  61440  1 rdma_cm;ib_umad                45056  2;ib_ipoib              139264  0;ib_cm                 147456  2 rdma_cm,ib_ipoib;ionic_rdma            258048  0;ib_peer_mem            20480  3 ionic_rdma;ib_uverbs             196608  12 ib_peer_mem,ionic_rdma,bnxt_re,rdma_ucm,mlx5_ib;ib_core               520192  13 rdma_cm,ib_ipoib,rpcrdma,ionic_rdma,iw_cm,bnxt_re,ib_iser,ib_umad,rdma_ucm,ib_uverbs,mlx5_ib,ib_cm;ionic                 286720  1 ionic_rdma;
+0000:03:00.0 PCI bridge: AMD Pensando Systems Device 0008
+0000:04:00.0 PCI bridge: AMD Pensando Systems DSC Virtual Downstream Port
+0000:04:01.0 PCI bridge: AMD Pensando Systems DSC Virtual Downstream Port
+0000:05:00.0 Processing accelerators: AMD Pensando Systems Device 1012
+0000:05:00.1 Processing accelerators: AMD Pensando Systems Device 100f
+0000:05:00.2 Processing accelerators: AMD Pensando Systems DSC PDS Core Management
+0000:06:00.0 Ethernet controller: AMD Pensando Systems DSC Ethernet Controller
+0000:36:00.0 PCI bridge: AMD Pensando Systems Device 0008
+0000:37:00.0 PCI bridge: AMD Pensando Systems DSC Virtual Downstream Port
+0000:37:01.0 PCI bridge: AMD Pensando Systems DSC Virtual Downstream Port
+0000:38:00.0 Processing accelerators: AMD Pensando Systems Device 1012
+0000:38:00.1 Processing accelerators: AMD Pensando Systems Device 100f
+grep: write error: Broken pipe
+ibv_devices= ibv_devinfo= rdma=/usr/sbin/rdma ib_write_bw= iperf3=/usr/bin/iperf3 ethtool=/usr/sbin/ethtool 
+/usr/lib64/libibverbs.so.1
+/usr/lib64/libibverbs.so.1.14.48.0
+
+/usr/lib64/libibverbs:
+libbnxt_re-rdmav34.so
+srun: job 32522806 queued and waiting for resources
+srun: job 32522806 has been allocated resources
+== node6102-c1
+crw-rw-rw- 1 root 993 226, 128 Dec  7 20:15 /dev/dri/renderD
+crw-rw-rw- 1 root 993 506,   0 Dec  7 20:15 /dev/kfd
+16
+ansys-staging
+bak
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> ;mv0@if2          UP             fe:77:95:14:e1:36 <BROADCAST,MULTICAST,UP,LOWER_UP> ;
+/dev/infiniband: by-ibdev by-path issm0 rdma_cm umad0 umad1 umad2 umad3 umad4 umad5 umad6 umad7 umad8 uverbs0 uverbs1 uverbs2 uverbs3 uverbs4 uverbs5 uverbs6 uverbs7 uverbs8  /sys/class/infiniband: ibp212s0 rocep171s0 roceP1p169s0 roceP1p214s0 roceP1p56s0 roceP1p6s0 rocep216s0 rocep57s0 rocep6s0 
+rpcrdma               425984  2;sunrpc                811008  24 rpcrdma,nfsv4,auth_rpcgss,lockd,amdgpu,rpcsec_gss_krb5,nfs;rdma_ucm               36864  0;ib_iser                53248  0;libiscsi               77824  1 ib_iser;scsi_transport_iscsi   176128  2 ib_iser,libiscsi;ib_umad                45056  2;rdma_cm               147456  3 rpcrdma,ib_iser,rdma_ucm;iw_cm                  61440  1 rdma_cm;ib_ipoib              139264  0;ib_cm                 147456  2 rdma_cm,ib_ipoib;ionic_rdma            258048  0;ib_peer_mem            20480  3 ionic_rdma;ib_uverbs             196608  12 ib_peer_mem,ionic_rdma,bnxt_re,rdma_ucm,mlx5_ib;ib_core               520192  13 rdma_cm,ib_ipoib,rpcrdma,ionic_rdma,iw_cm,bnxt_re,ib_iser,ib_umad,rdma_ucm,ib_uverbs,mlx5_ib,ib_cm;ionic                 286720  1 ionic_rdma;
+0000:03:00.0 PCI bridge: AMD Pensando Systems Device 0008
+0000:04:00.0 PCI bridge: AMD Pensando Systems DSC Virtual Downstream Port
+0000:04:01.0 PCI bridge: AMD Pensando Systems DSC Virtual Downstream Port
+0000:05:00.0 Processing accelerators: AMD Pensando Systems Device 1012
+0000:05:00.1 Processing accelerators: AMD Pensando Systems Device 100f
+0000:05:00.2 Processing accelerators: AMD Pensando Systems DSC PDS Core Management
+0000:06:00.0 Ethernet controller: AMD Pensando Systems DSC Ethernet Controller
+0000:36:00.0 PCI bridge: AMD Pensando Systems Device 0008
+0000:37:00.0 PCI bridge: AMD Pensando Systems DSC Virtual Downstream Port
+0000:37:01.0 PCI bridge: AMD Pensando Systems DSC Virtual Downstream Port
+0000:38:00.0 Processing accelerators: AMD Pensando Systems Device 1012
+0000:38:00.1 Processing accelerators: AMD Pensando Systems Device 100f
+grep: write error: Broken pipe
+ibv_devices= ibv_devinfo= rdma=/usr/sbin/rdma ib_write_bw= iperf3=/usr/bin/iperf3 ethtool=/usr/sbin/ethtool 
+/usr/lib64/libibverbs.so.1
+/usr/lib64/libibverbs.so.1.14.48.0
+
+/usr/lib64/libibverbs:
+libbnxt_re-rdmav34.so
+srun: job 32522809 queued and waiting for resources
+srun: job 32522809 has been allocated resources
+== node6103-c1
+crw-rw-rw- 1 root 993 226, 128 Dec 10 14:07 /dev/dri/renderD
+crw-rw-rw- 1 root 993 506,   0 Dec 10 14:07 /dev/kfd
+16
+ansys-staging
+bak
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> ;mv0@if2          UP             ae:9b:b4:a2:6e:33 <BROADCAST,MULTICAST,UP,LOWER_UP> ;
+/dev/infiniband: by-ibdev by-path issm0 rdma_cm umad0 umad1 umad2 umad3 umad4 umad5 umad6 umad7 umad8 uverbs0 uverbs1 uverbs2 uverbs3 uverbs4 uverbs5 uverbs6 uverbs7 uverbs8  /sys/class/infiniband: ibp212s0 rocep171s0 roceP1p169s0 roceP1p214s0 roceP1p56s0 roceP1p6s0 rocep216s0 rocep57s0 rocep6s0 
+rpcrdma               425984  2;sunrpc                811008  22 rpcrdma,nfsv4,auth_rpcgss,lockd,amdgpu,rpcsec_gss_krb5,nfs;rdma_ucm               36864  0;ib_iser                53248  0;libiscsi               77824  1 ib_iser;scsi_transport_iscsi   176128  2 ib_iser,libiscsi;ib_umad                45056  2;rdma_cm               147456  3 rpcrdma,ib_iser,rdma_ucm;iw_cm                  61440  1 rdma_cm;ib_ipoib              139264  0;ib_cm                 147456  2 rdma_cm,ib_ipoib;ionic_rdma            258048  0;ib_peer_mem            20480  3 ionic_rdma;ib_uverbs             196608  12 ib_peer_mem,ionic_rdma,bnxt_re,rdma_ucm,mlx5_ib;ib_core               520192  13 rdma_cm,ib_ipoib,rpcrdma,ionic_rdma,iw_cm,bnxt_re,ib_iser,ib_umad,rdma_ucm,ib_uverbs,mlx5_ib,ib_cm;ionic                 286720  1 ionic_rdma;
+0000:03:00.0 PCI bridge: AMD Pensando Systems Device 0008
+0000:04:00.0 PCI bridge: AMD Pensando Systems DSC Virtual Downstream Port
+0000:04:01.0 PCI bridge: AMD Pensando Systems DSC Virtual Downstream Port
+0000:05:00.0 Processing accelerators: AMD Pensando Systems Device 1012
+0000:05:00.1 Processing accelerators: AMD Pensando Systems Device 100f
+0000:05:00.2 Processing accelerators: AMD Pensando Systems DSC PDS Core Management
+0000:06:00.0 Ethernet controller: AMD Pensando Systems DSC Ethernet Controller
+0000:36:00.0 PCI bridge: AMD Pensando Systems Device 0008
+0000:37:00.0 PCI bridge: AMD Pensando Systems DSC Virtual Downstream Port
+0000:37:01.0 PCI bridge: AMD Pensando Systems DSC Virtual Downstream Port
+0000:38:00.0 Processing accelerators: AMD Pensando Systems Device 1012
+0000:38:00.1 Processing accelerators: AMD Pensando Systems Device 100f
+grep: write error: Broken pipe
+ibv_devices= ibv_devinfo= rdma=/usr/sbin/rdma ib_write_bw= iperf3=/usr/bin/iperf3 ethtool=/usr/sbin/ethtool 
+/usr/lib64/libibverbs.so.1
+/usr/lib64/libibverbs.so.1.14.48.0
+
+/usr/lib64/libibverbs:
+libbnxt_re-rdmav34.so

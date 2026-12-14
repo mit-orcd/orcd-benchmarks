@@ -1,0 +1,99 @@
+[node6100-c1:70837] SET UCX_WARN_UNUSED_ENV_VARS=n
+[node6100-c1:70837] SET UCX_TLS=self,ud_verbs,rocm
+[node6100-c1:70837] SET UCX_NET_DEVICES=rocep6s0:1
+[node6100-c1:70837] SET UCX_IB_GID_INDEX=1
+
+# OSU MPI-ROCM Bandwidth Test v7.5
+# Datatype: MPI_CHAR.
+# Size      Bandwidth (MB/s)
+[node6101-c1:3132 :0:3132]       ud_ep.c:278  Fatal: UD endpoint 0xd2359d0 to <no debug data>: unhandled timeout error
+==== backtrace (tid:   3132) ====
+ 0  /orcd/data/orcd/022/benchmarks/amd-software/rocky8/ompi-5.0.8-rocm10.2/ucx/lib/libucs.so.0(ucs_handle_error+0x294) [0x129296747044]
+ 1  /orcd/data/orcd/022/benchmarks/amd-software/rocky8/ompi-5.0.8-rocm10.2/ucx/lib/libucs.so.0(ucs_fatal_error_message+0xb2) [0x1292967441f2]
+ 2  /orcd/data/orcd/022/benchmarks/amd-software/rocky8/ompi-5.0.8-rocm10.2/ucx/lib/libucs.so.0(+0x312c9) [0x1292967442c9]
+ 3  /orcd/data/orcd/022/benchmarks/amd-software/rocky8/ompi-5.0.8-rocm10.2/ucx/lib/ucx/libuct_ib.so.0(+0x27460) [0x12928f9e6460]
+ 4  /orcd/data/orcd/022/benchmarks/amd-software/rocky8/ompi-5.0.8-rocm10.2/ucx/lib/libucs.so.0(+0x25d2f) [0x129296738d2f]
+ 5  /orcd/data/orcd/022/benchmarks/amd-software/rocky8/ompi-5.0.8-rocm10.2/ucx/lib/libucp.so.0(ucp_worker_progress+0x5a) [0x129296c0af4a]
+ 6  /orcd/data/orcd/022/benchmarks/amd-software/rocky8/ompi-5.0.8-rocm10.2/openmpi/lib/libmpi.so.40(mca_pml_ucx_send+0x14f) [0x1292a33e40cf]
+ 7  /orcd/data/orcd/022/benchmarks/amd-software/rocky8/ompi-5.0.8-rocm10.2/openmpi/lib/libmpi.so.40(ompi_coll_base_sendrecv_actual+0x9a) [0x1292a32a6eda]
+ 8  /orcd/data/orcd/022/benchmarks/amd-software/rocky8/ompi-5.0.8-rocm10.2/openmpi/lib/libmpi.so.40(ompi_coll_base_allreduce_intra_recursivedoubling+0x286) [0x1292a32a84c6]
+ 9  /orcd/data/orcd/022/benchmarks/amd-software/rocky8/ompi-5.0.8-rocm10.2/openmpi/lib/libmpi.so.40(ompi_coll_base_allreduce_intra_ring+0x925) [0x1292a32a9c45]
+10  /orcd/data/orcd/022/benchmarks/amd-software/rocky8/ompi-5.0.8-rocm10.2/openmpi/lib/libmpi.so.40(ompi_coll_tuned_allreduce_intra_dec_fixed+0x4b) [0x1292a32d876b]
+11  /orcd/data/orcd/022/benchmarks/amd-software/rocky8/ompi-5.0.8-rocm10.2/openmpi/lib/libmpi.so.40(mca_coll_han_comm_create_new+0x1f8) [0x1292a330ac18]
+12  /orcd/data/orcd/022/benchmarks/amd-software/rocky8/ompi-5.0.8-rocm10.2/openmpi/lib/libmpi.so.40(mca_coll_han_barrier_intra_simple+0xf) [0x1292a32f94df]
+13  /orcd/data/orcd/022/benchmarks/amd-software/rocky8/ompi-5.0.8-rocm10.2/openmpi/lib/libmpi.so.40(PMPI_Barrier+0x86) [0x1292a32510e6]
+14  /orcd/data/orcd/022/benchmarks/amd-software/rocky8/osu-7.5-rocm10.2/libexec/osu-micro-benchmarks/mpi/pt2pt/osu_bw() [0x402def]
+15  /lib64/libc.so.6(__libc_start_main+0xe5) [0x1292a203a7e5]
+16  /orcd/data/orcd/022/benchmarks/amd-software/rocky8/osu-7.5-rocm10.2/libexec/osu-micro-benchmarks/mpi/pt2pt/osu_bw() [0x403a8e]
+=================================
+[node6101-c1:03132] *** Process received signal ***
+[node6101-c1:03132] Signal: Aborted (6)
+[node6101-c1:03132] Signal code:  (-6)
+[node6101-c1:03132] [ 0] /lib64/libpthread.so.0(+0x12d20)[0x1292a2412d20]
+[node6101-c1:03132] [ 1] /lib64/libc.so.6(gsignal+0x10f)[0x1292a204e52f]
+[node6101-c1:03132] [ 2] /lib64/libc.so.6(abort+0x127)[0x1292a2021e65]
+[node6101-c1:03132] [ 3] /orcd/data/orcd/022/benchmarks/amd-software/rocky8/ompi-5.0.8-rocm10.2/ucx/lib/libucs.so.0(+0x311f7)[0x1292967441f7]
+[node6101-c1:03132] [ 4] /orcd/data/orcd/022/benchmarks/amd-software/rocky8/ompi-5.0.8-rocm10.2/ucx/lib/libucs.so.0(+0x312c9)[0x1292967442c9]
+[node6101-c1:03132] [ 5] /orcd/data/orcd/022/benchmarks/amd-software/rocky8/ompi-5.0.8-rocm10.2/ucx/lib/ucx/libuct_ib.so.0(+0x27460)[0x12928f9e6460]
+[node6101-c1:03132] [ 6] /orcd/data/orcd/022/benchmarks/amd-software/rocky8/ompi-5.0.8-rocm10.2/ucx/lib/libucs.so.0(+0x25d2f)[0x129296738d2f]
+[node6101-c1:03132] [ 7] /orcd/data/orcd/022/benchmarks/amd-software/rocky8/ompi-5.0.8-rocm10.2/ucx/lib/libucp.so.0(ucp_worker_progress+0x5a)[0x129296c0af4a]
+[node6101-c1:03132] [ 8] /orcd/data/orcd/022/benchmarks/amd-software/rocky8/ompi-5.0.8-rocm10.2/openmpi/lib/libmpi.so.40(mca_pml_ucx_send+0x14f)[0x1292a33e40cf]
+[node6101-c1:03132] [ 9] /orcd/data/orcd/022/benchmarks/amd-software/rocky8/ompi-5.0.8-rocm10.2/openmpi/lib/libmpi.so.40(ompi_coll_base_sendrecv_actual+0x9a)[0x1292a32a6eda]
+[node6101-c1:03132] [10] /orcd/data/orcd/022/benchmarks/amd-software/rocky8/ompi-5.0.8-rocm10.2/openmpi/lib/libmpi.so.40(ompi_coll_base_allreduce_intra_recursivedoubling+0x286)[0x1292a32a84c6]
+[node6101-c1:03132] [11] /orcd/data/orcd/022/benchmarks/amd-software/rocky8/ompi-5.0.8-rocm10.2/openmpi/lib/libmpi.so.40(ompi_coll_base_allreduce_intra_ring+0x925)[0x1292a32a9c45]
+[node6101-c1:03132] [12] /orcd/data/orcd/022/benchmarks/amd-software/rocky8/ompi-5.0.8-rocm10.2/openmpi/lib/libmpi.so.40(ompi_coll_tuned_allreduce_intra_dec_fixed+0x4b)[0x1292a32d876b]
+[node6101-c1:03132] [13] /orcd/data/orcd/022/benchmarks/amd-software/rocky8/ompi-5.0.8-rocm10.2/openmpi/lib/libmpi.so.40(mca_coll_han_comm_create_new+0x1f8)[0x1292a330ac18]
+[node6101-c1:03132] [14] /orcd/data/orcd/022/benchmarks/amd-software/rocky8/ompi-5.0.8-rocm10.2/openmpi/lib/libmpi.so.40(mca_coll_han_barrier_intra_simple+0xf)[0x1292a32f94df]
+[node6101-c1:03132] [15] /orcd/data/orcd/022/benchmarks/amd-software/rocky8/ompi-5.0.8-rocm10.2/openmpi/lib/libmpi.so.40(PMPI_Barrier+0x86)[0x1292a32510e6]
+[node6101-c1:03132] [16] /orcd/data/orcd/022/benchmarks/amd-software/rocky8/osu-7.5-rocm10.2/libexec/osu-micro-benchmarks/mpi/pt2pt/osu_bw[0x402def]
+[node6101-c1:03132] [17] /lib64/libc.so.6(__libc_start_main+0xe5)[0x1292a203a7e5]
+[node6101-c1:03132] [18] /orcd/data/orcd/022/benchmarks/amd-software/rocky8/osu-7.5-rocm10.2/libexec/osu-micro-benchmarks/mpi/pt2pt/osu_bw[0x403a8e]
+[node6101-c1:03132] *** End of error message ***
+[node6100-c1:70853:0:70853]       ud_ep.c:278  Fatal: UD endpoint 0x12add5a0 to <no debug data>: unhandled timeout error
+==== backtrace (tid:  70853) ====
+ 0  /orcd/data/orcd/022/benchmarks/amd-software/rocky8/ompi-5.0.8-rocm10.2/ucx/lib/libucs.so.0(ucs_handle_error+0x294) [0x97d9c747044]
+ 1  /orcd/data/orcd/022/benchmarks/amd-software/rocky8/ompi-5.0.8-rocm10.2/ucx/lib/libucs.so.0(ucs_fatal_error_message+0xb2) [0x97d9c7441f2]
+ 2  /orcd/data/orcd/022/benchmarks/amd-software/rocky8/ompi-5.0.8-rocm10.2/ucx/lib/libucs.so.0(+0x312c9) [0x97d9c7442c9]
+ 3  /orcd/data/orcd/022/benchmarks/amd-software/rocky8/ompi-5.0.8-rocm10.2/ucx/lib/ucx/libuct_ib.so.0(+0x27460) [0x97d99be5460]
+ 4  /orcd/data/orcd/022/benchmarks/amd-software/rocky8/ompi-5.0.8-rocm10.2/ucx/lib/libucs.so.0(+0x25d2f) [0x97d9c738d2f]
+ 5  /orcd/data/orcd/022/benchmarks/amd-software/rocky8/ompi-5.0.8-rocm10.2/ucx/lib/libucp.so.0(ucp_worker_progress+0x5a) [0x97d9cc0af4a]
+ 6  /orcd/data/orcd/022/benchmarks/amd-software/rocky8/ompi-5.0.8-rocm10.2/openmpi/lib/libmpi.so.40(mca_pml_ucx_send+0x14f) [0x97da93e40cf]
+ 7  /orcd/data/orcd/022/benchmarks/amd-software/rocky8/ompi-5.0.8-rocm10.2/openmpi/lib/libmpi.so.40(ompi_coll_base_sendrecv_actual+0x9a) [0x97da92a6eda]
+ 8  /orcd/data/orcd/022/benchmarks/amd-software/rocky8/ompi-5.0.8-rocm10.2/openmpi/lib/libmpi.so.40(ompi_coll_base_allreduce_intra_recursivedoubling+0x286) [0x97da92a84c6]
+ 9  /orcd/data/orcd/022/benchmarks/amd-software/rocky8/ompi-5.0.8-rocm10.2/openmpi/lib/libmpi.so.40(ompi_coll_base_allreduce_intra_ring+0x925) [0x97da92a9c45]
+10  /orcd/data/orcd/022/benchmarks/amd-software/rocky8/ompi-5.0.8-rocm10.2/openmpi/lib/libmpi.so.40(ompi_coll_tuned_allreduce_intra_dec_fixed+0x4b) [0x97da92d876b]
+11  /orcd/data/orcd/022/benchmarks/amd-software/rocky8/ompi-5.0.8-rocm10.2/openmpi/lib/libmpi.so.40(mca_coll_han_comm_create_new+0x1f8) [0x97da930ac18]
+12  /orcd/data/orcd/022/benchmarks/amd-software/rocky8/ompi-5.0.8-rocm10.2/openmpi/lib/libmpi.so.40(mca_coll_han_barrier_intra_simple+0xf) [0x97da92f94df]
+13  /orcd/data/orcd/022/benchmarks/amd-software/rocky8/ompi-5.0.8-rocm10.2/openmpi/lib/libmpi.so.40(PMPI_Barrier+0x86) [0x97da92510e6]
+14  /orcd/data/orcd/022/benchmarks/amd-software/rocky8/osu-7.5-rocm10.2/libexec/osu-micro-benchmarks/mpi/pt2pt/osu_bw() [0x402def]
+15  /lib64/libc.so.6(__libc_start_main+0xe5) [0x97da803a7e5]
+16  /orcd/data/orcd/022/benchmarks/amd-software/rocky8/osu-7.5-rocm10.2/libexec/osu-micro-benchmarks/mpi/pt2pt/osu_bw() [0x403a8e]
+=================================
+[node6100-c1:70853] *** Process received signal ***
+[node6100-c1:70853] Signal: Aborted (6)
+[node6100-c1:70853] Signal code:  (-6)
+[node6100-c1:70853] [ 0] /lib64/libpthread.so.0(+0x12d20)[0x97da8412d20]
+[node6100-c1:70853] [ 1] /lib64/libc.so.6(gsignal+0x10f)[0x97da804e52f]
+[node6100-c1:70853] [ 2] /lib64/libc.so.6(abort+0x127)[0x97da8021e65]
+[node6100-c1:70853] [ 3] /orcd/data/orcd/022/benchmarks/amd-software/rocky8/ompi-5.0.8-rocm10.2/ucx/lib/libucs.so.0(+0x311f7)[0x97d9c7441f7]
+[node6100-c1:70853] [ 4] /orcd/data/orcd/022/benchmarks/amd-software/rocky8/ompi-5.0.8-rocm10.2/ucx/lib/libucs.so.0(+0x312c9)[0x97d9c7442c9]
+[node6100-c1:70853] [ 5] /orcd/data/orcd/022/benchmarks/amd-software/rocky8/ompi-5.0.8-rocm10.2/ucx/lib/ucx/libuct_ib.so.0(+0x27460)[0x97d99be5460]
+[node6100-c1:70853] [ 6] /orcd/data/orcd/022/benchmarks/amd-software/rocky8/ompi-5.0.8-rocm10.2/ucx/lib/libucs.so.0(+0x25d2f)[0x97d9c738d2f]
+[node6100-c1:70853] [ 7] /orcd/data/orcd/022/benchmarks/amd-software/rocky8/ompi-5.0.8-rocm10.2/ucx/lib/libucp.so.0(ucp_worker_progress+0x5a)[0x97d9cc0af4a]
+[node6100-c1:70853] [ 8] /orcd/data/orcd/022/benchmarks/amd-software/rocky8/ompi-5.0.8-rocm10.2/openmpi/lib/libmpi.so.40(mca_pml_ucx_send+0x14f)[0x97da93e40cf]
+[node6100-c1:70853] [ 9] /orcd/data/orcd/022/benchmarks/amd-software/rocky8/ompi-5.0.8-rocm10.2/openmpi/lib/libmpi.so.40(ompi_coll_base_sendrecv_actual+0x9a)[0x97da92a6eda]
+[node6100-c1:70853] [10] /orcd/data/orcd/022/benchmarks/amd-software/rocky8/ompi-5.0.8-rocm10.2/openmpi/lib/libmpi.so.40(ompi_coll_base_allreduce_intra_recursivedoubling+0x286)[0x97da92a84c6]
+[node6100-c1:70853] [11] /orcd/data/orcd/022/benchmarks/amd-software/rocky8/ompi-5.0.8-rocm10.2/openmpi/lib/libmpi.so.40(ompi_coll_base_allreduce_intra_ring+0x925)[0x97da92a9c45]
+[node6100-c1:70853] [12] /orcd/data/orcd/022/benchmarks/amd-software/rocky8/ompi-5.0.8-rocm10.2/openmpi/lib/libmpi.so.40(ompi_coll_tuned_allreduce_intra_dec_fixed+0x4b)[0x97da92d876b]
+[node6100-c1:70853] [13] /orcd/data/orcd/022/benchmarks/amd-software/rocky8/ompi-5.0.8-rocm10.2/openmpi/lib/libmpi.so.40(mca_coll_han_comm_create_new+0x1f8)[0x97da930ac18]
+[node6100-c1:70853] [14] /orcd/data/orcd/022/benchmarks/amd-software/rocky8/ompi-5.0.8-rocm10.2/openmpi/lib/libmpi.so.40(mca_coll_han_barrier_intra_simple+0xf)[0x97da92f94df]
+[node6100-c1:70853] [15] /orcd/data/orcd/022/benchmarks/amd-software/rocky8/ompi-5.0.8-rocm10.2/openmpi/lib/libmpi.so.40(PMPI_Barrier+0x86)[0x97da92510e6]
+[node6100-c1:70853] [16] /orcd/data/orcd/022/benchmarks/amd-software/rocky8/osu-7.5-rocm10.2/libexec/osu-micro-benchmarks/mpi/pt2pt/osu_bw[0x402def]
+[node6100-c1:70853] [17] /lib64/libc.so.6(__libc_start_main+0xe5)[0x97da803a7e5]
+[node6100-c1:70853] [18] /orcd/data/orcd/022/benchmarks/amd-software/rocky8/osu-7.5-rocm10.2/libexec/osu-micro-benchmarks/mpi/pt2pt/osu_bw[0x403a8e]
+[node6100-c1:70853] *** End of error message ***
+--------------------------------------------------------------------------
+prterun noticed that process rank 1 with PID 3132 on node node6101-c1 exited on
+signal 6 (Aborted).
+--------------------------------------------------------------------------
+# rc=134

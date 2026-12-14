@@ -1,0 +1,27 @@
+[node6100-c1:70348] SET UCX_WARN_UNUSED_ENV_VARS=n
+[node6100-c1:70348] SET UCX_TLS=self,rc_verbs,rocm
+[node6100-c1:70348] SET UCX_NET_DEVICES=rocep6s0:1
+[node6100-c1:70348] SET UCX_IB_GID_INDEX=1
+[1797264317.152211] [node6100-c1:70364:0]        rc_iface.c:514  UCX  ERROR rocep6s0: ibv_create_srq() failed: Operation not supported
+[1797264317.159402] [node6100-c1:70364:0]      ucp_worker.c:1413 UCX  ERROR uct_iface_open(rc_verbs/rocep6s0:1) failed: Input/output error
+[node6100-c1:70364] pml_ucx.c:313  Error: Failed to create UCP worker
+--------------------------------------------------------------------------
+No components were able to be opened in the pml framework.
+
+This typically means that either no components of this type were
+installed, or none of the installed components can be loaded.
+Sometimes this means that shared libraries required by these
+components are unable to be found/loaded.
+
+  Host:      node6100-c1
+  Framework: pml
+--------------------------------------------------------------------------
+[1797264317.186020] [node6101-c1:2495 :0]        rc_iface.c:514  UCX  ERROR rocep6s0: ibv_create_srq() failed: Operation not supported
+[1797264317.192422] [node6101-c1:2495 :0]      ucp_worker.c:1413 UCX  ERROR uct_iface_open(rc_verbs/rocep6s0:1) failed: Input/output error
+[node6101-c1:02495] pml_ucx.c:313  Error: Failed to create UCP worker
+--------------------------------------------------------------------------
+prterun has exited due to process rank 0 with PID 0 on node node6100-c1 calling
+"abort". This may have caused other processes in the application to be
+terminated by signals sent by prterun (as reported here).
+--------------------------------------------------------------------------
+# rc=1

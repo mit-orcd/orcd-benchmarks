@@ -1,0 +1,387 @@
+[node6100-c1:118757] SET NCCL_IB_DISABLE=0
+[node6100-c1:118757] SET NCCL_IB_HCA=rocep6s0,rocep57s0,rocep171s0,rocep216s0,roceP1p6s0,roceP1p56s0,roceP1p169s0,roceP1p214s0
+[node6100-c1:118757] SET NCCL_IB_GID_INDEX=1
+[node6100-c1:118757] SET NCCL_SOCKET_IFNAME=mv0
+[node6100-c1:118757] SET NCCL_DEBUG_SUBSYS=INIT,NET
+[node6100-c1:118757] SET NCCL_NET=IB
+[node6100-c1:118757] SET NCCL_DEBUG=WARN
+[1797019991.668236] [node6100-c1:118784:0]        rc_iface.c:514  UCX  ERROR rocep216s0: ibv_create_srq() failed: Operation not supported
+[1797019991.675545] [node6100-c1:118784:0]      ucp_worker.c:1413 UCX  ERROR uct_iface_open(rc_verbs/rocep216s0:1) failed: Input/output error
+[node6100-c1:118784] pml_ucx.c:313  Error: Failed to create UCP worker
+[1797019991.689331] [node6100-c1:118783:0]        rc_iface.c:514  UCX  ERROR rocep216s0: ibv_create_srq() failed: Operation not supported
+[1797019991.694625] [node6100-c1:118781:0]        rc_iface.c:514  UCX  ERROR rocep216s0: ibv_create_srq() failed: Operation not supported
+[1797019991.699337] [node6100-c1:118783:0]      ucp_worker.c:1413 UCX  ERROR uct_iface_open(rc_verbs/rocep216s0:1) failed: Input/output error
+[node6100-c1:118783] pml_ucx.c:313  Error: Failed to create UCP worker
+[1797019991.702535] [node6100-c1:118781:0]      ucp_worker.c:1413 UCX  ERROR uct_iface_open(rc_verbs/rocep216s0:1) failed: Input/output error
+[node6100-c1:118781] pml_ucx.c:313  Error: Failed to create UCP worker
+[1797019991.729828] [node6100-c1:118782:0]        rc_iface.c:514  UCX  ERROR rocep216s0: ibv_create_srq() failed: Operation not supported
+[1797019991.748126] [node6100-c1:118787:0]        rc_iface.c:514  UCX  ERROR rocep216s0: ibv_create_srq() failed: Operation not supported
+[1797019991.751028] [node6100-c1:118782:0]      ucp_worker.c:1413 UCX  ERROR uct_iface_open(rc_verbs/rocep216s0:1) failed: Input/output error
+[node6100-c1:118782] pml_ucx.c:313  Error: Failed to create UCP worker
+[1797019991.757318] [node6100-c1:118780:0]        rc_iface.c:514  UCX  ERROR rocep216s0: ibv_create_srq() failed: Operation not supported
+[1797019991.760931] [node6100-c1:118787:0]      ucp_worker.c:1413 UCX  ERROR uct_iface_open(rc_verbs/rocep216s0:1) failed: Input/output error
+[node6100-c1:118787] pml_ucx.c:313  Error: Failed to create UCP worker
+[1797019991.782134] [node6100-c1:118780:0]      ucp_worker.c:1413 UCX  ERROR uct_iface_open(rc_verbs/rocep216s0:1) failed: Input/output error
+[node6100-c1:118780] pml_ucx.c:313  Error: Failed to create UCP worker
+[1797019991.784530] [node6100-c1:118786:0]        rc_iface.c:514  UCX  ERROR rocep216s0: ibv_create_srq() failed: Operation not supported
+[1797019991.786928] [node6100-c1:118785:0]        rc_iface.c:514  UCX  ERROR rocep216s0: ibv_create_srq() failed: Operation not supported
+[1797019991.798134] [node6100-c1:118786:0]      ucp_worker.c:1413 UCX  ERROR uct_iface_open(rc_verbs/rocep216s0:1) failed: Input/output error
+[node6100-c1:118786] pml_ucx.c:313  Error: Failed to create UCP worker
+[1797019991.799743] [node6100-c1:118785:0]      ucp_worker.c:1413 UCX  ERROR uct_iface_open(rc_verbs/rocep216s0:1) failed: Input/output error
+[node6100-c1:118785] pml_ucx.c:313  Error: Failed to create UCP worker
+[1797020000.973887] [node6101-c1:11242:0]        rc_iface.c:514  UCX  ERROR rocep216s0: ibv_create_srq() failed: Operation not supported
+[1797020000.993193] [node6101-c1:11244:0]        rc_iface.c:514  UCX  ERROR rocep216s0: ibv_create_srq() failed: Operation not supported
+[1797020000.994484] [node6101-c1:11243:0]        rc_iface.c:514  UCX  ERROR rocep216s0: ibv_create_srq() failed: Operation not supported
+[1797020000.994992] [node6101-c1:11242:0]      ucp_worker.c:1413 UCX  ERROR uct_iface_open(rc_verbs/rocep216s0:1) failed: Input/output error
+[node6101-c1:11242] pml_ucx.c:313  Error: Failed to create UCP worker
+[1797020000.998691] [node6101-c1:11241:0]        rc_iface.c:514  UCX  ERROR rocep216s0: ibv_create_srq() failed: Operation not supported
+[1797020000.999984] [node6101-c1:11249:0]        rc_iface.c:514  UCX  ERROR rocep216s0: ibv_create_srq() failed: Operation not supported
+[1797020001.011483] [node6101-c1:11240:0]        rc_iface.c:514  UCX  ERROR rocep216s0: ibv_create_srq() failed: Operation not supported
+[1797020001.018290] [node6101-c1:11245:0]        rc_iface.c:514  UCX  ERROR rocep216s0: ibv_create_srq() failed: Operation not supported
+[1797020001.022493] [node6101-c1:11244:0]      ucp_worker.c:1413 UCX  ERROR uct_iface_open(rc_verbs/rocep216s0:1) failed: Input/output error
+[node6101-c1:11244] pml_ucx.c:313  Error: Failed to create UCP worker
+[1797020001.023074] [node6101-c1:11243:0]      ucp_worker.c:1413 UCX  ERROR uct_iface_open(rc_verbs/rocep216s0:1) failed: Input/output error
+[node6101-c1:11243] pml_ucx.c:313  Error: Failed to create UCP worker
+[1797020001.024292] [node6101-c1:11246:0]        rc_iface.c:514  UCX  ERROR rocep216s0: ibv_create_srq() failed: Operation not supported
+[1797020001.025886] [node6101-c1:11241:0]      ucp_worker.c:1413 UCX  ERROR uct_iface_open(rc_verbs/rocep216s0:1) failed: Input/output error
+[node6101-c1:11241] pml_ucx.c:313  Error: Failed to create UCP worker
+[1797020001.026397] [node6101-c1:11249:0]      ucp_worker.c:1413 UCX  ERROR uct_iface_open(rc_verbs/rocep216s0:1) failed: Input/output error
+[node6101-c1:11249] pml_ucx.c:313  Error: Failed to create UCP worker
+[1797020001.038100] [node6101-c1:11240:0]      ucp_worker.c:1413 UCX  ERROR uct_iface_open(rc_verbs/rocep216s0:1) failed: Input/output error
+[node6101-c1:11240] pml_ucx.c:313  Error: Failed to create UCP worker
+[1797020001.041304] [node6101-c1:11245:0]      ucp_worker.c:1413 UCX  ERROR uct_iface_open(rc_verbs/rocep216s0:1) failed: Input/output error
+[node6101-c1:11245] pml_ucx.c:313  Error: Failed to create UCP worker
+[1797020001.043603] [node6101-c1:11246:0]      ucp_worker.c:1413 UCX  ERROR uct_iface_open(rc_verbs/rocep216s0:1) failed: Input/output error
+[node6101-c1:11246] pml_ucx.c:313  Error: Failed to create UCP worker
+# Collective test starting: all_reduce_perf
+# nThread 1 nGpus 1 minBytes 8 maxBytes 4194304 step: 2(factor) warmup iters: 100 iters: 1000 agg iters: 1 validation: 0 graph: 0
+#
+rccl-tests: Version develop_deprecated:40b1b17
+# Using devices
+#  Rank  0 Group  0 Pid 118780 on node6100-c1 device  0 [0000:0b:00] AMD Instinct MI355X
+#  Rank  1 Group  0 Pid 118781 on node6100-c1 device  1 [0000:3c:00] AMD Instinct MI355X
+#  Rank  2 Group  0 Pid 118782 on node6100-c1 device  2 [0000:a7:00] AMD Instinct MI355X
+#  Rank  3 Group  0 Pid 118783 on node6100-c1 device  3 [0000:db:00] AMD Instinct MI355X
+#  Rank  4 Group  0 Pid 118784 on node6100-c1 device  4 [0001:0c:00] AMD Instinct MI355X
+#  Rank  5 Group  0 Pid 118785 on node6100-c1 device  5 [0001:3c:00] AMD Instinct MI355X
+#  Rank  6 Group  0 Pid 118786 on node6100-c1 device  6 [0001:a5:00] AMD Instinct MI355X
+#  Rank  7 Group  0 Pid 118787 on node6100-c1 device  7 [0001:db:00] AMD Instinct MI355X
+#  Rank  8 Group  0 Pid  11241 on node6101-c1 device  0 [0000:0b:00] AMD Instinct MI355X
+#  Rank  9 Group  0 Pid  11240 on node6101-c1 device  1 [0000:3c:00] AMD Instinct MI355X
+#  Rank 10 Group  0 Pid  11242 on node6101-c1 device  2 [0000:a7:00] AMD Instinct MI355X
+#  Rank 11 Group  0 Pid  11243 on node6101-c1 device  3 [0000:db:00] AMD Instinct MI355X
+#  Rank 12 Group  0 Pid  11244 on node6101-c1 device  4 [0001:0c:00] AMD Instinct MI355X
+#  Rank 13 Group  0 Pid  11249 on node6101-c1 device  5 [0001:3c:00] AMD Instinct MI355X
+#  Rank 14 Group  0 Pid  11246 on node6101-c1 device  6 [0001:a5:00] AMD Instinct MI355X
+#  Rank 15 Group  0 Pid  11245 on node6101-c1 device  7 [0001:db:00] AMD Instinct MI355X
+RCCL version : 2.32.3-HEAD:2a0e6e6
+HIP version  : 7.17.26434-0000000
+ROCm version : 10.2.0.0-9999-2a0e6e67
+Hostname     : node6100-c1
+Librccl path : /orcd/data/orcd/022/benchmarks/amd-software/rocm-10.2.0/lib/librccl.so.1
+
+[2026-12-11 20:13:22] node6100-c1:118780:118780 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118780:118780 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118780:118780 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118780:118780 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118780:118780 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118780:118780 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118780:118780 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118780:118780 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118781:118781 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118781:118781 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118781:118781 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118781:118781 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118781:118781 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118781:118781 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118781:118781 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118781:118781 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118782:118782 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118783:118783 [3] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118782:118782 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118783:118783 [3] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118782:118782 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118783:118783 [3] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118782:118782 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118783:118783 [3] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118782:118782 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118783:118783 [3] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118782:118782 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118783:118783 [3] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118782:118782 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118783:118783 [3] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118782:118782 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118783:118783 [3] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11241:11241 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11241:11241 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11241:11241 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11241:11241 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11242:11242 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11241:11241 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11242:11242 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11241:11241 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11241:11241 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11242:11242 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11241:11241 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11242:11242 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11242:11242 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11242:11242 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11242:11242 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11242:11242 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11240:11240 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11240:11240 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11240:11240 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11240:11240 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11240:11240 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11240:11240 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11240:11240 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11240:11240 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11243:11243 [3] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11243:11243 [3] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11243:11243 [3] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11243:11243 [3] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11243:11243 [3] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11243:11243 [3] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11243:11243 [3] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11243:11243 [3] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11245:11245 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11245:11245 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11245:11245 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11245:11245 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11245:11245 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11245:11245 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11245:11245 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11245:11245 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11244:11244 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11244:11244 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11244:11244 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11244:11244 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11244:11244 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11244:11244 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11244:11244 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11244:11244 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118784:118784 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118784:118784 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118784:118784 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118784:118784 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118784:118784 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118784:118784 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118784:118784 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118784:118784 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11246:11246 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11246:11246 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11246:11246 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11246:11246 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11246:11246 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11246:11246 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11246:11246 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11246:11246 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11249:11249 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118785:118785 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11249:11249 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11249:11249 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118785:118785 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11249:11249 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118785:118785 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11249:11249 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118785:118785 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11249:11249 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118785:118785 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11249:11249 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118785:118785 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6101-c1:11249:11249 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118785:118785 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118785:118785 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118786:118786 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118786:118786 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118786:118786 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118786:118786 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118786:118786 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118786:118786 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118786:118786 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118786:118786 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118787:118787 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118787:118787 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118787:118787 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118787:118787 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118787:118787 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118787:118787 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118787:118787 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-11 20:13:22] node6100-c1:118787:118787 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+#
+#                                                              out-of-place                       in-place          
+#       size         count      type   redop    root     time   algbw   busbw #wrong     time   algbw   busbw #wrong                               
+#        (B)    (elements)                               (us)  (GB/s)  (GB/s)            (us)  (GB/s)  (GB/s)                                      
+           8             2     float     sum      -1    32.56    0.00    0.00    N/A    32.65    0.00    0.00    N/A
+          16             4     float     sum      -1    32.50    0.00    0.00    N/A    32.63    0.00    0.00    N/A
+          32             8     float     sum      -1    32.45    0.00    0.00    N/A    32.62    0.00    0.00    N/A
+          64            16     float     sum      -1    32.61    0.00    0.00    N/A    32.67    0.00    0.00    N/A
+         128            32     float     sum      -1    33.24    0.00    0.01    N/A    32.80    0.00    0.01    N/A
+         256            64     float     sum      -1    33.99    0.01    0.01    N/A    33.37    0.01    0.01    N/A
+         512           128     float     sum      -1    34.01    0.02    0.03    N/A    34.36    0.01    0.03    N/A
+        1024           256     float     sum      -1    35.02    0.03    0.05    N/A    34.36    0.03    0.06    N/A
+        2048           512     float     sum      -1    37.74    0.05    0.10    N/A    36.84    0.06    0.10    N/A
+        4096          1024     float     sum      -1    39.15    0.10    0.20    N/A    39.20    0.10    0.20    N/A
+        8192          2048     float     sum      -1    38.90    0.21    0.39    N/A    38.80    0.21    0.40    N/A
+       16384          4096     float     sum      -1    39.50    0.41    0.78    N/A    38.78    0.42    0.79    N/A
+       32768          8192     float     sum      -1    41.33    0.79    1.49    N/A    39.30    0.83    1.56    N/A
+       65536         16384     float     sum      -1    45.93    1.43    2.68    N/A    47.93    1.37    2.56    N/A
+      131072         32768     float     sum      -1    52.64    2.49    4.67    N/A    47.15    2.78    5.21    N/A
+      262144         65536     float     sum      -1    54.91    4.77    8.95    N/A    59.30    4.42    8.29    N/A
+      524288        131072     float     sum      -1    60.91    8.61   16.14    N/A    61.07    8.58   16.10    N/A
+     1048576        262144     float     sum      -1    63.71   16.46   30.86    N/A    63.48   16.52   30.97    N/A
+Warning: Queue error - HSA_STATUS_ERROR_MEMORY_FAULT
+
+****************************************************************************
+*** GPU HANG ANALYSIS - VGPU(0x63ba96874ce0) Queue(0x124873264000)
+****************************************************************************
+SWq=0x124873264000, HWq=0x120831a00000, id=4, priority=1, virtual_pipe_id=0, Dispatch Header = 0xb02 (type=2, barrier=1, acquire=1, release=1), setup=3, grid=[16384, 1, 1], workgroup=[256, 1, 1], private_seg_size=1744, group_seg_size=34944, kernel_obj=0x1207fbe14b00, kernarg_address=0x120826975d00, completion_signal=0x1248731d9600, rptr=40695, wptr=41424
+****************************************************************************
+
+:0:rocdevice.cpp            :4010: 171618381138 us:  [host: node6100-c1, GPU index: 0, faulting addr: 0x0, kernel: ncclDevKernel_Generic_2(ncclDevKernelArgsStorage<5120ul>)]
+Memory access fault by GPU node-2 (Agent handle: 0x63ba957c0ea0) on address (nil). Reason: Unknown.
+GPU coredump: kernel core_pattern is a pipe handler; falling back to local file (GPU ELF is incompatible with CPU coredump handlers).  Set HSA_COREDUMP_PATTERN to override.
+[node6100-c1:118780] *** Process received signal ***
+[node6100-c1:118780] Signal: Aborted (6)
+[node6100-c1:118780] Signal code:  (-6)
+[node6100-c1:118780] [ 0] /lib64/libpthread.so.0(+0x12d20)[0x124880212d20]
+[node6100-c1:118780] [ 1] /lib64/libc.so.6(gsignal+0x10f)[0x12487fe4e52f]
+[node6100-c1:118780] [ 2] /lib64/libc.so.6(abort+0x127)[0x12487fe21e65]
+[node6100-c1:118780] [ 3] /orcd/data/orcd/022/benchmarks/amd-software/rocm-10.2.0/lib/libhsa-runtime64.so.1(+0x123aed)[0x1248af8d9aed]
+[node6100-c1:118780] [ 4] /orcd/data/orcd/022/benchmarks/amd-software/rocm-10.2.0/lib/libhsa-runtime64.so.1(+0x122468)[0x1248af8d8468]
+[node6100-c1:118780] [ 5] /orcd/data/orcd/022/benchmarks/amd-software/rocm-10.2.0/lib/libhsa-runtime64.so.1(+0x120ea2)[0x1248af8d6ea2]
+[node6100-c1:118780] [ 6] /orcd/data/orcd/022/benchmarks/amd-software/rocm-10.2.0/lib/libhsa-runtime64.so.1(+0x19103a)[0x1248af94703a]
+[node6100-c1:118780] [ 7] /lib64/libpthread.so.0(+0x81ca)[0x1248802081ca]
+[node6100-c1:118780] [ 8] /lib64/libc.so.6(clone+0x43)[0x12487fe398d3]
+[node6100-c1:118780] *** End of error message ***
+--------------------------------------------------------------------------
+prterun noticed that process rank 0 with PID 118780 on node node6100-c1 exited on
+signal 6 (Aborted).
+--------------------------------------------------------------------------

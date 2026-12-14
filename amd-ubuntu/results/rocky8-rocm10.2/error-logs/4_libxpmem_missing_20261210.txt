@@ -1,0 +1,12 @@
+[node6100-c1:45723] SET UCX_WARN_UNUSED_ENV_VARS=n
+[node6100-c1:45723] SET UCX_TLS=self,tcp
+[node6100-c1:45723] SET UCX_NET_DEVICES=mv0
+/orcd/data/orcd/022/benchmarks/amd-software/rocky8/osu-7.5-rocm10.2/libexec/osu-micro-benchmarks/mpi/pt2pt/osu_latency: error while loading shared libraries: libxpmem.so.0: cannot open shared object file: No such file or directory
+--------------------------------------------------------------------------
+prterun detected that one or more processes exited with non-zero status,
+thus causing the job to be terminated. The first process to do so was:
+
+   Process name: [prterun-node6100-c1-45723@1,1]
+   Exit code:    127
+--------------------------------------------------------------------------
+[node6100-c1:45723] PMIX ERROR: PMIX_ERR_UNREACH in file base/ptl_base_connection_hdlr.c at line 95

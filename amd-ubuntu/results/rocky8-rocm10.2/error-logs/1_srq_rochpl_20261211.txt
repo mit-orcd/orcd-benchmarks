@@ -1,0 +1,83 @@
+# rocHPL G=16 P=4 Q=4 N=131072 NB=512 it=1 f=0.3 mem_frac=0.75 2026-12-11T20:18:10+00:00
+# rocm: /orcd/data/orcd/022/benchmarks/amd-software/rocm-10.2.0
+# hosts: node6100-c1 (+node6101-c1 if G>8)
+# mpirun --prefix /orcd/data/orcd/022/benchmarks/amd-software/rocky8/ompi-5.0.8-rocm10.2/openmpi -np 16 --bind-to none --map-by ppr:8:node --mca pml ucx --mca btl ^vader,tcp,openib,uct --mca osc ucx -x PATH -x LD_LIBRARY_PATH -x UCX_IB_GID_INDEX=1 -x UCX_WARN_UNUSED_ENV_VARS=n --host node6100-c1:8,node6101-c1:8 --mca plm_rsh_args -o BatchMode=yes --mca oob_tcp_if_include mv0 -x UCX_TLS=self,sm,rocm,rc_verbs,tcp -x UCX_NET_DEVICES=rocep6s0:1,rocep57s0:1,rocep171s0:1,rocep216s0:1,roceP1p6s0:1,roceP1p56s0:1,roceP1p169s0:1,roceP1p214s0:1,mv0 -x UCX_IB_ROCE_LOCAL_SUBNET=y /orcd/data/orcd/022/benchmarks/rochpl/build-rocm10.2-rocky8/rocHPL/run_rochpl -P 4 -Q 4 -N 131072 --NB 512 --it 1 -f 0.3
+[node6100-c1:121884] SET UCX_IB_GID_INDEX=1
+[node6100-c1:121884] SET UCX_WARN_UNUSED_ENV_VARS=n
+[node6100-c1:121884] SET UCX_TLS=self,sm,rocm,rc_verbs,tcp
+[node6100-c1:121884] SET UCX_NET_DEVICES=rocep6s0:1,rocep57s0:1,rocep171s0:1,rocep216s0:1,roceP1p6s0:1,roceP1p56s0:1,roceP1p169s0:1,roceP1p214s0:1,mv0
+[node6100-c1:121884] SET UCX_IB_ROCE_LOCAL_SUBNET=y
+Node Binding: Process 5 [(p,q)=(1,2)] GPU: 5, NUMA: 1
+Node Binding: Process 0 [(p,q)=(0,0)] GPU: 0, NUMA: 0
+Node Binding: Process 2 [(p,q)=(0,1)] GPU: 2, NUMA: 0
+Node Binding: Process 1 [(p,q)=(1,0)] GPU: 1, NUMA: 0
+Node Binding: Process 3 [(p,q)=(1,1)] GPU: 3, NUMA: 0
+Node Binding: Process 7 [(p,q)=(1,3)] GPU: 7, NUMA: 1
+Node Binding: Process 6 [(p,q)=(0,3)] GPU: 6, NUMA: 1
+Node Binding: Process 4 [(p,q)=(0,2)] GPU: 4, NUMA: 1
+[1797020443.663635] [node6101-c1:12745:0]        rc_iface.c:514  UCX  ERROR rocep216s0: ibv_create_srq() failed: Operation not supported
+[1797020443.673883] [node6101-c1:12745:0]      ucp_worker.c:1413 UCX  ERROR uct_iface_open(rc_verbs/rocep216s0:1) failed: Input/output error
+[node6101-c1:12745] pml_ucx.c:313  Error: Failed to create UCP worker
+[1797020443.675192] [node6101-c1:12740:0]        rc_iface.c:514  UCX  ERROR rocep216s0: ibv_create_srq() failed: Operation not supported
+[1797020443.693010] [node6101-c1:12746:0]        rc_iface.c:514  UCX  ERROR rocep216s0: ibv_create_srq() failed: Operation not supported
+[1797020443.694275] [node6101-c1:12747:0]        rc_iface.c:514  UCX  ERROR rocep216s0: ibv_create_srq() failed: Operation not supported
+[1797020443.696669] [node6101-c1:12744:0]        rc_iface.c:514  UCX  ERROR rocep216s0: ibv_create_srq() failed: Operation not supported
+[1797020443.697177] [node6101-c1:12740:0]      ucp_worker.c:1413 UCX  ERROR uct_iface_open(rc_verbs/rocep216s0:1) failed: Input/output error
+[node6101-c1:12740] pml_ucx.c:313  Error: Failed to create UCP worker
+[1797020443.708383] [node6101-c1:12747:0]      ucp_worker.c:1413 UCX  ERROR uct_iface_open(rc_verbs/rocep216s0:1) failed: Input/output error
+[node6101-c1:12747] pml_ucx.c:313  Error: Failed to create UCP worker
+[1797020443.709975] [node6101-c1:12744:0]      ucp_worker.c:1413 UCX  ERROR uct_iface_open(rc_verbs/rocep216s0:1) failed: Input/output error
+[node6101-c1:12744] pml_ucx.c:313  Error: Failed to create UCP worker
+[1797020443.728884] [node6101-c1:12743:0]        rc_iface.c:514  UCX  ERROR rocep216s0: ibv_create_srq() failed: Operation not supported
+[1797020443.730472] [node6101-c1:12746:0]      ucp_worker.c:1413 UCX  ERROR uct_iface_open(rc_verbs/rocep216s0:1) failed: Input/output error
+[node6101-c1:12746] pml_ucx.c:313  Error: Failed to create UCP worker
+[1797020443.732883] [node6101-c1:12742:0]        rc_iface.c:514  UCX  ERROR rocep216s0: ibv_create_srq() failed: Operation not supported
+[1797020443.735277] [node6101-c1:12741:0]        rc_iface.c:514  UCX  ERROR rocep216s0: ibv_create_srq() failed: Operation not supported
+[1797020443.751273] [node6101-c1:12743:0]      ucp_worker.c:1413 UCX  ERROR uct_iface_open(rc_verbs/rocep216s0:1) failed: Input/output error
+[node6101-c1:12743] pml_ucx.c:313  Error: Failed to create UCP worker
+[1797020443.752879] [node6101-c1:12742:0]      ucp_worker.c:1413 UCX  ERROR uct_iface_open(rc_verbs/rocep216s0:1) failed: Input/output error
+[node6101-c1:12742] pml_ucx.c:313  Error: Failed to create UCP worker
+[1797020443.754774] [node6101-c1:12741:0]      ucp_worker.c:1413 UCX  ERROR uct_iface_open(rc_verbs/rocep216s0:1) failed: Input/output error
+[node6101-c1:12741] pml_ucx.c:313  Error: Failed to create UCP worker
+[1797020443.786553] [node6100-c1:122083:0]        rc_iface.c:514  UCX  ERROR rocep216s0: ibv_create_srq() failed: Operation not supported
+[1797020443.787835] [node6100-c1:122077:0]        rc_iface.c:514  UCX  ERROR rocep216s0: ibv_create_srq() failed: Operation not supported
+[1797020443.796539] [node6100-c1:122083:0]      ucp_worker.c:1413 UCX  ERROR uct_iface_open(rc_verbs/rocep216s0:1) failed: Input/output error
+[1797020443.797047] [node6100-c1:122077:0]      ucp_worker.c:1413 UCX  ERROR uct_iface_open(rc_verbs/rocep216s0:1) failed: Input/output error
+[node6100-c1:122083] pml_ucx.c:313  Error: Failed to create UCP worker
+[node6100-c1:122077] pml_ucx.c:313  Error: Failed to create UCP worker
+[1797020443.809480] [node6100-c1:122080:0]        rc_iface.c:514  UCX  ERROR rocep216s0: ibv_create_srq() failed: Operation not supported
+[1797020443.813139] [node6100-c1:122081:0]        rc_iface.c:514  UCX  ERROR rocep216s0: ibv_create_srq() failed: Operation not supported
+[1797020443.824339] [node6100-c1:122085:0]        rc_iface.c:514  UCX  ERROR rocep216s0: ibv_create_srq() failed: Operation not supported
+[1797020443.827737] [node6100-c1:122080:0]      ucp_worker.c:1413 UCX  ERROR uct_iface_open(rc_verbs/rocep216s0:1) failed: Input/output error
+[node6100-c1:122080] pml_ucx.c:313  Error: Failed to create UCP worker
+[1797020443.830634] [node6100-c1:122079:0]        rc_iface.c:514  UCX  ERROR rocep216s0: ibv_create_srq() failed: Operation not supported
+[1797020443.831139] [node6100-c1:122081:0]      ucp_worker.c:1413 UCX  ERROR uct_iface_open(rc_verbs/rocep216s0:1) failed: Input/output error
+[node6100-c1:122081] pml_ucx.c:313  Error: Failed to create UCP worker
+[1797020443.835837] [node6100-c1:122085:0]      ucp_worker.c:1413 UCX  ERROR uct_iface_open(rc_verbs/rocep216s0:1) failed: Input/output error
+[node6100-c1:122085] pml_ucx.c:313  Error: Failed to create UCP worker
+[1797020443.839046] [node6100-c1:122079:0]      ucp_worker.c:1413 UCX  ERROR uct_iface_open(rc_verbs/rocep216s0:1) failed: Input/output error
+[node6100-c1:122079] pml_ucx.c:313  Error: Failed to create UCP worker
+[1797020443.847534] [node6100-c1:122082:0]        rc_iface.c:514  UCX  ERROR rocep216s0: ibv_create_srq() failed: Operation not supported
+[1797020443.856530] [node6100-c1:122082:0]      ucp_worker.c:1413 UCX  ERROR uct_iface_open(rc_verbs/rocep216s0:1) failed: Input/output error
+[node6100-c1:122082] pml_ucx.c:313  Error: Failed to create UCP worker
+[1797020443.860246] [node6100-c1:122084:0]        rc_iface.c:514  UCX  ERROR rocep216s0: ibv_create_srq() failed: Operation not supported
+[1797020443.866639] [node6100-c1:122084:0]      ucp_worker.c:1413 UCX  ERROR uct_iface_open(rc_verbs/rocep216s0:1) failed: Input/output error
+[node6100-c1:122084] pml_ucx.c:313  Error: Failed to create UCP worker
+--------------------------------------------------------------------------
+No components were able to be opened in the pml framework.
+
+This typically means that either no components of this type were
+installed, or none of the installed components can be loaded.
+Sometimes this means that shared libraries required by these
+components are unable to be found/loaded.
+
+  Host:      node6101-c1
+  Framework: pml
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+prterun has exited due to process rank 11 with PID 12574 on node node6101-c1 calling
+"abort". This may have caused other processes in the application to be
+terminated by signals sent by prterun (as reported here).
+--------------------------------------------------------------------------
+# ---- HPL.out
+# rc=1 wall=153s

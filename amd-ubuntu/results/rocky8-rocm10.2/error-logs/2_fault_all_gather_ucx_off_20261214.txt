@@ -1,0 +1,487 @@
+[node6100-c1:78325] SET NCCL_IB_DISABLE=0
+[node6100-c1:78325] SET NCCL_IB_HCA=rocep6s0,rocep57s0,rocep171s0,rocep216s0,roceP1p6s0,roceP1p56s0,roceP1p169s0,roceP1p214s0
+[node6100-c1:78325] SET NCCL_IB_GID_INDEX=1
+[node6100-c1:78325] SET NCCL_SOCKET_IFNAME=mv0
+[node6100-c1:78325] SET NCCL_DEBUG_SUBSYS=INIT,NET
+[node6100-c1:78325] SET NCCL_NET=IB
+[node6100-c1:78325] SET NCCL_DEBUG=WARN
+# Collective test starting: all_gather_perf
+# nThread 1 nGpus 1 minBytes 8 maxBytes 17179869184 step: 2(factor) warmup iters: 5 iters: 20 agg iters: 1 validation: 1 graph: 0
+#
+rccl-tests: Version develop_deprecated:40b1b17
+# Using devices
+#  Rank  0 Group  0 Pid  78341 on node6100-c1 device  0 [0000:0b:00] AMD Instinct MI355X
+#  Rank  1 Group  0 Pid  78342 on node6100-c1 device  1 [0000:3c:00] AMD Instinct MI355X
+#  Rank  2 Group  0 Pid  78343 on node6100-c1 device  2 [0000:a7:00] AMD Instinct MI355X
+#  Rank  3 Group  0 Pid  78344 on node6100-c1 device  3 [0000:db:00] AMD Instinct MI355X
+#  Rank  4 Group  0 Pid  78345 on node6100-c1 device  4 [0001:0c:00] AMD Instinct MI355X
+#  Rank  5 Group  0 Pid  78346 on node6100-c1 device  5 [0001:3c:00] AMD Instinct MI355X
+#  Rank  6 Group  0 Pid  78347 on node6100-c1 device  6 [0001:a5:00] AMD Instinct MI355X
+#  Rank  7 Group  0 Pid  78348 on node6100-c1 device  7 [0001:db:00] AMD Instinct MI355X
+#  Rank  8 Group  0 Pid   7319 on node6101-c1 device  0 [0000:0b:00] AMD Instinct MI355X
+#  Rank  9 Group  0 Pid   7320 on node6101-c1 device  1 [0000:3c:00] AMD Instinct MI355X
+#  Rank 10 Group  0 Pid   7322 on node6101-c1 device  2 [0000:a7:00] AMD Instinct MI355X
+#  Rank 11 Group  0 Pid   7321 on node6101-c1 device  3 [0000:db:00] AMD Instinct MI355X
+#  Rank 12 Group  0 Pid   7326 on node6101-c1 device  4 [0001:0c:00] AMD Instinct MI355X
+#  Rank 13 Group  0 Pid   7325 on node6101-c1 device  5 [0001:3c:00] AMD Instinct MI355X
+#  Rank 14 Group  0 Pid   7324 on node6101-c1 device  6 [0001:a5:00] AMD Instinct MI355X
+#  Rank 15 Group  0 Pid   7323 on node6101-c1 device  7 [0001:db:00] AMD Instinct MI355X
+RCCL version : 2.32.3-HEAD:2a0e6e6
+HIP version  : 7.17.26434-0000000
+ROCm version : 10.2.0.0-9999-2a0e6e67
+Hostname     : node6100-c1
+Librccl path : /orcd/data/orcd/022/benchmarks/amd-software/rocm-10.2.0/lib/librccl.so.1
+
+[2026-12-14 17:53:34] node6100-c1:78341:78341 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78341:78341 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78341:78341 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78341:78341 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78341:78341 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78341:78341 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78341:78341 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78341:78341 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7319:7319 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7322:7322 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7319:7319 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7322:7322 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7319:7319 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7322:7322 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7319:7319 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7322:7322 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7319:7319 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7322:7322 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7319:7319 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7322:7322 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7319:7319 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7322:7322 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7319:7319 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7322:7322 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7320:7320 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7320:7320 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7320:7320 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7320:7320 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7320:7320 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7320:7320 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7320:7320 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7320:7320 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78343:78343 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78343:78343 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78343:78343 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78343:78343 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78343:78343 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78343:78343 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78343:78343 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78343:78343 [2] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7321:7321 [3] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78344:78344 [3] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7321:7321 [3] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7321:7321 [3] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7321:7321 [3] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7321:7321 [3] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7321:7321 [3] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78344:78344 [3] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7321:7321 [3] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7321:7321 [3] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78344:78344 [3] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78344:78344 [3] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78344:78344 [3] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78344:78344 [3] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78344:78344 [3] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78344:78344 [3] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78342:78342 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78342:78342 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78342:78342 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78342:78342 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78342:78342 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78342:78342 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78342:78342 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78342:78342 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7324:7324 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7324:7324 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7324:7324 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7324:7324 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7324:7324 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7324:7324 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7324:7324 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7324:7324 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78345:78345 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78345:78345 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7325:7325 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78345:78345 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78345:78345 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7325:7325 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7325:7325 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78345:78345 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7325:7325 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78345:78345 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7325:7325 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7323:7323 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78345:78345 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7325:7325 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78345:78345 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7325:7325 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7323:7323 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7325:7325 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7323:7323 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7323:7323 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7323:7323 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7323:7323 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7323:7323 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7323:7323 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78347:78347 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78347:78347 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78347:78347 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78347:78347 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78347:78347 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78347:78347 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78347:78347 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7326:7326 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78347:78347 [6] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7326:7326 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7326:7326 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7326:7326 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7326:7326 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7326:7326 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78346:78346 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7326:7326 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6101-c1:7326:7326 [4] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78346:78346 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78346:78346 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78346:78346 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78346:78346 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78346:78346 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78346:78346 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78346:78346 [5] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78348:78348 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78348:78348 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78348:78348 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78348:78348 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78348:78348 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78348:78348 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78348:78348 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+
+[2026-12-14 17:53:34] node6100-c1:78348:78348 [7] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/ibvwrap.cc:509 NCCL WARN Call to ibv_query_port_speed failed with error Operation not supported errno 95
+#
+#                                                              out-of-place                       in-place          
+#       size         count      type   redop    root     time   algbw   busbw #wrong     time   algbw   busbw #wrong                               
+#        (B)    (elements)                               (us)  (GB/s)  (GB/s)            (us)  (GB/s)  (GB/s)                                      
+           0             0     float    none      -1     0.31    0.00    0.00      0     0.26    0.00    0.00      0
+           0             0     float    none      -1     0.25    0.00    0.00      0     0.26    0.00    0.00      0
+           0             0     float    none      -1     0.25    0.00    0.00      0     0.25    0.00    0.00      0
+           0             0     float    none      -1     0.25    0.00    0.00      0     0.25    0.00    0.00      0
+           0             0     float    none      -1     0.25    0.00    0.00      0     0.25    0.00    0.00      0
+         256             4     float    none      -1    45.98    0.01    0.01      0    42.23    0.01    0.01      0
+         512             8     float    none      -1    41.60    0.01    0.01      0    42.20    0.01    0.01      0
+        1024            16     float    none      -1    41.66    0.02    0.02      0    42.94    0.02    0.02      0
+        2048            32     float    none      -1    42.11    0.05    0.05      0    42.09    0.05    0.05      0
+        4096            64     float    none      -1    42.81    0.10    0.09      0    53.71    0.08    0.07      0
+        8192           128     float    none      -1    42.74    0.19    0.18      0    42.85    0.19    0.18      0
+       16384           256     float    none      -1    41.72    0.39    0.37      0    42.59    0.38    0.36      0
+       32768           512     float    none      -1    42.19    0.78    0.73      0    53.44    0.61    0.57      0
+       65536          1024     float    none      -1    42.26    1.55    1.45      0    56.36    1.16    1.09      0
+      131072          2048     float    none      -1    56.61    2.32    2.17      0    42.55    3.08    2.89      0
+      262144          4096     float    none      -1    43.78    5.99    5.61      0    43.97    5.96    5.59      0
+      524288          8192     float    none      -1    47.87   10.95   10.27      0    47.01   11.15   10.46      0
+     1048576         16384     float    none      -1    56.03   18.71   17.54      0    57.00   18.40   17.25      0
+     2097152         32768     float    none      -1    75.66   27.72   25.99      0    88.34   23.74   22.25      0
+     4194304         65536     float    none      -1    94.93   44.18   41.42      0    93.42   44.90   42.09      0
+     8388608        131072     float    none      -1    246.0   34.10   31.97      0    173.5   48.34   45.32      0
+    16777216        262144     float    none      -1    190.2   88.19   82.68      0    176.5   95.07   89.12      0
+    33554432        524288     float    none      -1    191.4  175.27  164.32      0    160.2  209.48  196.39      0
+    67108864       1048576     float    none      -1    346.5  193.69  181.59      0    366.1  183.33  171.87      0
+   134217728       2097152     float    none      -1    598.5  224.24  210.23      0    674.2  199.08  186.63      0
+   268435456       4194304     float    none      -1    960.1  279.59  262.12      0    948.5  283.00  265.31      0
+   536870912       8388608     float    none      -1   1861.2  288.46  270.43      0   1858.4  288.88  270.83      0
+  1073741824      16777216     float    none      -1   3881.1  276.66  259.37      0   3871.5  277.35  260.01      0
+  2147483648      33554432     float    none      -1   8338.6  257.53  241.44      0   8313.3  258.32  242.17      0
+  4294967296      67108864     float    none      -1    16653  257.90  241.78      0    16653  257.90  241.78      0
+Warning: Queue error - HSA_STATUS_ERROR_MEMORY_FAULT
+
+****************************************************************************
+*** GPU HANG ANALYSIS - VGPU(0x5b0d1c557ff0) Queue(0x7324ffec000)
+****************************************************************************
+SWq=0x7324ffec000, HWq=0x6e606200000, id=4, priority=1, virtual_pipe_id=0, Dispatch Header = 0xb02 (type=2, barrier=1, acquire=1, release=1), setup=3, grid=[16384, 1, 1], workgroup=[256, 1, 1], private_seg_size=1744, group_seg_size=34944, kernel_obj=0x6e5c4614b00, kernarg_address=0x6e5ef3c5400, completion_signal=0x732425f4500, rptr=5667, wptr=5687
+****************************************************************************
+
+:0:rocdevice.cpp            :4010: 422426343410 us:  [host: node6100-c1, GPU index: 3, faulting addr: 0x100080000, kernel: ncclDevKernel_Generic_2(ncclDevKernelArgsStorage<5120ul>)]
+Memory access fault by GPU node-5 (Agent handle: 0x5b0d1b5e6560) on address 0x100080000. Reason: Unknown.
+Warning: Queue error: HSA_STATUS_ERROR_MEMORY_APERTURE_VIOLATION: The agent attempted to access memory beyond the largest legal address.
+Warning: Queue error: HSA_STATUS_ERROR_MEMORY_APERTURE_VIOLATION: The agent attempted to access memory beyond the largest legal address.
+Warning: Queue error: HSA_STATUS_ERROR_MEMORY_APERTURE_VIOLATION: The agent attempted to access memory beyond the largest legal address.
+Warning: Queue error: HSA_STATUS_ERROR_MEMORY_APERTURE_VIOLATION: The agent attempted to access memory beyond the largest legal address.
+Warning: Queue error - HSA_STATUS_ERROR_MEMORY_FAULT
+Warning: Queue error: HSA_STATUS_ERROR_MEMORY_APERTURE_VIOLATION: The agent attempted to access memory beyond the largest legal address.
+
+****************************************************************************
+*** GPU HANG ANALYSIS - VGPU(0x63559f1ab4d0) Queue(0xf993aa33000)
+****************************************************************************
+SWq=0xf993aa33000, HWq=0xf4cf1400000, id=4, priority=1, virtual_pipe_id=0, Dispatch Header = 0xb02 (type=2, barrier=1, acquire=1, release=1), setup=3, grid=[16384, 1, 1], workgroup=[256, 1, 1], private_seg_size=1744, group_seg_size=34944, kernel_obj=0xf4caf814b00, kernarg_address=0xf4cda5c5400, completion_signal=0xf992d7f4500, rptr=5675, wptr=5695
+****************************************************************************
+
+:0:rocdevice.cpp            :4010: 422426377226 us:  [host: node6100-c1, GPU index: 5, faulting addr: 0x80000, kernel: ncclDevKernel_Generic_2(ncclDevKernelArgsStorage<5120ul>)]
+Memory access fault by GPU node-7 (Agent handle: 0x63559e203730) on address 0x80000. Reason: Unknown.
+Memory access fault by GPU node-8 (Agent handle: 0x609ebbe1c7e0) on address 0x13a900000000. Reason: Unknown.
+Memory access fault by GPU node-6 (Agent handle: 0x64912b6da610) on address 0x80000. Reason: Unknown.
+Memory access fault by GPU node-4 (Agent handle: 0x5e9fe1c52350) on address 0x80000. Reason: Unknown.
+Memory access fault by GPU node-9 (Agent handle: 0x58e84fd038b0) on address (nil). Reason: Unknown.
+Warning: Queue error: HSA_STATUS_ERROR_MEMORY_APERTURE_VIOLATION: The agent attempted to access memory beyond the largest legal address.
+Memory access fault by GPU node-2 (Agent handle: 0x5eb31ceceea0) on address 0x5000. Reason: Unknown.
+Memory access fault by GPU node-3 (Agent handle: 0x6427eeed12f0) on address 0x80000. Reason: Unknown.
+GPU coredump: kernel core_pattern is a pipe handler; falling back to local file (GPU ELF is incompatible with CPU coredump handlers).  Set HSA_COREDUMP_PATTERN to override.
+GPU coredump: kernel core_pattern is a pipe handler; falling back to local file (GPU ELF is incompatible with CPU coredump handlers).  Set HSA_COREDUMP_PATTERN to override.
+Failed to create GPU coredump: File exists
+GPU core dump failed
+[node6100-c1:78345] *** Process received signal ***
+[node6100-c1:78345] Signal: Aborted (6)
+[node6100-c1:78345] Signal code:  (-6)
+[node6100-c1:78345] [ 0] /lib64/libpthread.so.0(+0x12d20)[0x1127df412d20]
+[node6100-c1:78345] [ 1] /lib64/libc.so.6(gsignal+0x10f)[0x1127df04e52f]
+[node6100-c1:78345] [ 2] /lib64/libc.so.6(abort+0x127)[0x1127df021e65]
+[node6100-c1:78345] [ 3] /orcd/data/orcd/022/benchmarks/amd-software/rocm-10.2.0/lib/libhsa-runtime64.so.1(+0x123aed)[0x11280ead9aed]
+[node6100-c1:78345] [ 4] /orcd/data/orcd/022/benchmarks/amd-software/rocm-10.2.0/lib/libhsa-runtime64.so.1(+0x122468)[0x11280ead8468]
+[node6100-c1:78345] [ 5] /orcd/data/orcd/022/benchmarks/amd-software/rocm-10.2.0/lib/libhsa-runtime64.so.1(+0x120ea2)[0x11280ead6ea2]
+[node6100-c1:78345] [ 6] /orcd/data/orcd/022/benchmarks/amd-software/rocm-10.2.0/lib/libhsa-runtime64.so.1(+0x19103a)[0x11280eb4703a]
+[node6100-c1:78345] [ 7] /lib64/libpthread.so.0(+0x81ca)[0x1127df4081ca]
+[node6100-c1:78345] [ 8] /lib64/libc.so.6(clone+0x43)[0x1127df0398d3]
+[node6100-c1:78345] *** End of error message ***
+GPU coredump: kernel core_pattern is a pipe handler; falling back to local file (GPU ELF is incompatible with CPU coredump handlers).  Set HSA_COREDUMP_PATTERN to override.
+GPU coredump: kernel core_pattern is a pipe handler; falling back to local file (GPU ELF is incompatible with CPU coredump handlers).  Set HSA_COREDUMP_PATTERN to override.
+Failed to create GPU coredump: File exists
+GPU core dump failed
+
+****************************************************************************
+*** GPU HANG ANALYSIS - VGPU(0x5eb31de9f610) Queue(0xf23d478e000)
+****************************************************************************
+SWq=0xf23d478e000, HWq=0xf23bea00000, id=4, priority=1, virtual_pipe_id=0, Dispatch Header = 0xb02 (type=2, barrier=1, acquire=1, release=1), setup=3, grid=[16384, 1, 1], workgroup=[256, 1, 1], private_seg_size=1744, group_seg_size=34944, kernel_obj=0xed750e14b00, kernarg_address=0xf23bdbc5400, completion_signal=0xf23c6df4680, rptr=5688, wptr=5709
+****************************************************************************
+
+:0:rocdevice.cpp            :4563: 422433940423 us:  Callback: Queue 0xf23bea00000 aborting with error : HSA_STATUS_ERROR_MEMORY_APERTURE_VIOLATION: The agent attempted to access memory beyond the largest legal address. code: 0x29 [host: node6100-c1, GPU index: 0, kernel: ncclDevKernel_Generic_2(ncclDevKernelArgsStorage<5120ul>)]
+[node6100-c1:78341] *** Process received signal ***
+[node6100-c1:78341] Signal: Aborted (6)
+[node6100-c1:78341] Signal code:  (-6)
+[node6100-c1:78341] [ 0] /lib64/libpthread.so.0(+0x12d20)[0xf23d3e12d20]
+[node6100-c1:78341] [ 1] /lib64/libc.so.6(gsignal+0x10f)[0xf23d3a4e52f]
+[node6100-c1:78341] [ 2] /lib64/libc.so.6(abort+0x127)[0xf23d3a21e65]
+[node6100-c1:78341] [ 3] /orcd/data/orcd/022/benchmarks/amd-software/rocm-10.2.0/lib/libamdhip64.so.7(+0x5f74fd)[0xf24032d94fd]
+[node6100-c1:78341] [ 4] /orcd/data/orcd/022/benchmarks/amd-software/rocm-10.2.0/lib/libhsa-runtime64.so.1(+0xde6c4)[0xf24034946c4]
+[node6100-c1:78341] [ 5] /orcd/data/orcd/022/benchmarks/amd-software/rocm-10.2.0/lib/libhsa-runtime64.so.1(+0x121022)[0xf24034d7022]
+[node6100-c1:78341] [ 6] /orcd/data/orcd/022/benchmarks/amd-software/rocm-10.2.0/lib/libhsa-runtime64.so.1(+0x19103a)[0xf240354703a]
+[node6100-c1:78341] [ 7] /lib64/libpthread.so.0(+0x81ca)[0xf23d3e081ca]
+[node6100-c1:78341] [ 8] /lib64/libc.so.6(clone+0x43)[0xf23d3a398d3]
+[node6100-c1:78341] *** End of error message ***
+GPU coredump: kernel core_pattern is a pipe handler; falling back to local file (GPU ELF is incompatible with CPU coredump handlers).  Set HSA_COREDUMP_PATTERN to override.
+GPU coredump: kernel core_pattern is a pipe handler; falling back to local file (GPU ELF is incompatible with CPU coredump handlers).  Set HSA_COREDUMP_PATTERN to override.
+Failed to create GPU coredump: File exists
+GPU core dump failed
+[node6100-c1:78348] *** Process received signal ***
+[node6100-c1:78348] Signal: Aborted (6)
+[node6100-c1:78348] Signal code:  (-6)
+[node6100-c1:78348] [ 0] /lib64/libpthread.so.0(+0x12d20)[0xd90c9e12d20]
+[node6100-c1:78348] [ 1] /lib64/libc.so.6(gsignal+0x10f)[0xd90c9a4e52f]
+[node6100-c1:78348] [ 2] /lib64/libc.so.6(abort+0x127)[0xd90c9a21e65]
+[node6100-c1:78348] [ 3] /orcd/data/orcd/022/benchmarks/amd-software/rocm-10.2.0/lib/libhsa-runtime64.so.1(+0x123aed)[0xd90f94d9aed]
+[node6100-c1:78348] [ 4] /orcd/data/orcd/022/benchmarks/amd-software/rocm-10.2.0/lib/libhsa-runtime64.so.1(+0x122468)[0xd90f94d8468]
+[node6100-c1:78348] [ 5] /orcd/data/orcd/022/benchmarks/amd-software/rocm-10.2.0/lib/libhsa-runtime64.so.1(+0x120ea2)[0xd90f94d6ea2]
+[node6100-c1:78348] [ 6] /orcd/data/orcd/022/benchmarks/amd-software/rocm-10.2.0/lib/libhsa-runtime64.so.1(+0x19103a)[0xd90f954703a]
+[node6100-c1:78348] [ 7] /lib64/libpthread.so.0(+0x81ca)[0xd90c9e081ca]
+[node6100-c1:78348] [ 8] /lib64/libc.so.6(clone+0x43)[0xd90c9a398d3]
+[node6100-c1:78348] *** End of error message ***
+GPU coredump: kernel core_pattern is a pipe handler; falling back to local file (GPU ELF is incompatible with CPU coredump handlers).  Set HSA_COREDUMP_PATTERN to override.
+GPU coredump: kernel core_pattern is a pipe handler; falling back to local file (GPU ELF is incompatible with CPU coredump handlers).  Set HSA_COREDUMP_PATTERN to override.
+Failed to create GPU coredump: File exists
+GPU core dump failed
+
+****************************************************************************
+*** GPU HANG ANALYSIS - VGPU(0x6427efb3b000) Queue(0xa523adb6000)
+****************************************************************************
+SWq=0xa523adb6000, HWq=0xa05f1200000, id=4, priority=1, virtual_pipe_id=0, Dispatch Header = 0xb02 (type=2, barrier=1, acquire=1, release=1), setup=3, grid=[16384, 1, 1], workgroup=[256, 1, 1], private_seg_size=1744, group_seg_size=34944, kernel_obj=0xa05af614b00, kernarg_address=0xa05da3c5400, completion_signal=0xa522d5f4500, rptr=5663, wptr=5683
+****************************************************************************
+
+GPU coredump: kernel core_pattern is a pipe handler; falling back to local file (GPU ELF is incompatible with CPU coredump handlers).  Set HSA_COREDUMP_PATTERN to override.
+:0:rocdevice.cpp            :4563: 422434030732 us:  Callback: Queue 0xa05f1200000 aborting with error : HSA_STATUS_ERROR_MEMORY_APERTURE_VIOLATION: The agent attempted to access memory beyond the largest legal address. code: 0x29 [host: node6100-c1, GPU index: 1, kernel: ncclDevKernel_Generic_2(ncclDevKernelArgsStorage<5120ul>)]
+[node6100-c1:78342] *** Process received signal ***
+[node6100-c1:78342] Signal: Aborted (6)
+[node6100-c1:78342] Signal code:  (-6)
+[node6100-c1:78342] [ 0] /lib64/libpthread.so.0(+0x12d20)[0xa523a412d20]
+[node6100-c1:78342] [ 1] GPU coredump: kernel core_pattern is a pipe handler; falling back to local file (GPU ELF is incompatible with CPU coredump handlers).  Set HSA_COREDUMP_PATTERN to override.
+/lib64/libc.so.6(gsignal+0x10f)[0xa523a04e52f]
+[node6100-c1:78342] [ 2] /lib64/libc.so.6(abort+0x127)[0xa523a021e65]
+[node6100-c1:78342] [ 3] /orcd/data/orcd/022/benchmarks/amd-software/rocm-10.2.0/lib/libamdhip64.so.7(+0x5f74fd)[0xa52698d94fd]
+[node6100-c1:78342] [ 4] /orcd/data/orcd/022/benchmarks/amd-software/rocm-10.2.0/lib/libhsa-runtime64.so.1(+0xde6c4)[0xa5269a946c4]
+[node6100-c1:78342] [ 5] /orcd/data/orcd/022/benchmarks/amd-software/rocm-10.2.0/lib/libhsa-runtime64.so.1(+0x121022)[0xa5269ad7022]
+[node6100-c1:78342] [ 6] /orcd/data/orcd/022/benchmarks/amd-software/rocm-10.2.0/lib/libhsa-runtime64.so.1(+0x19103a)[0xa5269b4703a]
+[node6100-c1:78342] [ 7] /lib64/libpthread.so.0(+0x81ca)[0xa523a4081ca]
+[node6100-c1:78342] [ 8] /lib64/libc.so.6(clone+0x43)[0xa523a0398d3]
+[node6100-c1:78342] *** End of error message ***
+Failed to create GPU coredump: File exists
+GPU core dump failed
+
+****************************************************************************
+*** GPU HANG ANALYSIS - VGPU(0x5e9fe2268f70) Queue(0x1155e902c000)
+****************************************************************************
+SWq=0x1155e902c000, HWq=0x1155d8a00000, id=4, priority=1, virtual_pipe_id=0, Dispatch Header = 0xb02 (type=2, barrier=1, acquire=1, release=1), setup=3, grid=[16384, 1, 1], workgroup=[256, 1, 1], private_seg_size=1744, group_seg_size=34944, kernel_obj=0x11095de14b00, kernarg_address=0x110988bc5400, completion_signal=0x1155dbdf4500, rptr=5679, wptr=5699
+****************************************************************************
+
+:0:rocdevice.cpp            :4563: 422434031487 us:  Callback: Queue 0x1155d8a00000 aborting with error : HSA_STATUS_ERROR_MEMORY_APERTURE_VIOLATION: The agent attempted to access memory beyond the largest legal address. code: 0x29 [host: node6100-c1, GPU index: 2, kernel: ncclDevKernel_Generic_2(ncclDevKernelArgsStorage<5120ul>)]
+[node6100-c1:78343] *** Process received signal ***
+[node6100-c1:78343] Signal: Aborted (6)
+[node6100-c1:78343] Signal code:  (-6)
+[node6100-c1:78343] [ 0] /lib64/libpthread.so.0(+0x12d20)[0x1155e8e12d20]
+[node6100-c1:78343] [ 1] /lib64/libc.so.6(gsignal+0x10f)[0x1155e8a4e52f]
+[node6100-c1:78343] [ 2] /lib64/libc.so.6(abort+0x127)[0x1155e8a21e65]
+[node6100-c1:78343] [ 3] /orcd/data/orcd/022/benchmarks/amd-software/rocm-10.2.0/lib/libamdhip64.so.7(+0x5f74fd)[0x1156182d94fd]
+[node6100-c1:78343] [ 4] /orcd/data/orcd/022/benchmarks/amd-software/rocm-10.2.0/lib/libhsa-runtime64.so.1(+0xde6c4)[0x1156184946c4]
+[node6100-c1:78343] [ 5] /orcd/data/orcd/022/benchmarks/amd-software/rocm-10.2.0/lib/libhsa-runtime64.so.1(+0x121022)[0x1156184d7022]
+[node6100-c1:78343] [ 6] /orcd/data/orcd/022/benchmarks/amd-software/rocm-10.2.0/lib/libhsa-runtime64.so.1(+0x19103a)[0x11561854703a]
+[node6100-c1:78343] [ 7] /lib64/libpthread.so.0(+0x81ca)[0x1155e8e081ca]
+[node6100-c1:78343] [ 8] /lib64/libc.so.6(clone+0x43)[0x1155e8a398d3]
+[node6100-c1:78343] *** End of error message ***
+GPU coredump: kernel core_pattern is a pipe handler; falling back to local file (GPU ELF is incompatible with CPU coredump handlers).  Set HSA_COREDUMP_PATTERN to override.
+GPU coredump: kernel core_pattern is a pipe handler; falling back to local file (GPU ELF is incompatible with CPU coredump handlers).  Set HSA_COREDUMP_PATTERN to override.
+GPU coredump: kernel core_pattern is a pipe handler; falling back to local file (GPU ELF is incompatible with CPU coredump handlers).  Set HSA_COREDUMP_PATTERN to override.
+GPU coredump: kernel core_pattern is a pipe handler; falling back to local file (GPU ELF is incompatible with CPU coredump handlers).  Set HSA_COREDUMP_PATTERN to override.
+Failed to create GPU coredump: File exists
+GPU core dump failed
+[node6100-c1:78347] *** Process received signal ***
+[node6100-c1:78347] Signal: Aborted (6)
+[node6100-c1:78347] Signal code:  (-6)
+[node6100-c1:78347] [ 0] /lib64/libpthread.so.0(+0x12d20)[0x13a913212d20]
+[node6100-c1:78347] [ 1] /lib64/libc.so.6(gsignal+0x10f)[0x13a912e4e52f]
+[node6100-c1:78347] [ 2] /lib64/libc.so.6(abort+0x127)[0x13a912e21e65]
+[node6100-c1:78347] [ 3] /orcd/data/orcd/022/benchmarks/amd-software/rocm-10.2.0/lib/libhsa-runtime64.so.1(+0x123aed)[0x13a9428d9aed]
+[node6100-c1:78347] [ 4] /orcd/data/orcd/022/benchmarks/amd-software/rocm-10.2.0/lib/libhsa-runtime64.so.1(+0x122468)[0x13a9428d8468]
+[node6100-c1:78347] [ 5] /orcd/data/orcd/022/benchmarks/amd-software/rocm-10.2.0/lib/libhsa-runtime64.so.1(+0x120ea2)[0x13a9428d6ea2]
+[node6100-c1:78347] [ 6] /orcd/data/orcd/022/benchmarks/amd-software/rocm-10.2.0/lib/libhsa-runtime64.so.1(+0x19103a)[0x13a94294703a]
+[node6100-c1:78347] [ 7] /lib64/libpthread.so.0(+0x81ca)[0x13a9132081ca]
+[node6100-c1:78347] [ 8] /lib64/libc.so.6(clone+0x43)[0x13a912e398d3]
+[node6100-c1:78347] *** End of error message ***
+--------------------------------------------------------------------------
+prterun noticed that process rank 4 with PID 78345 on node node6100-c1 exited on
+signal 6 (Aborted).
+--------------------------------------------------------------------------
