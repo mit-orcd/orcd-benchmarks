@@ -2,6 +2,13 @@
 
 No change to the shared modules (`UCX_NET_DEVICES` is not set there, because the modules are used on all nodes, not only B200).
 
+**B200 nodes** (13 nodes, partition `mit_testing`): `node5500-c1`, `node5501-c1`, `node5502-c1`, `node5600-c1`, `node5601-c1`, `node5602-c1`, `node5700-c1`, `node5701-c1`, `node5702-c1`, `node5800-c1`, `node5801-c1`, `node5802-c1`, `node6000-c1`.
+
+**HCAs on each B200 node** (HCA layout checked on `node5600-c1`):
+- 8 NDR HCAs (400 Gb/s, cluster fabric, SM LID 0x719): `mlx5_4`, `mlx5_7`, `mlx5_8`, `mlx5_9`, `mlx5_10`, `mlx5_13`, `mlx5_14`, `mlx5_15`.
+- 4 node-local HCAs (100 Gb/s, own SM at LID 0x1): `mlx5_0`, `mlx5_1`, `mlx5_2`, `mlx5_3`.
+- Not active: `mlx5_5` and `mlx5_11` (InfiniBand, link down); `mlx5_6` and `mlx5_12` (Ethernet, link down).
+
 **Problem:** on B200 nodes, the node-local HCAs `mlx5_0–3` and the 8 NDR HCAs share the default subnet prefix `fe80::`. UCX therefore treats `mlx5_0–3` as able to reach other nodes, and MPI aborts with a UD timeout. Affected: `openmpi/4.1.4`, Spack `openmpi/5.0.8`, and the `nvhpc/26.1` MPI.
 
 **Steps for the admins, on every B200 node:**
