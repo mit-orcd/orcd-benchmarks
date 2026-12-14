@@ -40,6 +40,16 @@ Sources: [NVIDIA Fabric Manager User Guide](https://docs.nvidia.com/datacenter/t
 - Spack `openmpi/5.0.8` also fails in `MPI_Init` with a PMIx error; `PMIX_MCA_gds=hash` works around it.
 - The core `openmpi/5.0.8` cannot start because `libhcoll` is not installed on the B200 nodes.
 
+**Why H200 nodes are not affected** (H200 `node4300` compared with B200 `node5600-c1`):
+
+| | H200 | B200 |
+|---|---|---|
+| HCAs | 9 HDR 200 Gb/s (`mlx5_0–8`) | 8 NDR 400 Gb/s + 4 node-local 100 Gb/s (`mlx5_0–3`) |
+| Subnet manager | all on the cluster SM (LID 0x719) | NDR on 0x719, `mlx5_0–3` on a node-local SM (LID 0x1) |
+| All active HCAs reach other nodes | yes | no |
+
+Both node types use the subnet prefix `fe80::` on all HCAs. On H200 this works, because every HCA is on the cluster fabric. On B200, `mlx5_0–3` are the CX7 bridge for NVSwitch management (NVLSM), which H200 does not have.
+
 **NCCL (PyTorch) is not affected.** NCCL does not use UCX. It chooses HCAs from its own topology search, which ranks them by PCIe distance to each GPU and by link speed, so it selects the 8 NDR HCAs and not `mlx5_0–3`. Tested: 2-node NCCL tests, and Megatron at 962 TFLOP/s/GPU.
 
 **Error logs (job output with the failures):**
