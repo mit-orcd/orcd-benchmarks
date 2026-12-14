@@ -1,15 +1,15 @@
 # AMD MI355X (Rocky Linux 8, ROCm 10.2) vs NVIDIA B200
 
-Written 2026-12-02. Every ratio is **MI355X / B200**: above 1 means MI355X is higher. For latency, "speed" = B200 time ÷ MI355X time: above 1 means MI355X is faster.
+Written 2026-12-02; 2-node results (Pollara) added 2026-12-14. Every ratio is **MI355X / B200**: above 1 means MI355X is higher. For latency, "speed" = B200 time ÷ MI355X time: above 1 means MI355X is faster.
 
 $\color{red}{\textsf{Red}}$ = a result far from what the specs on paper predict; each is explained in the **Quick summary** at the end of the file. (Red text renders on GitHub; other viewers show the `$\color{red}...$` code.)
 
 | | MI355X (this directory) | B200 |
 |---|---|---|
 | Nodes | node6100: 8 × MI355X (288 GB), 2 × EPYC 9575F. All tests run as Slurm jobs on `node6100-c1`, a Rocky Linux 8.10 container (glibc 2.28) on node6100. | node5500–5502, node5600–5802: 8 × B200 (180 GB) each |
-| Network | 8 × 400G AMD Pollara RoCEv2 per node (400 GB/s) | 8 × 400G NDR InfiniBand per node (400 GB/s) |
+| Network | 8 × 400G AMD Pollara RoCEv2 per node (400 GB/s). 2-node tests: node6100-c1 + node6101-c1, upstream rdma-core 66.0 ionic provider (no AMD `libionic` in the containers), RCCL with `NCCL_NET=IB` ([`rocky8-network-check.md`](rocky8-network-check.md)) | 8 × 400G NDR InfiniBand per node (400 GB/s) |
 | Software | ROCm 10.2.0 (user-space install; HIP 7.17.26434, hipBLASLt 1.5.0, RCCL 2.32.3, rocBLAS 5.8.0) for RVS (ROCm Validation Suite, c82e4aeb), rocHPL (d76d0c3) and rccl-tests, all built for Rocky 8 with gcc 12.2.0 (`amd-software/rocky8`); host driver 6.19.14.31400100, kernel 6.17.0-42-generic, Open MPI 5.0.8, UCX 1.18.0 (Rocky 8 builds) | CUDA 13.x, NGC containers, vLLM |
-| Sources | `results/rocky8-rocm10.2/node6100/` (RVS, RCCL, rocHPL, versions, setup); `logs/node6100/rocky8-rocm10.2/` | `../b200-nodes/out-gpu-fryer/`, `../cuBLASLt/summary.md`, `../b200-nodes/results/hpl-b200.md`, `../b200-nodes/out-nccl-{1node,2node}/`, `../b200-nodes/out-nccl-lat-1node/` |
+| Sources | `results/rocky8-rocm10.2/node6100/` (RVS, RCCL, rocHPL, versions, setup); `logs/node6100/rocky8-rocm10.2/`; 2 nodes: `results/rocky8-rocm10.2/2node/`, `results/rocky8-rocm10.2/2node-pollara-rerun/` | `../b200-nodes/out-gpu-fryer/`, `../cuBLASLt/summary.md`, `../b200-nodes/results/hpl-b200.md`, `../b200-nodes/out-nccl-{1node,2node}/`, `../b200-nodes/out-nccl-lat-1node/`, `../b200-nodes/out-nccl-lat/25690497/` |
 
 ## Summary
 
@@ -19,11 +19,11 @@ $\color{red}{\textsf{Red}}$ = a result far from what the specs on paper predict;
 | FP8 GEMM | 0.94x (vs gpu-fryer) or 1.49x (vs cuBLASLt) | ❌ |
 | FP4 GEMM | 0.71x (1 GPU), 0.72x (8 GPUs, one process per GPU) | ❌ |
 | FP64 GEMM | 2.14x | ❌ |
-| FP64 HPL (Linpack) (§3) | 1.79–1.92x (1–8 GPUs); 16 GPUs (2 nodes): not run | ✅ same benchmark, each vendor's own build |
+| FP64 HPL (Linpack) (§3) | 1.79–1.92x (1–8 GPUs); 16 GPUs (2 nodes): failed (Pollara: UCX `rc_verbs` has no SRQ, `ud_verbs` times out) | ✅ same benchmark, each vendor's own build |
 | Collectives inside one node, bandwidth (§4) | 0.47–0.59x (sendrecv 0.09x) | ⚠️ close |
 | Latency inside one node, 8 B–1 MB (§4) | mixed in sendrecv, broadcast, alltoall (0.32–1.72x); MI355X faster in all_reduce, all_gather, reduce_scatter (1.19–4.06x) (default settings) | ✅ same tests |
-| Collectives across 2 nodes, bandwidth (§4) | not run | ✅ nearly |
-| Latency across 2 nodes (§4) | not run | ✅ same tests |
+| Collectives across 2 nodes, bandwidth (§4) | all_reduce 1.14x, alltoall 1.61x, reduce_scatter 0.71x, sendrecv 0.68x (peak busbw, MI355X RCCL `NCCL_NET=IB`); all_gather, broadcast: failed (Pollara: GPU memory fault on node6100-c1) | ⚠️ partly: MI355X not on its default transport |
+| Latency across 2 nodes (§4) | 2 nodes × 1 GPU: B200 faster (0.60–0.75x); 2 nodes × 8 GPUs: B200 faster up to 64 KB (0.17–0.96x), MI355X faster at 1 MB in all_reduce, all_gather, reduce_scatter, alltoall (1.02–1.37x) (speed) | ✅ same tests |
 | Training (§5), Kimi-K3 inference (§6) | not run on Rocky 8 | — |
 
 ---
@@ -152,7 +152,7 @@ On paper = vendor datasheet peak per GPU, dense (no sparsity), TFLOP/s. MI355X F
 
 ## 3. rocHPL vs NVIDIA HPL (FP64 Linpack, 1–8 GPUs and 2 nodes)
 
-TFLOP/s, FP64. MI355X = rocHPL on ROCm 10.2, node6100-c1, 1–8 GPUs, from `results/rocky8-rocm10.2/node6100/rochpl.csv` (run `logs/node6100/rocky8-rocm10.2/rochpl/rochpl_20261202_182630`, 2026-12-02 13:26–13:53 EST; all 8 runs passed the residual check). 16 GPUs (2 nodes): not run. B200 = NVIDIA HPL (NGC HPC-Benchmarks 25.04), from `../b200-nodes/results/hpl-b200.md` (run `../b200-nodes/hpl/out-hpl/run_20261109_162850`). Both: N ≈ 75% of HBM per GPU, residual check passed; B200 best of 2 runs, MI355X one run.
+TFLOP/s, FP64. MI355X = rocHPL on ROCm 10.2, node6100-c1, 1–8 GPUs, from `results/rocky8-rocm10.2/node6100/rochpl.csv` (run `logs/node6100/rocky8-rocm10.2/rochpl/rochpl_20261202_182630`, 2026-12-02 13:26–13:53 EST; all 8 runs passed the residual check). 16 GPUs (2 nodes, node6100-c1 + node6101-c1 over Pollara): failed on 2026-12-11 (UCX `rc_verbs`: `ibv_create_srq() failed: Operation not supported`) and 2026-12-14 (UCX `ud_verbs`: `UD endpoint ... unhandled timeout error`), both in the N = 131,072 smoke run; the containers' upstream ionic provider lacks the SRQ support of AMD `libionic` ([`rocky8-network-check.md`](rocky8-network-check.md#6-rochpl-16-gpus-2-nodes)). B200 = NVIDIA HPL (NGC HPC-Benchmarks 25.04), from `../b200-nodes/results/hpl-b200.md` (run `../b200-nodes/hpl/out-hpl/run_20261109_162850`). Both: N ≈ 75% of HBM per GPU, residual check passed; B200 best of 2 runs, MI355X one run.
 
 | GPUs | MI355X rocHPL (TFLOPS) | MI355X per GPU | B200 HPL (TFLOPS) | B200 per GPU | MI355X / B200 | MI355X % of FP64 GEMM | B200 % of FP64 GEMM |
 |---:|---:|---:|---:|---:|---:|---:|---:|
@@ -164,7 +164,7 @@ TFLOP/s, FP64. MI355X = rocHPL on ROCm 10.2, node6100-c1, 1–8 GPUs, from `resu
 | 6 | 385.5 | 64.2 | 206.5 | 34.4 | **1.87x** | 83% | 96% |
 | 7 | 460.8 | 65.8 | 239.4 | 34.2 | **1.92x** | 85% | 95% |
 | 8 | 512.0 | 64.0 | 274.9 | 34.4 | **1.86x** | 83% | 96% |
-| 16 (2 nodes) | not run | — | 557.0 | 34.8 | — | — | 97% |
+| 16 (2 nodes) | failed (Pollara: UCX `rc_verbs` has no SRQ, `ud_verbs` times out) | — | 557.0 | 34.8 | — | — | 97% |
 
 % of FP64 GEMM = HPL per GPU ÷ the FP64 GEMM measured in §2 (MI355X RVS 77, B200 cuBLASLt 36 TFLOP/s per GPU).
 
@@ -197,7 +197,8 @@ TFLOP/s, FP64. MI355X = rocHPL on ROCm 10.2, node6100-c1, 1–8 GPUs, from `resu
 |---|---|---|
 | **Intra-node bandwidth** (8 GPUs, large messages) | **B200** (NVLink 5 + NVSwitch) | • B200 1.7–2.1× faster on collectives<br>• B200 11× faster for one GPU pair (sendrecv) |
 | **Intra-node latency** (8 GPUs, 8 B–1 MB) | **MI355X** (Infinity Fabric) | • MI355X 1.2–4.1× faster in all_reduce, all_gather, reduce_scatter<br>• B200 faster only in sendrecv at 1 MB (1.1×); broadcast at 1 KB, 64 KB, 1 MB (1.1–3.2×); alltoall at 64 KB (1.1×) |
-| **Inter-node bandwidth and latency** (2 nodes) | not run | not run |
+| **Inter-node bandwidth** (2 nodes, large messages) | **Mixed** (Pollara with RCCL `NCCL_NET=IB` vs InfiniBand) | • MI355X 1.14× in all_reduce and 1.61× in alltoall, where NCCL is low<br>• B200 1.4× in reduce_scatter and 1.5× in sendrecv<br>• MI355X all_gather and broadcast failed (GPU memory fault on node6100-c1) |
+| **Inter-node latency** (2 nodes, small messages) | **B200** (InfiniBand) | • 1 GPU per node: B200 1.3–1.7× faster<br>• 8 GPUs per node: B200 faster up to 64 KB (1.04–6.0×); MI355X 1.02–1.37× faster at 1 MB in all_reduce, all_gather, reduce_scatter, alltoall |
 
 On paper: links inside one node 537.6 vs 900 GB/s per GPU (0.60x); network 400 vs 400 GB/s per node (1.00x); neither vendor publishes latency figures.
 
@@ -278,7 +279,71 @@ rccl-tests (MI355X, Rocky 8 build) / nccl-tests (B200), 8 B–4 MB, 1000 iterati
 
 ### 4.3 Two nodes
 
-Not run. 2-node RCCL tests need node6100 and a second MI355X node in the same Rocky 8 setup.
+MI355X: node6100-c1 + node6101-c1 (Rocky 8 containers), 8 Pollara rails per node, RCCL 2.32.3 with `NCCL_NET=IB` (log: `NET/IB/0-7/GDRDMA`), upstream rdma-core 66.0 ionic provider. RCCL's default transport (IB-CAST) fails in the containers, because the upstream provider lacks `ionic_dv_qp_set_gda`, an AMD `libionic` call. Details: [`rocky8-network-check.md`](rocky8-network-check.md). B200: NCCL, 8 NDR InfiniBand rails.
+
+**Bandwidth.** busbw (GB/s), 2 nodes × 8 GPUs, one rank per GPU. MI355X: 2026-12-14 (job 33069387), `results/rocky8-rocm10.2/2node-pollara-rerun/rccl_2node.csv`; most MI355X runs ended before 16 GiB with a GPU memory fault on node6100-c1, so the ratio uses the MI355X peak. B200: at 16 GiB, mean of the 4 healthy node pairs (`../b200-nodes/out-nccl-2node/summary.md`).
+
+| Collective | MI355X peak (@size) | MI355X at largest size reached | ceiling | MI355X % of ceiling | B200 (NCCL) | B200 % of ceiling | MI355X / B200 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| all_reduce | 264.8 (512M) | 236.4 (4G) | 400 | 66% | 233.1 | 58% | **1.14x** |
+| all_gather | failed (Pollara: GPU memory fault on node6100-c1) | — | 400 | — | 375.4 | 94% | — |
+| reduce_scatter | 269.6 (512M) | 239.6 (16G) | 400 | 67% | 382.4 | 96% | **0.71x** |
+| broadcast | failed (Pollara: GPU memory fault on node6100-c1) | — | 400 | — | 359.1 | 90% | — |
+| alltoall | 78.5 (512M) | 76.6 (2G) | 93.75 | 84% | 48.9 | 52% | **1.61x** |
+| sendrecv | 33.2 (8M) | 18.7 (512M) | 50 | 66% | 48.8 | 98% | **0.68x** |
+
+Ceiling per node and direction: 400 GB/s for the ring collectives; alltoall 93.75 GB/s and sendrecv 50 GB/s (one rail per GPU), as in [`../mi355x-vs-b200-interconnect.md`](../mi355x-vs-b200-interconnect.md#22-measured-bandwidth-large-messages).
+
+- MI355X reaches 66-67% of the network in all_reduce and reduce_scatter, and 66% of one rail in sendrecv. Raw RDMA from GPU memory reaches 98.0% on all 8 rails at once (3,136.77 Gb/s), so the network is not the limit. Deduction: the container software limits RCCL (no `libionic`, no IB-CAST transport); the GPU memory faults on node6100-c1 have no known cause.
+- all_reduce (1.14x) and alltoall (1.61x) are higher on MI355X because NCCL is low there (58%, 52%), not because MI355X is near its ceiling.
+- MI355X PPN scaling (all_reduce peak): 43.5, 48.8, 119.5, 264.8 GB/s at 1, 2, 4, 8 GPUs per node.
+
+**Latency.** µs per call, out-of-place, 1000 iterations + 100 warm-up; speed = B200 time ÷ MI355X time (>1: MI355X faster). MI355X: 2026-12-11 15:11-15:17 EST (job 32536097), `NCCL_NET=IB`, `results/rocky8-rocm10.2/2node/rccl_lat.md`. B200: node5600-c1 + node5601-c1, 2026-10-13, default NCCL, `../b200-nodes/out-nccl-lat/25690497/nccl_lat.md`.
+
+2 nodes × 1 GPU (only the network between the GPUs):
+
+| collective | bytes | MI355X (Pollara) | B200 (InfiniBand) | MI355X / B200 speed |
+|---|---:|---:|---:|---:|
+| sendrecv | 8 | 32.5 | 21.2 | 0.65x |
+| sendrecv | 1K | 32.5 | 21.0 | 0.65x |
+| sendrecv | 64K | 42.7 | 28.8 | 0.67x |
+| sendrecv | 1M | 69.8 | 52.2 | 0.75x |
+| all_reduce | 8 | 21.9 | 14.5 | 0.66x |
+| all_reduce | 1K | 22.6 | 14.6 | 0.65x |
+| all_reduce | 64K | 39.7 | 24.0 | 0.60x |
+| all_reduce | 1M | 91.1 | 57.6 | 0.63x |
+
+2 nodes × 8 GPUs:
+
+| collective | bytes | MI355X (Pollara) | B200 (InfiniBand) | MI355X / B200 speed |
+|---|---:|---:|---:|---:|
+| sendrecv | 8 | 28.7 | 15.6 | 0.54x |
+| sendrecv | 1K | 28.8 | 15.6 | 0.54x |
+| sendrecv | 64K | 32.3 | 20.4 | 0.63x |
+| sendrecv | 1M | 60.2 | 32.7 | 0.54x |
+| all_reduce | 8 | 32.6 | 31.3 | 0.96x |
+| all_reduce | 1K | 35.0 | 33.7 | 0.96x |
+| all_reduce | 64K | 45.9 | 39.4 | 0.86x |
+| all_reduce | 1M | 63.7 | 82.3 | 1.29x |
+| all_gather | 1K | 44.0 | 29.7 | 0.68x |
+| all_gather | 64K | 44.4 | 34.0 | 0.77x |
+| all_gather | 1M | 60.8 | 83.1 | 1.37x |
+| reduce_scatter | 1K | 60.2 | 29.7 | 0.49x |
+| reduce_scatter | 64K | 46.4 | 33.6 | 0.72x |
+| reduce_scatter | 1M | 72.4 | 93.9 | 1.30x |
+| broadcast | 8 | 45.7 | 8.0 | 0.18x |
+| broadcast | 1K | 24.6 | 8.3 | 0.34x |
+| broadcast | 64K | 101.1 | 16.9 | 0.17x |
+| broadcast | 1M | 123.9 | 70.9 | 0.57x |
+| alltoall | 1K | 44.3 | 28.9 | 0.65x |
+| alltoall | 64K | 44.9 | 30.5 | 0.68x |
+| alltoall | 1M | 61.0 | 62.3 | 1.02x |
+
+- MI355X all_reduce at 2 nodes × 8 GPUs has no 4 MB value: the run ended after 1 MB with a GPU memory fault on node6100-c1.
+- Raw network, one rail, 8 B, no GPU: Pollara `ib_write_lat` 5.19-5.21 µs from the Rocky 8 containers; InfiniBand 1.19-1.49 µs (`../b200-nodes/out-nccl-lat/25690497/ib_lat.md`). The slower RoCE path explains part of the 2 nodes × 1 GPU gap.
+- At 1 MB MI355X is faster in all_reduce, all_gather, reduce_scatter and alltoall (1.02-1.37x). Deduction: the faster step inside the node (XGMI, §4.2) outweighs the slower network at that size.
+
+**Apple-to-apple: partly.** Same tests, sizes and rank layout. Differences: RoCE v2 vs InfiniBand; RCCL runs `NCCL_NET=IB` with an upstream provider instead of its default IB-CAST transport with AMD `libionic`; MI355X one run per point.
 
 ---
 
@@ -310,6 +375,7 @@ On paper, MI355X / B200 is 1.12x for FP4/FP8/BF16 compute, 2.12x for FP64, 0.60x
 |---|---|---|---|---|
 | **FP4 GEMM** (§2) | MI355X (low) | MI355X 41% of its peak (1 GPU and 8 GPUs, one process per GPU), B200 63%; ratio **0.71–0.72x** | 1.12x | ROCm software: the FP4 kernels in ROCm's hipBLASLt are less mature than its FP8/BF16 kernels (75%/67% of peak), and cuBLASLt was tuned while RVS was not. |
 | **FP6 GEMM** (§2) | MI355X (low) | MI355X 12% of its peak | — (not on B200) | Same ROCm software cause as FP4: the FP6 kernels are even less developed. |
+| **Collectives across 2 nodes** (§4.3) | MI355X (low) | MI355X 66–67% of 400 GB/s (all_reduce, reduce_scatter), sendrecv 66% of one rail; B200 96% / 98%; reduce_scatter **0.71x**, sendrecv **0.68x** | 1.00x | Container software: no AMD `libionic`, so RCCL runs `NCCL_NET=IB` on an upstream provider and faults on node6100-c1; raw RDMA reaches 98% of the 8 rails. |
 | **FP8 GEMM on B200 with cuBLASLt** (§2) | B200 (low) | B200 56% of peak (gpu-fryer: 89%); ratio **1.49x** | 1.12x | Power limit: all precisions run at the ≈1,000 W cap, and FP8 uses the most power per cycle, so it gets the lowest clock (1,131 MHz). The kernel itself is ≈97% efficient per clock. gpu-fryer's 89% is inflated by its constant test data (every FP8 value clamped to 448), as the 1-GPU check in §2 confirms. |
 
 ## Apple-to-apple?
@@ -323,3 +389,5 @@ On paper, MI355X / B200 is 1.12x for FP4/FP8/BF16 compute, 2.12x for FP64, 0.60x
 | 3. rocHPL vs NVIDIA HPL | ✅ Nearly | same benchmark and rules; each vendor's own build, NB 512 vs 1024; MI355X one run, B200 best of 2 |
 | 4. Interconnect: bandwidth, 1 node | ⚠️ Close | same test (rccl-tests / nccl-tests, 8 GPUs, 20 iterations, busbw at the largest size); max size 8 GB vs 16 GiB; different link design (XGMI mesh vs NVSwitch) |
 | 4. Interconnect: latency, 1 node | ✅ Yes | same tests (rccl-tests / nccl-tests, 8 B–4 MB, 1000 iterations, one rank per GPU); only the links (XGMI vs NVLink) and library differ |
+| 4. Interconnect: bandwidth, 2 nodes | ⚠️ Partly | same test, 16 ranks, max 16 GiB; RoCE v2 vs InfiniBand; MI355X on `NCCL_NET=IB` with an upstream ionic provider, most runs ended early with a GPU memory fault, so MI355X peak vs B200 at 16 GiB |
+| 4. Interconnect: latency, 2 nodes | ✅ Yes | same tests and sizes; RoCE v2 vs InfiniBand; MI355X on `NCCL_NET=IB` |

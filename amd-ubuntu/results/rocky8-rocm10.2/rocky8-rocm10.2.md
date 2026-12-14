@@ -1,6 +1,6 @@
-# ROCm 10.2 on node6100 under Rocky Linux 8 (1-node tests)
+# ROCm 10.2 on node6100 under Rocky Linux 8 (1-node and 2-node tests)
 
-node6100 ran as the Slurm node `node6100-c1`: a Rocky Linux 8.10 container on the node6100 host. The ROCm 10.2 user-space tools were rebuilt for Rocky 8. The tests are the ROCm 10.2 1-node tests: MX GEMM check, RVS GEMM sweep, FP4 with one process per GPU, RCCL bandwidth, RCCL latency, the "why" runs and rocHPL. Driver script: `rocky8-rocm10.2/run_1node_rocky8.sh`. Results: `results/rocky8-rocm10.2/node6100/`. Logs: `logs/node6100/rocky8-rocm10.2/`. All times are US Eastern (EST).
+node6100 ran as the Slurm node `node6100-c1`: a Rocky Linux 8.10 container on the node6100 host. The ROCm 10.2 user-space tools were rebuilt for Rocky 8. The tests are the ROCm 10.2 1-node tests: MX GEMM check, RVS GEMM sweep, FP4 with one process per GPU, RCCL bandwidth, RCCL latency, the "why" runs and rocHPL. Driver script: `rocky8-rocm10.2/run_1node_rocky8.sh`. Results: `results/rocky8-rocm10.2/node6100/`. Logs: `logs/node6100/rocky8-rocm10.2/`. Section 9 adds the 2-node tests over the AMD Pensando Pollara network (node6100-c1 + node6101-c1). All times are US Eastern (EST).
 
 ## Summary
 
@@ -12,6 +12,7 @@ node6100 ran as the Slurm node `node6100-c1`: a Rocky Linux 8.10 container on th
 - Why runs: debug logs and timing with and without `RCCL_DDA_ENABLE=0` ran.
 - rocHPL: 1-8 GPUs, all 8 runs passed the residual check, 512.0 TFLOP/s on 8 GPUs.
 - Earlier attempts of latency, why runs and rocHPL failed. Section 8 lists them with the reasons.
+- 2 nodes over Pollara (section 9, 2026-12-11 and 2026-12-14): RCCL works only with `NCCL_NET=IB`. Bandwidth peak at 16 ranks: all_reduce 264.8 GB/s, reduce_scatter 269.6 GB/s (66-67% of 400 GB/s per node). Latency: sendrecv 8 B 32.5 µs (1 GPU per node), 28.7 µs (8 GPUs per node). Failed: RCCL with its default IB-CAST transport, all_gather and broadcast bandwidth, OSU and rocHPL 16 GPUs. The containers lack AMD's `libionic`; details in [`rocky8-network-check.md`](rocky8-network-check.md), admin list in [`admin-actions-rocky8.md`](admin-actions-rocky8.md).
 - node6101-c1 (same tests, 2026-12-11), node6102-c1 and node6103-c1 (2026-12-10) are normal: all 7 stages pass, and most 1-node results are the same within noise as node6100-c1. On node6101-c1 GEMM and rocHPL are lower by 2.53-6.0% in some rows (MXFP8 -4.3%, MXFP4 -3.0%, RVS fp8/bf8/fp16/bf16 in 21 rows, rocHPL 2-8 GPUs -2.7% to -3.8%); the cause is not known. Rows with |change| > 10% are RVS FP4 with several GPUs in one process (all three nodes), FP4 one process for 8 GPUs (node6101-c1, node6103-c1), single RCCL bandwidth points (all three nodes, -10.1% to -18.3%), RCCL latency `NCCL_ALGO=Ring NCCL_PROTO=LL` sendrecv at 8 B and 8K-4M (all three nodes 43.8-61.5% faster than node6100-c1), small-size latency points (all_reduce, all_gather, alltoall, sendrecv 64 B; -10.6% to -15.8%, and all_reduce 1K +10.6% to +11.4% on node6103-c1) and all_reduce 64K with `RCCL_DDA_ENABLE=0` (all three nodes); details in [`node-comparison-rocky8.md`](node-comparison-rocky8.md).
 
 ## Setup
@@ -30,6 +31,7 @@ node6100 ran as the Slurm node `node6100-c1`: a Rocky Linux 8.10 container on th
 | CPU | 2 x AMD EPYC 9575F 64-core, 2 threads per core, 256 logical CPUs |
 | NUMA | 2 nodes. Node 0: CPUs 0-63, 128-191, 1,160,439 MB. Node 1: CPUs 64-127, 192-255, 1,161,080 MB. Distance 10 / 32 |
 | network seen by the job | `lo` and `mv0` (10.1.61.64/16) only. RCCL lists no ionic RDMA device (`NET/IB : Using [RO]`) |
+| Pollara network (2-node tests) | 8 ionic RoCE v2 rails, 400 Gb/s each, usable only with our rdma-core 66.0 build; no AMD `libionic` in the image ([`rocky8-network-check.md`](rocky8-network-check.md)) |
 | MPI launch | mpirun on `localhost`, 8 ranks, `NCCL_SOCKET_IFNAME=mv0`, `UCX_TLS=self,sm,rocm` |
 | kernel | 6.17.0-42-generic (host kernel) |
 | amdgpu driver | 6.19.14.31400100 (RVS reports "amdgpu version 26.04") |
@@ -309,3 +311,81 @@ Logs: `rccl/rccl_2node_why1n_default_20261202_185959` and `rccl/rccl_2node_why1n
 
 - The chain reports rc=0 for the failed latency and why attempts, although every collective failed. Deduction: the stage scripts do not pass the rc of the single collectives on.
 - How the launch was fixed between the attempts is not recorded in these logs. The working runs use mpirun on `localhost` (section 5 header).
+
+## 9. 2-node tests over Pollara
+
+Hosts: `node6100-c1` + `node6101-c1`, 8 x MI355X each, 8 AMD Pensando Pollara NICs each (ionic 26.08.17, RoCE v2, 400 Gb/s, GID index 1). One Slurm job on both nodes; mpirun starts the remote ranks through Slurm (srun), because ssh between the containers fails. The image rdma-core has no ionic provider, so all runs load our upstream rdma-core 66.0 build (`amd-software/rocky8/rdma-core-66.0`). The raw network check, the failure lines and the causes are in [`rocky8-network-check.md`](rocky8-network-check.md). node6102-c1 and node6103-c1 ran no 2-node tests (their 2-node network was not ready).
+
+| test | run | transport (from the logs) | result |
+|---|---|---|---|
+| RCCL bandwidth | job 32536097, 2026-12-11 12:46-12:47 | RCCL default `NET/IB-CAST`, 8 rails | failed: `IBV_WC_REM_ACCESS_ERR` |
+| RCCL latency, default | job 32536097, 2026-12-11 12:48-15:10 | `NET/IB-CAST` | failed: hangs and errors, no value |
+| RCCL latency, `NCCL_NET=IB` | job 32536097, 2026-12-11 15:11-15:17 | `NET/IB/0-7/GDRDMA` | 13 of 14 collective runs pass |
+| rocHPL 16 GPUs | job 32536097, 2026-12-11 15:18-15:20 | UCX `rc_verbs`, 8 rails | failed: `ibv_create_srq() failed` |
+| OSU, 1 rail | job 33069387, 2026-12-14 11:05-11:12 | UCX `rc_verbs` and `ud_verbs` | failed |
+| RCCL bandwidth, `NCCL_NET=IB` | job 33069387, 2026-12-14 11:12-12:04 | `NET/IB/0-7/GDRDMA` | data for 9 of 12 runs; 11 of 12 end with a GPU memory fault |
+| rocHPL 16 GPUs | job 33069387, 2026-12-14 12:05-12:07 | UCX `ud_verbs`, 8 rails | failed: UD endpoint timeout |
+
+The driver stage of the 2026-12-11 latency runs reports rc=0 (`logs/node6100/rocky8-rocm10.2/2node/driver/CHAIN.txt`), although all default-transport runs failed. The stage is partly failed.
+
+### 9.1 RCCL bandwidth, 2 nodes (`NCCL_NET=IB`)
+
+2026-12-14 11:12-12:04 EST. In-place bus bandwidth, GB/s. Source: `results/rocky8-rocm10.2/2node-pollara-rerun/rccl_2node.{md,csv}`. Line rate: 400 GB/s per node.
+
+| collective | PPN | ranks | 1M | 64M | 1G | peak busbw | @size |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| all_reduce | 1 | 2 | 11.6 | 40.5 | 43.3 | 43.5 | 4G |
+| all_reduce | 2 | 4 | 12.5 | 48.7 | 48.7 | 48.8 | 512M |
+| all_reduce | 4 | 8 | 18.2 | 118.6 | 107.1 | 119.5 | 256M |
+| all_reduce | 8 | 16 | 32.5 | 191.2 | 248.2 | **264.8** | 512M |
+| all_gather | 2 | 4 | 7.5 | 48.7 | – | 48.9 | 512M |
+| all_gather | 4 | 8 | 17.9 | 118.4 | 108.0 | 119.5 | 128M |
+| reduce_scatter | 8 | 16 | 14.5 | 168.2 | 252.6 | **269.6** | 512M |
+| alltoall | 8 | 16 | 17.4 | 73.1 | 75.8 | 78.5 | 512M |
+| sendrecv | 8 | 16 | 15.3 | 18.1 | – | 33.2 | 8M |
+| all_gather | 1, 8 | 2, 16 | failed | | | | |
+| broadcast | 8 | 16 | failed | | | | |
+
+- all_reduce grows with PPN: 43.5, 48.8, 119.5, 264.8 GB/s at PPN 1, 2, 4, 8. At PPN 8 it reaches 66% of the 400 GB/s line rate.
+- Only reduce_scatter ran to 16 GiB (239.6 GB/s there). The other runs end at 512M-8G with a GPU memory access fault on node6100-c1. all_gather (PPN 1, 8) and broadcast fault before the first message. The cause is not known.
+
+### 9.2 RCCL latency, 2 nodes (`NCCL_NET=IB`)
+
+2026-12-11 15:11-15:17 EST. 1000 iterations + 100 warm-up, µs per call (out-of-place). Source: `results/rocky8-rocm10.2/2node/rccl_lat.md` (all sizes). "1 node" = node6100-c1, XGMI only, same setting.
+
+| collective | bytes | 2 nodes, 1 GPU/node | 2 nodes, 8 GPU/node | 1 node, 8 GPU/node |
+|---|---:|---:|---:|---:|
+| sendrecv | 8 | 32.5 | 28.7 | 7.5 |
+| sendrecv | 64K | 42.7 | 32.3 | 14.3 |
+| sendrecv | 1M | 69.8 | 60.2 | 31.4 |
+| all_reduce | 8 | 21.9 | 32.6 | 15.3 |
+| all_reduce | 64K | 39.7 | 45.9 | 6.4 |
+| all_reduce | 1M | 91.1 | 63.7 | 21.2 |
+| all_gather | 1K | – | 44.0 | 6.1 |
+| all_gather | 1M | – | 60.8 | 7.9 |
+| reduce_scatter | 1K | – | 60.2 | 11.4 |
+| reduce_scatter | 1M | – | 72.4 | 13.1 |
+| broadcast | 8 | – | 45.7 | 6.7 |
+| broadcast | 1M | – | 123.9 | 38.8 |
+| alltoall | 1K | – | 44.3 | 5.6 |
+| alltoall | 1M | – | 61.0 | 13.4 |
+
+- all_reduce at 2 nodes x 8 GPUs has no value at 4M: the run ended after 1M with a GPU memory access fault on node6100-c1 (rc=134).
+- The network adds 21-25 µs to sendrecv at 8 B (28.7-32.5 vs 7.5 µs).
+
+### 9.3 rocHPL, 16 GPUs
+
+No result. Both runs failed in the N = 131,072 smoke run; N = 460,800 was not run.
+
+| run | UCX transport | result | error line |
+|---|---|---|---|
+| 2026-12-11 15:18 EST, `rochpl_2node_20261211_201805` | `rc_verbs` | failed, rc=1 | `ibv_create_srq() failed: Operation not supported`; `Failed to create UCP worker` |
+| 2026-12-14 12:05 EST, `rochpl_2node_20261214_170528`, 2 tries | `ud_verbs` | failed, rc=134 | `ud_ep.c:278  Fatal: UD endpoint ... unhandled timeout error` |
+
+### 9.4 Failed 2-node tests and causes
+
+- RCCL with the default IB-CAST transport: the upstream ionic provider has no `ionic_dv_qp_set_gda` (log: "undefined symbol"); RCCL warns "Upgrade libionic for full IB-CAST support" and gets `IBV_WC_REM_ACCESS_ERR`. The latency runs hung until the timeout: 2 h 21 min 44 s lost.
+- OSU and rocHPL with UCX `rc_verbs`: `ibv_create_srq()` is not supported by the upstream provider.
+- OSU and rocHPL with UCX `ud_verbs`: UD endpoint timeout at the first MPI collective; cause not known.
+- RCCL `NCCL_NET=IB`: GPU memory access faults, only on node6100-c1; cause not known.
+- Deduction: AMD's `libionic` (installed on the Ubuntu nodes) provides the GDA calls and SRQ support that the upstream provider lacks. Suggested fix: [`admin-actions-rocky8.md`](admin-actions-rocky8.md).

@@ -1,0 +1,13 @@
+collective,ppn,ranks,status,min_size,lat_us,peak_busbw,peak_size,max_size,busbw_max_size,busbw_1M,busbw_64M,busbw_1G,busbw_16G,log
+all_gather,8,16,no data,,,,,,,,,,,/orcd/data/orcd/022/benchmarks/amd-ubuntu/logs/node6100/rocky8-rocm10.2/2node-pollara-rerun/rccl/rccl_2node_all_20261214_161300/all_gather_ppn8_np16.log
+all_reduce,8,16,ok,8,52.62,264.84,536870912,4294967296,236.44,32.49,191.16,248.25,,/orcd/data/orcd/022/benchmarks/amd-ubuntu/logs/node6100/rocky8-rocm10.2/2node-pollara-rerun/rccl/rccl_2node_all_20261214_161300/all_reduce_ppn8_np16.log
+alltoall,8,16,ok,0,0.24,78.54,536870912,2147483648,76.58,17.41,73.07,75.8,,/orcd/data/orcd/022/benchmarks/amd-ubuntu/logs/node6100/rocky8-rocm10.2/2node-pollara-rerun/rccl/rccl_2node_all_20261214_161300/alltoall_ppn8_np16.log
+broadcast,8,16,no data,,,,,,,,,,,/orcd/data/orcd/022/benchmarks/amd-ubuntu/logs/node6100/rocky8-rocm10.2/2node-pollara-rerun/rccl/rccl_2node_all_20261214_161300/broadcast_ppn8_np16.log
+reduce_scatter,8,16,ok,0,0.25,269.65,536870912,17179869184,239.58,14.48,168.25,252.55,239.58,/orcd/data/orcd/022/benchmarks/amd-ubuntu/logs/node6100/rocky8-rocm10.2/2node-pollara-rerun/rccl/rccl_2node_all_20261214_161300/reduce_scatter_ppn8_np16.log
+sendrecv,8,16,ok,8,25.11,33.23,8388608,536870912,18.69,15.32,18.12,,,/orcd/data/orcd/022/benchmarks/amd-ubuntu/logs/node6100/rocky8-rocm10.2/2node-pollara-rerun/rccl/rccl_2node_all_20261214_161300/sendrecv_ppn8_np16.log
+all_gather,1,2,no data,,,,,,,,,,,/orcd/data/orcd/022/benchmarks/amd-ubuntu/logs/node6100/rocky8-rocm10.2/2node-pollara-rerun/rccl/rccl_2node_ppn_20261214_164107/all_gather_ppn1_np2.log
+all_gather,2,4,ok,0,0.25,48.89,536870912,536870912,48.89,7.46,48.67,,,/orcd/data/orcd/022/benchmarks/amd-ubuntu/logs/node6100/rocky8-rocm10.2/2node-pollara-rerun/rccl/rccl_2node_ppn_20261214_164107/all_gather_ppn2_np4.log
+all_gather,4,8,ok,0,0.23,119.54,134217728,8589934592,105.13,17.86,118.43,107.97,,/orcd/data/orcd/022/benchmarks/amd-ubuntu/logs/node6100/rocky8-rocm10.2/2node-pollara-rerun/rccl/rccl_2node_ppn_20261214_164107/all_gather_ppn4_np8.log
+all_reduce,1,2,ok,8,22.89,43.55,4294967296,4294967296,43.55,11.6,40.47,43.31,,/orcd/data/orcd/022/benchmarks/amd-ubuntu/logs/node6100/rocky8-rocm10.2/2node-pollara-rerun/rccl/rccl_2node_ppn_20261214_164107/all_reduce_ppn1_np2.log
+all_reduce,2,4,ok,8,23.44,48.8,536870912,1073741824,48.71,12.53,48.68,48.71,,/orcd/data/orcd/022/benchmarks/amd-ubuntu/logs/node6100/rocky8-rocm10.2/2node-pollara-rerun/rccl/rccl_2node_ppn_20261214_164107/all_reduce_ppn2_np4.log
+all_reduce,4,8,ok,8,57.69,119.46,268435456,8589934592,100.31,18.21,118.63,107.12,,/orcd/data/orcd/022/benchmarks/amd-ubuntu/logs/node6100/rocky8-rocm10.2/2node-pollara-rerun/rccl/rccl_2node_ppn_20261214_164107/all_reduce_ppn4_np8.log

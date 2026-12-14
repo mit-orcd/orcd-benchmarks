@@ -12,6 +12,7 @@ node6100: Rocky Linux 8.10 container `node6100-c1` on the node6100 host, Slurm j
 - **Why runs:** the debug logs show the same RCCL path on both nodes (DDA-IPC for all_reduce, all_gather, alltoall). Timing, default: 14 of 36 same, 22 differ (21 of them node6100 slower). `RCCL_DDA_ENABLE=0`: 34 of 36 same.
 - **rocHPL:** 8 of 8 rows differ, node6100 better by 2.1-4.3%.
 - **Setup:** same GPU model, NUMA layout, kernel, amdgpu driver, GPU firmware and ROCm 10.2 library files. Different: OS and glibc, launch (Slurm container vs ssh), builds of RVS, rccl-tests, Open MPI, UCX and rocHPL, and the network seen by RCCL. The container sets no CPU or memory limit.
+- **2 nodes over Pollara (section 8):** no comparison is possible. The Ubuntu ROCm 10.2 2-node tests were not run (the Ubuntu result files say "pending: 2-node tests not run yet"). Rocky 8 (node6100-c1 + node6101-c1, upstream rdma-core 66.0 ionic provider, RCCL `NCCL_NET=IB`): all_reduce peak 264.8 GB/s at 16 ranks, sendrecv 8 B 32.5 µs with 1 GPU per node. Failed on Rocky 8: RCCL default IB-CAST transport, all_gather and broadcast bandwidth, OSU, rocHPL 16 GPUs; the cause is the missing AMD `libionic` (details in [`rocky8-network-check.md`](rocky8-network-check.md)).
 - **Causes:** for the compute rows (MX, RVS) the same library files run on one GPU without MPI. Deduction: a difference of the GPUs, not of the OS. For the latency rows the RCCL path and transport are the same; the cause of the 3-6% is not known. For rocHPL the FP64 GEMM rate is the same on both nodes; the cause is not known.
 
 ## Noise rule
@@ -611,3 +612,35 @@ Default:
 - Default: 22 rows differ. 21 are node6100 slower (2.8-9.6%), the same pattern as section 6. all_reduce 64 B is node6100 faster (6.00 vs 6.32 µs). The cause is the same open question as in section 6 (not known).
 - `RCCL_DDA_ENABLE=0`: 34 of 36 rows same within the 7.8% limit. all_reduce 64K (-12.2%) and alltoall 1K (-8.0%) differ. These are single runs without recheck data; the cause is not known.
 - With DDA on or off, the two nodes take the same RCCL path. The OS does not change which algorithm RCCL selects (measured for all_reduce, all_gather, alltoall and broadcast).
+
+## 8. 2 nodes over Pollara
+
+Rocky 8: node6100-c1 + node6101-c1, 8 ionic rails per node, Slurm jobs 32536097 (2026-12-11, latency) and 33069387 (2026-12-14, bandwidth). Results `results/rocky8-rocm10.2/2node/rccl_lat.md` and `results/rocky8-rocm10.2/2node-pollara-rerun/rccl_2node.md`; details in [`rocky8-network-check.md`](rocky8-network-check.md). Ubuntu ROCm 10.2: node6100 + node6101 as Ubuntu 24.04 hosts. Its 2-node runs did not start: `results/rocm-10.2/node6100/rccl_2node.md` and `rccl_lat.md` say "pending: 2-node tests not run yet", and rocHPL 16 GPUs is pending as well.
+
+| item | Rocky 8 | Ubuntu 24.04 |
+|---|---|---|
+| ionic user-space provider | upstream rdma-core 66.0 with a PCI-ID match patch (our build); no AMD `libionic` | AMD `libionic` (host install) |
+| RCCL transport | default IB-CAST fails (`ionic_dv_qp_set_gda` missing); results use `NCCL_NET=IB` (`NET/IB/0-7/GDRDMA`) | default IB-CAST ("Using network IB-CAST", 8 ionic RoCE HCAs, seen in the 1-node runs on node6101) |
+| MPI launch | mpirun through Slurm (srun) | 2-node: not run; the 1-node runs used ssh |
+
+Same columns and noise rule as the 1-node sections. The recheck file has no 2-node rows, and the Ubuntu values do not exist, so no change and no verdict can be given.
+
+| test | node6100 + node6101 (Rocky 8) | node6100 + node6101 (Ubuntu) | change | noise level | verdict |
+|---|---:|---:|---:|---:|---|
+| RCCL all_reduce, PPN 8, peak busbw (GB/s) | 264.8 | not run | – | – | no comparison |
+| RCCL reduce_scatter, PPN 8, peak busbw (GB/s) | 269.6 | not run | – | – | no comparison |
+| RCCL alltoall, PPN 8, peak busbw (GB/s) | 78.5 | not run | – | – | no comparison |
+| RCCL sendrecv, PPN 8, peak busbw (GB/s) | 33.2 | not run | – | – | no comparison |
+| RCCL all_reduce, PPN 1, peak busbw (GB/s) | 43.5 | not run | – | – | no comparison |
+| RCCL all_gather, PPN 8 | failed (GPU memory fault on node6100-c1 before the first message) | not run | – | – | no comparison |
+| RCCL broadcast, PPN 8 | failed (same) | not run | – | – | no comparison |
+| latency sendrecv 8 B, 2 nodes x 1 GPU (µs) | 32.5 | not run | – | – | no comparison |
+| latency all_reduce 8 B, 2 nodes x 1 GPU (µs) | 21.9 | not run | – | – | no comparison |
+| latency sendrecv 8 B, 2 nodes x 8 GPUs (µs) | 28.7 | not run | – | – | no comparison |
+| latency all_reduce 8 B, 2 nodes x 8 GPUs (µs) | 32.6 | not run | – | – | no comparison |
+| latency all_reduce 1M, 2 nodes x 8 GPUs (µs) | 63.7 | not run | – | – | no comparison |
+| RCCL, default IB-CAST transport | failed (`IBV_WC_REM_ACCESS_ERR`) | not run | – | – | no comparison |
+| rocHPL 16 GPUs | failed (UCX `rc_verbs`: `ibv_create_srq()` not supported; `ud_verbs`: UD endpoint timeout) | not run | – | – | no comparison |
+
+- The Rocky 8 failures come from the container software, not from the network: raw RDMA from GPU memory reaches 3,136.77 Gb/s on 8 rails (98.0% of line rate). The missing AMD `libionic` explains the IB-CAST and `rc_verbs` failures (log lines in [`rocky8-network-check.md`](rocky8-network-check.md#8-failures-and-causes)). The `ud_verbs` timeouts and the GPU memory faults on node6100-c1 have no known cause.
+- A fair 2-node comparison needs `libionic` in the Rocky 8 images and the Ubuntu ROCm 10.2 2-node run.
