@@ -14,6 +14,7 @@
 #   IB_HCA  RCCL RDMA devices (the 8 GPU-rail NICs, not mlx5_0) default ionic_0..ionic_7
 #   GID     RoCEv2 IPv4-mapped GID index (gid_attrs: 0=link-local, 1=IPv4)  default 1
 #   EXTRA_ENV="K=V K=V"  extra NCCL_/RCCL_ settings exported to every rank
+#   EXTRA_MPI="..."  extra mpirun arguments (default none)
 #   NUMA_BIND=1  bind each rank to the NUMA node of its GPU/rail (local rank r -> GPU r -> ionic_r;
 #                rails 0-3 on NUMA0, 4-7 on NUMA1) via numa-bind.sh; 0 = no binding
 # GPU lock: the caller must hold /dev/shm/shaohao-gpu.lock on BOTH nodes (run_part_b_2node.sh does).
@@ -29,6 +30,7 @@ NET_IF="${NET_IF:-eno17695np0}"
 IB_HCA="${IB_HCA:-ionic_0,ionic_1,ionic_2,ionic_3,ionic_4,ionic_5,ionic_6,ionic_7}"
 GID="${GID:-1}"
 NUMA_BIND="${NUMA_BIND:-1}"
+read -r -a XMPI <<<"${EXTRA_MPI:-}"   # extra mpirun args (e.g. "--mca pml ob1"), default none
 read -r -a EXTRA <<<"${EXTRA_ENV:-}"   # was a bare $EXTRA_ENV: unbound under set -u -> abort in 1 s
 TS=$(date +%Y%m%d_%H%M%S)
 OUT=$LOG_ROOT/rccl/rccl_2node_${OUT_TAG:-all}_$TS; mkdir -p "$OUT"
@@ -72,7 +74,7 @@ for PPN in $PPN_LIST; do
       timeout 600 "$MPI_HOME/bin/mpirun" --prefix "$MPI_HOME" -np "$NP" --host "$hostlist" \
           --map-by "ppr:$PPN:node" --bind-to none --mca plm_rsh_args "-o BatchMode=yes" \
           --mca btl tcp,self --mca btl_tcp_if_include "$NET_IF" --mca oob_tcp_if_include "$NET_IF" \
-          "${XARGS[@]}" -x NCCL_DEBUG=INFO \
+          "${XMPI[@]}" "${XARGS[@]}" -x NCCL_DEBUG=INFO \
           "${LAUNCH[@]}" "$exe" -b 8 -e 64M -f 8 -g 1 -n 2 -w 1 -c 1 >"$info" 2>&1
       { echo "transport: $(grep -a -m1 -oE 'NET/IB : Using.{0,200}' "$info" || echo 'no NET/IB line')"
         echo "channels : $(grep -a -oE 'via NET/[A-Za-z-]+(/[0-9]+)?(/GDRDMA)?' "$info" | sort | uniq -c | tr -s ' ' | tr '\n' ';')"
@@ -82,7 +84,7 @@ for PPN in $PPN_LIST; do
         --map-by "ppr:$PPN:node" --bind-to none \
         --mca plm_rsh_args "-o BatchMode=yes" \
         --mca btl tcp,self --mca btl_tcp_if_include "$NET_IF" --mca oob_tcp_if_include "$NET_IF" \
-        "${XARGS[@]}" "${dbg[@]}" \
+        "${XMPI[@]}" "${XARGS[@]}" "${dbg[@]}" \
         "${LAUNCH[@]}" "$exe" -b "$MIN_BYTES" -e "$maxb" -f "$STEP_FACTOR" -g 1 -n "$ITERS" -w "$WARMUP" -c "$CHECK" \
         >"$log" 2>&1
     rc=$?
