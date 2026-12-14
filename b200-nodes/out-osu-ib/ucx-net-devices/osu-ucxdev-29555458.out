@@ -1,0 +1,401 @@
+date: 2026-11-18 12:46:28 EST
+job: 29555458 nodes: node5502-c1,node5600-c1
+node: node5502-c1 others=9
+node: node5600-c1 others=6
+===== STACK ompi414 modulepath=- build=r8-4.1.4 env=-
+mpirun: /orcd/software/core/001/spack/pkg/openmpi/4.1.4/zuyo6jx/bin/mpirun
+mpirun (Open MPI) 4.1.4
+preflight node5502-c1: OK
+preflight node5600-c1: OK
+----- TEST osu_latency
+
+# OSU MPI Latency Test v7.5
+# Datatype: MPI_CHAR.
+# Size       Avg Latency(us)
+[node5502-c1:3352821:0:3352821]       ud_ep.c:278  Fatal: UD endpoint 0x150ec010 to <no debug data>: unhandled timeout error
+==== backtrace (tid:3352821) ====
+ 0  /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/libucs.so.0(ucs_handle_error+0x294) [0x1460f5a1ab94]
+ 1  /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/libucs.so.0(ucs_fatal_error_message+0xb2) [0x1460f5a17e92]
+ 2  /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/libucs.so.0(+0x2ef69) [0x1460f5a17f69]
+ 3  /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/ucx/libuct_ib.so.0(+0x5f690) [0x1460f57bc690]
+ 4  /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/libucs.so.0(+0x2401f) [0x1460f5a0d01f]
+ 5  /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/libucp.so.0(ucp_worker_progress+0x5a) [0x1460f60f0fba]
+ 6  /orcd/software/core/001/spack/pkg/openmpi/4.1.4/zuyo6jx/lib/openmpi/mca_pml_ucx.so(mca_pml_ucx_send+0x15f) [0x1460f658dedf]
+ 7  /orcd/software/core/001/spack/pkg/openmpi/4.1.4/zuyo6jx/lib/libmpi.so.40(ompi_coll_base_barrier_intra_recursivedoubling+0xba) [0x14610257f94a]
+ 8  /orcd/software/core/001/spack/pkg/openmpi/4.1.4/zuyo6jx/lib/libmpi.so.40(MPI_Barrier+0xa8) [0x146102530f08]
+ 9  /orcd/data/orcd/022/benchmarks/mpi-p2p/install/r8-4.1.4/libexec/osu-micro-benchmarks/mpi/pt2pt/osu_latency() [0x40258a]
+10  /lib64/libc.so.6(__libc_start_main+0xe5) [0x14610123a7e5]
+11  /orcd/data/orcd/022/benchmarks/mpi-p2p/install/r8-4.1.4/libexec/osu-micro-benchmarks/mpi/pt2pt/osu_latency() [0x402efe]
+=================================
+[node5502-c1:3352821] *** Process received signal ***
+[node5502-c1:3352821] Signal: Aborted (6)
+[node5502-c1:3352821] Signal code:  (-6)
+[node5502-c1:3352821] [ 0] /lib64/libpthread.so.0(+0x12d20)[0x146101612d20]
+[node5502-c1:3352821] [ 1] /lib64/libc.so.6(gsignal+0x10f)[0x14610124e52f]
+[node5502-c1:3352821] [ 2] /lib64/libc.so.6(abort+0x127)[0x146101221e65]
+[node5502-c1:3352821] [ 3] /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/libucs.so.0(+0x2ee97)[0x1460f5a17e97]
+[node5502-c1:3352821] [ 4] /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/libucs.so.0(+0x2ef69)[0x1460f5a17f69]
+[node5502-c1:3352821] [ 5] /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/ucx/libuct_ib.so.0(+0x5f690)[0x1460f57bc690]
+[node5502-c1:3352821] [ 6] /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/libucs.so.0(+0x2401f)[0x1460f5a0d01f]
+[node5502-c1:3352821] [ 7] /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/libucp.so.0(ucp_worker_progress+0x5a)[0x1460f60f0fba]
+[node5502-c1:3352821] [ 8] /orcd/software/core/001/spack/pkg/openmpi/4.1.4/zuyo6jx/lib/openmpi/mca_pml_ucx.so(mca_pml_ucx_send+0x15f)[0x1460f658dedf]
+[node5502-c1:3352821] [ 9] /orcd/software/core/001/spack/pkg/openmpi/4.1.4/zuyo6jx/lib/libmpi.so.40(ompi_coll_base_barrier_intra_recursivedoubling+0xba)[0x14610257f94a]
+[node5502-c1:3352821] [10] /orcd/software/core/001/spack/pkg/openmpi/4.1.4/zuyo6jx/lib/libmpi.so.40(MPI_Barrier+0xa8)[0x146102530f08]
+[node5502-c1:3352821] [11] /orcd/data/orcd/022/benchmarks/mpi-p2p/install/r8-4.1.4/libexec/osu-micro-benchmarks/mpi/pt2pt/osu_latency[0x40258a]
+[node5502-c1:3352821] [12] /lib64/libc.so.6(__libc_start_main+0xe5)[0x14610123a7e5]
+[node5502-c1:3352821] [13] /orcd/data/orcd/022/benchmarks/mpi-p2p/install/r8-4.1.4/libexec/osu-micro-benchmarks/mpi/pt2pt/osu_latency[0x402efe]
+[node5502-c1:3352821] *** End of error message ***
+[node5600-c1:737075:0:737075]       ud_ep.c:278  Fatal: UD endpoint 0x7c27d20 to <no debug data>: unhandled timeout error
+==== backtrace (tid: 737075) ====
+ 0  /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/libucs.so.0(ucs_handle_error+0x294) [0x153e77492b94]
+ 1  /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/libucs.so.0(ucs_fatal_error_message+0xb2) [0x153e7748fe92]
+ 2  /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/libucs.so.0(+0x2ef69) [0x153e7748ff69]
+ 3  /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/ucx/libuct_ib.so.0(+0x5f690) [0x153e77234690]
+ 4  /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/libucs.so.0(+0x2401f) [0x153e7748501f]
+ 5  /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/libucp.so.0(ucp_worker_progress+0x5a) [0x153e77b68fba]
+ 6  /orcd/software/core/001/spack/pkg/openmpi/4.1.4/zuyo6jx/lib/openmpi/mca_pml_ucx.so(mca_pml_ucx_send+0x15f) [0x153e7c13dedf]
+ 7  /orcd/software/core/001/spack/pkg/openmpi/4.1.4/zuyo6jx/lib/libmpi.so.40(ompi_coll_base_barrier_intra_recursivedoubling+0xba) [0x153e8417f94a]
+ 8  /orcd/software/core/001/spack/pkg/openmpi/4.1.4/zuyo6jx/lib/libmpi.so.40(MPI_Barrier+0xa8) [0x153e84130f08]
+ 9  /orcd/data/orcd/022/benchmarks/mpi-p2p/install/r8-4.1.4/libexec/osu-micro-benchmarks/mpi/pt2pt/osu_latency() [0x40258a]
+10  /lib64/libc.so.6(__libc_start_main+0xe5) [0x153e82e3a7e5]
+11  /orcd/data/orcd/022/benchmarks/mpi-p2p/install/r8-4.1.4/libexec/osu-micro-benchmarks/mpi/pt2pt/osu_latency() [0x402efe]
+=================================
+[node5600-c1:737075] *** Process received signal ***
+[node5600-c1:737075] Signal: Aborted (6)
+[node5600-c1:737075] Signal code:  (-6)
+[node5600-c1:737075] [ 0] /lib64/libpthread.so.0(+0x12d20)[0x153e83212d20]
+[node5600-c1:737075] [ 1] /lib64/libc.so.6(gsignal+0x10f)[0x153e82e4e52f]
+[node5600-c1:737075] [ 2] /lib64/libc.so.6(abort+0x127)[0x153e82e21e65]
+[node5600-c1:737075] [ 3] /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/libucs.so.0(+0x2ee97)[0x153e7748fe97]
+[node5600-c1:737075] [ 4] /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/libucs.so.0(+0x2ef69)[0x153e7748ff69]
+[node5600-c1:737075] [ 5] /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/ucx/libuct_ib.so.0(+0x5f690)[0x153e77234690]
+[node5600-c1:737075] [ 6] /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/libucs.so.0(+0x2401f)[0x153e7748501f]
+[node5600-c1:737075] [ 7] /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/libucp.so.0(ucp_worker_progress+0x5a)[0x153e77b68fba]
+[node5600-c1:737075] [ 8] /orcd/software/core/001/spack/pkg/openmpi/4.1.4/zuyo6jx/lib/openmpi/mca_pml_ucx.so(mca_pml_ucx_send+0x15f)[0x153e7c13dedf]
+[node5600-c1:737075] [ 9] /orcd/software/core/001/spack/pkg/openmpi/4.1.4/zuyo6jx/lib/libmpi.so.40(ompi_coll_base_barrier_intra_recursivedoubling+0xba)[0x153e8417f94a]
+[node5600-c1:737075] [10] /orcd/software/core/001/spack/pkg/openmpi/4.1.4/zuyo6jx/lib/libmpi.so.40(MPI_Barrier+0xa8)[0x153e84130f08]
+[node5600-c1:737075] [11] /orcd/data/orcd/022/benchmarks/mpi-p2p/install/r8-4.1.4/libexec/osu-micro-benchmarks/mpi/pt2pt/osu_latency[0x40258a]
+[node5600-c1:737075] [12] /lib64/libc.so.6(__libc_start_main+0xe5)[0x153e82e3a7e5]
+[node5600-c1:737075] [13] /orcd/data/orcd/022/benchmarks/mpi-p2p/install/r8-4.1.4/libexec/osu-micro-benchmarks/mpi/pt2pt/osu_latency[0x402efe]
+[node5600-c1:737075] *** End of error message ***
+--------------------------------------------------------------------------
+Primary job  terminated normally, but 1 process returned
+a non-zero exit code. Per user-direction, the job has been aborted.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+mpirun noticed that process rank 0 with PID 0 on node node5502-c1 exited on signal 6 (Aborted).
+--------------------------------------------------------------------------
+----- RC osu_latency 134
+----- TEST osu_bw
+
+# OSU MPI Bandwidth Test v7.5
+# Datatype: MPI_CHAR.
+# Size      Bandwidth (MB/s)
+[node5600-c1:740812:0:740812]       ud_ep.c:278  Fatal: UD endpoint 0x31309010 to <no debug data>: unhandled timeout error
+==== backtrace (tid: 740812) ====
+ 0  /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/libucs.so.0(ucs_handle_error+0x294) [0x14c086a53b94]
+ 1  /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/libucs.so.0(ucs_fatal_error_message+0xb2) [0x14c086a50e92]
+ 2  /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/libucs.so.0(+0x2ef69) [0x14c086a50f69]
+ 3  /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/ucx/libuct_ib.so.0(+0x5f690) [0x14c0867f5690]
+ 4  /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/libucs.so.0(+0x2401f) [0x14c086a4601f]
+ 5  /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/libucp.so.0(ucp_worker_progress+0x5a) [0x14c087129fba]
+ 6  /orcd/software/core/001/spack/pkg/openmpi/4.1.4/zuyo6jx/lib/openmpi/mca_pml_ucx.so(mca_pml_ucx_send+0x15f) [0x14c0875c6edf]
+ 7  /orcd/software/core/001/spack/pkg/openmpi/4.1.4/zuyo6jx/lib/libmpi.so.40(ompi_coll_base_barrier_intra_recursivedoubling+0xba) [0x14c09377f94a]
+ 8  /orcd/software/core/001/spack/pkg/openmpi/4.1.4/zuyo6jx/lib/libmpi.so.40(MPI_Barrier+0xa8) [0x14c093730f08]
+ 9  /orcd/data/orcd/022/benchmarks/mpi-p2p/install/r8-4.1.4/libexec/osu-micro-benchmarks/mpi/pt2pt/osu_bw() [0x4027b7]
+10  /lib64/libc.so.6(__libc_start_main+0xe5) [0x14c09243a7e5]
+11  /orcd/data/orcd/022/benchmarks/mpi-p2p/install/r8-4.1.4/libexec/osu-micro-benchmarks/mpi/pt2pt/osu_bw() [0x40345e]
+=================================
+[node5600-c1:740812] *** Process received signal ***
+[node5600-c1:740812] Signal: Aborted (6)
+[node5600-c1:740812] Signal code:  (-6)
+[node5600-c1:740812] [ 0] /lib64/libpthread.so.0(+0x12d20)[0x14c092812d20]
+[node5600-c1:740812] [ 1] /lib64/libc.so.6(gsignal+0x10f)[0x14c09244e52f]
+[node5600-c1:740812] [ 2] /lib64/libc.so.6(abort+0x127)[0x14c092421e65]
+[node5600-c1:740812] [ 3] /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/libucs.so.0(+0x2ee97)[0x14c086a50e97]
+[node5600-c1:740812] [ 4] /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/libucs.so.0(+0x2ef69)[0x14c086a50f69]
+[node5600-c1:740812] [ 5] /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/ucx/libuct_ib.so.0(+0x5f690)[0x14c0867f5690]
+[node5600-c1:740812] [ 6] /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/libucs.so.0(+0x2401f)[0x14c086a4601f]
+[node5600-c1:740812] [ 7] /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/libucp.so.0(ucp_worker_progress+0x5a)[0x14c087129fba]
+[node5600-c1:740812] [ 8] /orcd/software/core/001/spack/pkg/openmpi/4.1.4/zuyo6jx/lib/openmpi/mca_pml_ucx.so(mca_pml_ucx_send+0x15f)[0x14c0875c6edf]
+[node5600-c1:740812] [ 9] /orcd/software/core/001/spack/pkg/openmpi/4.1.4/zuyo6jx/lib/libmpi.so.40(ompi_coll_base_barrier_intra_recursivedoubling+0xba)[0x14c09377f94a]
+[node5600-c1:740812] [10] /orcd/software/core/001/spack/pkg/openmpi/4.1.4/zuyo6jx/lib/libmpi.so.40(MPI_Barrier+0xa8)[0x14c093730f08]
+[node5600-c1:740812] [11] /orcd/data/orcd/022/benchmarks/mpi-p2p/install/r8-4.1.4/libexec/osu-micro-benchmarks/mpi/pt2pt/osu_bw[0x4027b7]
+[node5600-c1:740812] [12] /lib64/libc.so.6(__libc_start_main+0xe5)[0x14c09243a7e5]
+[node5600-c1:740812] [13] /orcd/data/orcd/022/benchmarks/mpi-p2p/install/r8-4.1.4/libexec/osu-micro-benchmarks/mpi/pt2pt/osu_bw[0x40345e]
+[node5600-c1:740812] *** End of error message ***
+[node5502-c1:3352931:0:3352931]       ud_ep.c:278  Fatal: UD endpoint 0x3a880010 to <no debug data>: unhandled timeout error
+==== backtrace (tid:3352931) ====
+ 0  /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/libucs.so.0(ucs_handle_error+0x294) [0x1546f03feb94]
+ 1  /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/libucs.so.0(ucs_fatal_error_message+0xb2) [0x1546f03fbe92]
+ 2  /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/libucs.so.0(+0x2ef69) [0x1546f03fbf69]
+ 3  /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/ucx/libuct_ib.so.0(+0x5f690) [0x1546f01a0690]
+ 4  /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/libucs.so.0(+0x2401f) [0x1546f03f101f]
+ 5  /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/libucp.so.0(ucp_worker_progress+0x5a) [0x1546f0ad4fba]
+ 6  /orcd/software/core/001/spack/pkg/openmpi/4.1.4/zuyo6jx/lib/openmpi/mca_pml_ucx.so(mca_pml_ucx_send+0x15f) [0x1546f0f71edf]
+ 7  /orcd/software/core/001/spack/pkg/openmpi/4.1.4/zuyo6jx/lib/libmpi.so.40(ompi_coll_base_barrier_intra_recursivedoubling+0xba) [0x1546fd17f94a]
+ 8  /orcd/software/core/001/spack/pkg/openmpi/4.1.4/zuyo6jx/lib/libmpi.so.40(MPI_Barrier+0xa8) [0x1546fd130f08]
+ 9  /orcd/data/orcd/022/benchmarks/mpi-p2p/install/r8-4.1.4/libexec/osu-micro-benchmarks/mpi/pt2pt/osu_bw() [0x4027b7]
+10  /lib64/libc.so.6(__libc_start_main+0xe5) [0x1546fbe3a7e5]
+11  /orcd/data/orcd/022/benchmarks/mpi-p2p/install/r8-4.1.4/libexec/osu-micro-benchmarks/mpi/pt2pt/osu_bw() [0x40345e]
+=================================
+[node5502-c1:3352931] *** Process received signal ***
+[node5502-c1:3352931] Signal: Aborted (6)
+[node5502-c1:3352931] Signal code:  (-6)
+[node5502-c1:3352931] [ 0] /lib64/libpthread.so.0(+0x12d20)[0x1546fc212d20]
+[node5502-c1:3352931] [ 1] /lib64/libc.so.6(gsignal+0x10f)[0x1546fbe4e52f]
+[node5502-c1:3352931] [ 2] /lib64/libc.so.6(abort+0x127)[0x1546fbe21e65]
+[node5502-c1:3352931] [ 3] /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/libucs.so.0(+0x2ee97)[0x1546f03fbe97]
+[node5502-c1:3352931] [ 4] /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/libucs.so.0(+0x2ef69)[0x1546f03fbf69]
+[node5502-c1:3352931] [ 5] /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/ucx/libuct_ib.so.0(+0x5f690)[0x1546f01a0690]
+[node5502-c1:3352931] [ 6] /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/libucs.so.0(+0x2401f)[0x1546f03f101f]
+[node5502-c1:3352931] [ 7] /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/libucp.so.0(ucp_worker_progress+0x5a)[0x1546f0ad4fba]
+[node5502-c1:3352931] [ 8] /orcd/software/core/001/spack/pkg/openmpi/4.1.4/zuyo6jx/lib/openmpi/mca_pml_ucx.so(mca_pml_ucx_send+0x15f)[0x1546f0f71edf]
+[node5502-c1:3352931] [ 9] /orcd/software/core/001/spack/pkg/openmpi/4.1.4/zuyo6jx/lib/libmpi.so.40(ompi_coll_base_barrier_intra_recursivedoubling+0xba)[0x1546fd17f94a]
+[node5502-c1:3352931] [10] /orcd/software/core/001/spack/pkg/openmpi/4.1.4/zuyo6jx/lib/libmpi.so.40(MPI_Barrier+0xa8)[0x1546fd130f08]
+[node5502-c1:3352931] [11] /orcd/data/orcd/022/benchmarks/mpi-p2p/install/r8-4.1.4/libexec/osu-micro-benchmarks/mpi/pt2pt/osu_bw[0x4027b7]
+[node5502-c1:3352931] [12] /lib64/libc.so.6(__libc_start_main+0xe5)[0x1546fbe3a7e5]
+[node5502-c1:3352931] [13] /orcd/data/orcd/022/benchmarks/mpi-p2p/install/r8-4.1.4/libexec/osu-micro-benchmarks/mpi/pt2pt/osu_bw[0x40345e]
+[node5502-c1:3352931] *** End of error message ***
+--------------------------------------------------------------------------
+Primary job  terminated normally, but 1 process returned
+a non-zero exit code. Per user-direction, the job has been aborted.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+mpirun noticed that process rank 0 with PID 0 on node node5502-c1 exited on signal 6 (Aborted).
+--------------------------------------------------------------------------
+----- RC osu_bw 134
+----- TEST osu_bibw
+
+# OSU MPI Bi-Directional Bandwidth Test v7.5
+# Datatype: MPI_CHAR.
+# Size      Bandwidth (MB/s)
+[node5502-c1:3353042:0:3353042]       ud_ep.c:278  Fatal: UD endpoint 0x3b816010 to <no debug data>: unhandled timeout error
+==== backtrace (tid:3353042) ====
+ 0  /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/libucs.so.0(ucs_handle_error+0x294) [0x14ebf5a1ab94]
+ 1  /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/libucs.so.0(ucs_fatal_error_message+0xb2) [0x14ebf5a17e92]
+ 2  /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/libucs.so.0(+0x2ef69) [0x14ebf5a17f69]
+ 3  /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/ucx/libuct_ib.so.0(+0x5f690) [0x14ebf57bc690]
+ 4  /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/libucs.so.0(+0x2401f) [0x14ebf5a0d01f]
+ 5  /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/libucp.so.0(ucp_worker_progress+0x5a) [0x14ebf60f0fba]
+ 6  /orcd/software/core/001/spack/pkg/openmpi/4.1.4/zuyo6jx/lib/openmpi/mca_pml_ucx.so(mca_pml_ucx_send+0x15f) [0x14ebf658dedf]
+ 7  /orcd/software/core/001/spack/pkg/openmpi/4.1.4/zuyo6jx/lib/libmpi.so.40(ompi_coll_base_barrier_intra_recursivedoubling+0xba) [0x14ec0257f94a]
+ 8  /orcd/software/core/001/spack/pkg/openmpi/4.1.4/zuyo6jx/lib/libmpi.so.40(MPI_Barrier+0xa8) [0x14ec02530f08]
+ 9  /orcd/data/orcd/022/benchmarks/mpi-p2p/install/r8-4.1.4/libexec/osu-micro-benchmarks/mpi/pt2pt/osu_bibw() [0x40278a]
+10  /lib64/libc.so.6(__libc_start_main+0xe5) [0x14ec0123a7e5]
+11  /orcd/data/orcd/022/benchmarks/mpi-p2p/install/r8-4.1.4/libexec/osu-micro-benchmarks/mpi/pt2pt/osu_bibw() [0x40346e]
+=================================
+[node5502-c1:3353042] *** Process received signal ***
+[node5502-c1:3353042] Signal: Aborted (6)
+[node5502-c1:3353042] Signal code:  (-6)
+[node5502-c1:3353042] [ 0] /lib64/libpthread.so.0(+0x12d20)[0x14ec01612d20]
+[node5502-c1:3353042] [ 1] /lib64/libc.so.6(gsignal+0x10f)[0x14ec0124e52f]
+[node5502-c1:3353042] [ 2] /lib64/libc.so.6(abort+0x127)[0x14ec01221e65]
+[node5502-c1:3353042] [ 3] /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/libucs.so.0(+0x2ee97)[0x14ebf5a17e97]
+[node5502-c1:3353042] [ 4] /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/libucs.so.0(+0x2ef69)[0x14ebf5a17f69]
+[node5502-c1:3353042] [ 5] /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/ucx/libuct_ib.so.0(+0x5f690)[0x14ebf57bc690]
+[node5502-c1:3353042] [ 6] /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/libucs.so.0(+0x2401f)[0x14ebf5a0d01f]
+[node5502-c1:3353042] [ 7] /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/libucp.so.0(ucp_worker_progress+0x5a)[0x14ebf60f0fba]
+[node5502-c1:3353042] [ 8] /orcd/software/core/001/spack/pkg/openmpi/4.1.4/zuyo6jx/lib/openmpi/mca_pml_ucx.so(mca_pml_ucx_send+0x15f)[0x14ebf658dedf]
+[node5502-c1:3353042] [ 9] /orcd/software/core/001/spack/pkg/openmpi/4.1.4/zuyo6jx/lib/libmpi.so.40(ompi_coll_base_barrier_intra_recursivedoubling+0xba)[0x14ec0257f94a]
+[node5502-c1:3353042] [10] /orcd/software/core/001/spack/pkg/openmpi/4.1.4/zuyo6jx/lib/libmpi.so.40(MPI_Barrier+0xa8)[0x14ec02530f08]
+[node5502-c1:3353042] [11] /orcd/data/orcd/022/benchmarks/mpi-p2p/install/r8-4.1.4/libexec/osu-micro-benchmarks/mpi/pt2pt/osu_bibw[0x40278a]
+[node5502-c1:3353042] [12] /lib64/libc.so.6(__libc_start_main+0xe5)[0x14ec0123a7e5]
+[node5502-c1:3353042] [13] /orcd/data/orcd/022/benchmarks/mpi-p2p/install/r8-4.1.4/libexec/osu-micro-benchmarks/mpi/pt2pt/osu_bibw[0x40346e]
+[node5502-c1:3353042] *** End of error message ***
+[node5600-c1:751744:0:751744]       ud_ep.c:278  Fatal: UD endpoint 0x3cfaa010 to <no debug data>: unhandled timeout error
+==== backtrace (tid: 751744) ====
+ 0  /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/libucs.so.0(ucs_handle_error+0x294) [0x14f5281cab94]
+ 1  /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/libucs.so.0(ucs_fatal_error_message+0xb2) [0x14f5281c7e92]
+ 2  /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/libucs.so.0(+0x2ef69) [0x14f5281c7f69]
+ 3  /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/ucx/libuct_ib.so.0(+0x5f690) [0x14f523dd3690]
+ 4  /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/libucs.so.0(+0x2401f) [0x14f5281bd01f]
+ 5  /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/libucp.so.0(ucp_worker_progress+0x5a) [0x14f5288a0fba]
+ 6  /orcd/software/core/001/spack/pkg/openmpi/4.1.4/zuyo6jx/lib/openmpi/mca_pml_ucx.so(mca_pml_ucx_send+0x15f) [0x14f528d3dedf]
+ 7  /orcd/software/core/001/spack/pkg/openmpi/4.1.4/zuyo6jx/lib/libmpi.so.40(ompi_coll_base_barrier_intra_recursivedoubling+0xba) [0x14f530d7f94a]
+ 8  /orcd/software/core/001/spack/pkg/openmpi/4.1.4/zuyo6jx/lib/libmpi.so.40(MPI_Barrier+0xa8) [0x14f530d30f08]
+ 9  /orcd/data/orcd/022/benchmarks/mpi-p2p/install/r8-4.1.4/libexec/osu-micro-benchmarks/mpi/pt2pt/osu_bibw() [0x40278a]
+10  /lib64/libc.so.6(__libc_start_main+0xe5) [0x14f52fa3a7e5]
+11  /orcd/data/orcd/022/benchmarks/mpi-p2p/install/r8-4.1.4/libexec/osu-micro-benchmarks/mpi/pt2pt/osu_bibw() [0x40346e]
+=================================
+[node5600-c1:751744] *** Process received signal ***
+[node5600-c1:751744] Signal: Aborted (6)
+[node5600-c1:751744] Signal code:  (-6)
+[node5600-c1:751744] [ 0] /lib64/libpthread.so.0(+0x12d20)[0x14f52fe12d20]
+[node5600-c1:751744] [ 1] /lib64/libc.so.6(gsignal+0x10f)[0x14f52fa4e52f]
+[node5600-c1:751744] [ 2] /lib64/libc.so.6(abort+0x127)[0x14f52fa21e65]
+[node5600-c1:751744] [ 3] /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/libucs.so.0(+0x2ee97)[0x14f5281c7e97]
+[node5600-c1:751744] [ 4] /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/libucs.so.0(+0x2ef69)[0x14f5281c7f69]
+[node5600-c1:751744] [ 5] /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/ucx/libuct_ib.so.0(+0x5f690)[0x14f523dd3690]
+[node5600-c1:751744] [ 6] /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/libucs.so.0(+0x2401f)[0x14f5281bd01f]
+[node5600-c1:751744] [ 7] /orcd/software/core/001/spack/pkg/ucx/1.16.0/pmf3myv/lib/libucp.so.0(ucp_worker_progress+0x5a)[0x14f5288a0fba]
+[node5600-c1:751744] [ 8] /orcd/software/core/001/spack/pkg/openmpi/4.1.4/zuyo6jx/lib/openmpi/mca_pml_ucx.so(mca_pml_ucx_send+0x15f)[0x14f528d3dedf]
+[node5600-c1:751744] [ 9] /orcd/software/core/001/spack/pkg/openmpi/4.1.4/zuyo6jx/lib/libmpi.so.40(ompi_coll_base_barrier_intra_recursivedoubling+0xba)[0x14f530d7f94a]
+[node5600-c1:751744] [10] /orcd/software/core/001/spack/pkg/openmpi/4.1.4/zuyo6jx/lib/libmpi.so.40(MPI_Barrier+0xa8)[0x14f530d30f08]
+[node5600-c1:751744] [11] /orcd/data/orcd/022/benchmarks/mpi-p2p/install/r8-4.1.4/libexec/osu-micro-benchmarks/mpi/pt2pt/osu_bibw[0x40278a]
+[node5600-c1:751744] [12] /lib64/libc.so.6(__libc_start_main+0xe5)[0x14f52fa3a7e5]
+[node5600-c1:751744] [13] /orcd/data/orcd/022/benchmarks/mpi-p2p/install/r8-4.1.4/libexec/osu-micro-benchmarks/mpi/pt2pt/osu_bibw[0x40346e]
+[node5600-c1:751744] *** End of error message ***
+--------------------------------------------------------------------------
+Primary job  terminated normally, but 1 process returned
+a non-zero exit code. Per user-direction, the job has been aborted.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+mpirun noticed that process rank 1 with PID 751744 on node node5600-c1 exited on signal 6 (Aborted).
+--------------------------------------------------------------------------
+----- RC osu_bibw 134
+===== STACK ompi414 modulepath=- build=r8-4.1.4 env=UCX_NET_DEVICES=mlx5_4:1
+mpirun: /orcd/software/core/001/spack/pkg/openmpi/4.1.4/zuyo6jx/bin/mpirun
+mpirun (Open MPI) 4.1.4
+preflight node5502-c1: OK
+preflight node5600-c1: OK
+----- TEST osu_latency
+
+# OSU MPI Latency Test v7.5
+# Datatype: MPI_CHAR.
+# Size       Avg Latency(us)
+1                       2.03
+2                       2.03
+4                       2.03
+8                       2.02
+16                      2.02
+32                      2.09
+64                      2.22
+128                     2.26
+256                     2.59
+512                     2.57
+1024                    2.76
+2048                    3.40
+4096                    4.00
+8192                    4.65
+16384                   6.23
+32768                   5.80
+65536                   7.58
+131072                 10.93
+262144                 13.37
+524288                 18.50
+1048576                29.21
+2097152                50.56
+4194304                92.90
+----- RC osu_latency 0
+----- TEST osu_bw
+
+# OSU MPI Bandwidth Test v7.5
+# Datatype: MPI_CHAR.
+# Size      Bandwidth (MB/s)
+1                       5.41
+2                      10.98
+4                      21.49
+8                      42.63
+16                     84.04
+32                    168.99
+64                    303.56
+128                   597.16
+256                  1110.21
+512                  2072.56
+1024                 3917.22
+2048                 8189.11
+4096                 9339.90
+8192                15344.56
+16384               18636.98
+32768               39167.40
+65536               43640.87
+131072              46617.78
+262144              48072.96
+524288              48788.45
+1048576             49172.36
+2097152             49362.67
+4194304             49462.51
+8388608             49511.16
+16777216            49535.25
+----- RC osu_bw 0
+----- TEST osu_bibw
+
+# OSU MPI Bi-Directional Bandwidth Test v7.5
+# Datatype: MPI_CHAR.
+# Size      Bandwidth (MB/s)
+1                       7.68
+2                      15.35
+4                      28.99
+8                      59.91
+16                    123.47
+32                    232.19
+64                    401.41
+128                   770.98
+256                   941.39
+512                  1451.13
+1024                 3342.17
+2048                 9535.94
+4096                13553.99
+8192                23805.18
+16384               23859.43
+32768               61846.75
+65536               74741.13
+131072              84295.48
+262144              92216.80
+524288              95871.27
+1048576             92573.83
+2097152             87694.84
+4194304             89300.29
+8388608             87136.58
+16777216            85409.95
+----- RC osu_bibw 0
+# OSU MPI p2p on B200: openmpi/4.1.4 with UCX_NET_DEVICES=mlx5_4:1
+
+- Generated: 2026-11-18 12:48:49 by `analyze-osu-ompi508.py` (job `job-osu-ucxdev.sh`)
+- Job 29555458, run 2026-11-18 12:46:28 EST, partition `mit_testing`, no QoS; nodes picked by Slurm: node5502-c1 (other jobs on node: 9), node5600-c1 (other jobs on node: 6)
+- 1 rank (1 core) per node, `mpirun -np 2 --map-by ppr:1:node`, host memory; settings per row (default = no UCX/MCA tuning)
+- OSU Micro-Benchmarks 7.5-1 built against each module (`../mpi-p2p/install/r8-4.1.4`)
+- Max bandwidth: one MPI pair uses one NDR rail, 400 Gb/s = **50 GB/s per direction** (100 GB/s bidirectional). "Close to max" = at least 90% of that.
+
+## Verdict
+
+- default `openmpi/4.1.4` module (`-`), default settings: **Does not work.** No test completed.
+- default `openmpi/4.1.4` module (`-`), with `UCX_NET_DEVICES=mlx5_4:1`: **Works, close to max bandwidth**: osu_bw peak 49.5 GB/s = 99% of 50 GB/s.
+
+## Results
+
+| Module | Settings | Open MPI | osu_latency 8 B (µs) | osu_bw peak (GB/s) | % of 50 GB/s | osu_bibw peak (GB/s) | % of 100 GB/s | All tests OK |
+|---|---|---|---:|---:|---:|---:|---:|---|
+| `-` | default | 4.1.4 | — | — | — | — | — | no |
+| `-` | UCX_NET_DEVICES=mlx5_4:1 | 4.1.4 | 2.02 | 49.5 | 99% | 95.9 | 96% | yes |
+
+OSU reports bandwidth in MB/s (10^6 B/s); shown here as GB/s.
+
+## Failures and preflight
+
+- `ompi414` (default) preflight node5502-c1: libraries OK
+- `ompi414` (default) preflight node5600-c1: libraries OK
+- `ompi414` (default) osu_latency: [node5502-c1:3352821:0:3352821]       ud_ep.c:278  Fatal: UD endpoint 0x150ec010 to <no debug data>: unhandled timeout error
+- `ompi414` (default) osu_bw: [node5600-c1:740812:0:740812]       ud_ep.c:278  Fatal: UD endpoint 0x31309010 to <no debug data>: unhandled timeout error
+- `ompi414` (default) osu_bibw: [node5502-c1:3353042:0:3353042]       ud_ep.c:278  Fatal: UD endpoint 0x3b816010 to <no debug data>: unhandled timeout error
+- `ompi414` (UCX_NET_DEVICES=mlx5_4:1) preflight node5502-c1: libraries OK
+- `ompi414` (UCX_NET_DEVICES=mlx5_4:1) preflight node5600-c1: libraries OK
+
+## Context
+
+With default settings, UCX on B200 also uses the node-local HCAs mlx5_0-3
+(100 Gb/s, own subnet manager, same `fe80::` subnet prefix as the NDR fabric),
+which cannot reach other nodes, and MPI aborts with `UD endpoint ... unhandled
+timeout error` (see `../ompi-5.0.8/report.md`). This test restricts UCX to the
+NDR HCA `mlx5_4` with `UCX_NET_DEVICES=mlx5_4:1` in the job script, using the
+same `openmpi/4.1.4` module and OSU build; the default row is the control on
+the same node pair.
+
+## Bandwidth by message size (GB/s)
+
+| Size (B) | ompi414/default bw | ompi414/default bibw | ompi414/UCX_NET_DEVICES=mlx5_4:1 bw | ompi414/UCX_NET_DEVICES=mlx5_4:1 bibw |
+|---:|---:|---:|---:|---:|
+| 65536 | — | — | 43.6 | 74.7 |
+| 131072 | — | — | 46.6 | 84.3 |
+| 262144 | — | — | 48.1 | 92.2 |
+| 524288 | — | — | 48.8 | 95.9 |
+| 1048576 | — | — | 49.2 | 92.6 |
+| 2097152 | — | — | 49.4 | 87.7 |
+| 4194304 | — | — | 49.5 | 89.3 |
+| 8388608 | — | — | 49.5 | 87.1 |
+| 16777216 | — | — | 49.5 | 85.4 |
+
+Raw output: `osu-ucxdev-29555458.out`
+
+done: 2026-11-18 12:48:49 EST

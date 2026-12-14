@@ -1,0 +1,136 @@
+Plan: test ROCm 10.1.0 + hipBLASLt 1.4.1 + RCCL 2.30.7 against the current results
+==================================================================================
+
+Status: started 2026-10-27 (install done 15:08 UTC; tests run by rocm-10.1/run_rocm10.1_all.sh).
+
+Caveat: ROCm 10.1.0 (shipped 2026-10-05), hipBLASLt 1.4.1 and RCCL 2.30.7
+came out after Claude's knowledge cutoff, so the version numbers and changes
+are not confirmed. Step 0 checks them against AMD's release notes before
+anything is installed.
+
+One comparison only: new (ROCm 10.1 + hipBLASLt 1.4.1 + RCCL 2.30.7) vs the
+current ROCm 7.14 results. Only the tests the update affects are rerun.
+
+0. Checks before installing (read-only)
+---------------------------------------
+- Read /etc/motd.d, check the quota in ~/orcd/.quota (a full ROCm install
+  takes roughly 25-40 GB), and check free space on node6100 and node6101.
+- Confirm from the release notes:
+  - that gfx950 (MI355X) is supported;
+  - which amdgpu kernel driver it needs. This is the main risk: there is no
+    sudo, so if 10.1 needs a newer driver than the nodes have, stop and ask
+    the admins;
+  - whether hipBLASLt 1.4.1 and RCCL 2.30.7 come bundled or need separate
+    builds.
+- Record the hipBLASLt and RCCL versions bundled with the current ROCm 7.14
+  (from the library file names and version headers in
+  amd-software/rocm-7.14.0), so the comparison file shows what changed.
+- Baseline is ROCm 7.14 only. Check the run logs of
+  results/node6100/rocm7.14/rvs_tflops.csv; if they were not produced by
+  ROCm 7.14, rerun RVS on ROCm 7.14 (results in
+  results/node6100/rocm7.14-rerun/, current files untouched) and use that
+  as the baseline.
+
+1. Install side by side (current installs untouched)
+----------------------------------------------------
+Component                  Current (left as is)        New
+-------------------------  --------------------------  ------------------------------------------
+ROCm                       amd-software/rocm-7.14.0    amd-software/rocm-10.1.0
+hipBLASLt / RCCL           bundled with 7.14           1.4.1 / 2.30.7: bundled, or built under
+                                                       amd-software/rocm-10.1.0-extras/
+UCX 1.18 + Open MPI 5.0.8  current build               rebuilt against 10.1 in
+                                                       amd-software/ompi-5.0.8-rocm10.1
+                                                       (UCX's ROCm transport links to the ROCm
+                                                       runtime)
+RCCL network plugin        current                     rebuilt or checked against RCCL 2.30.7
+(Pollara/ionic)                                        (needed for the 2-node RCCL tests)
+rocHPL                     rochpl/ current build       rochpl/build-rocm10.1/
+rccl-tests, RVS            current                     rebuilt or taken from 10.1
+
+Every build is selected by a ROCM_ROOT variable. New scripts are copies with
+a -rocm10.1 suffix, so the existing scripts stay as they are.
+
+2. Which current results are affected (estimate)
+------------------------------------------------
+Result (MI355X)                     Where                         Uses                          Affected?  Expected change
+----------------------------------  ----------------------------  ----------------------------  ---------  -------------------------------
+RVS GEMM stress, BF16/FP8/FP32      mi355x-vs-b200.md 1, 1.1      RVS gst -> hipBLASLt          Yes        small, about +-5%
+(vs gpu-fryer)
+RVS GEMM throughput, FP4/FP6/FP8/   mi355x-vs-b200.md 3, 3.1      RVS gst -> hipBLASLt          Yes        FP4/FP6/FP8 (MX formats, with
+BF16/FP16/FP32/FP64 (vs cuBLASLt)                                                                          the correctness fixes): could
+                                                                                                           move +-10% or more;
+                                                                                                           others about +-5%
+rocHPL FP64, 1-8 GPUs and 2 nodes   mi355x-vs-b200.md 2,          rocBLAS DGEMM + HIP +         Yes        small, about +-3% (FP64 is
+                                    rochpl-vs-rvs.md              Open MPI/UCX                  (10.1)     not an MX format)
+RCCL bandwidth, 1 and 2 nodes       mi355x-vs-b200.md 4,          RCCL                          Yes        large messages about +-5%;
+                                    mi355x-vs-b200-interconnect                                            alltoall/all_reduce may move more
+RCCL latency, 1 node                latency-1node-mi355x-vs-      RCCL                          Yes        small messages +-10-20% (new
+                                    b200.md, 4                                                             algorithm/protocol tuning)
+RCCL latency, 2 nodes               mi355x-vs-b200.md 4           RCCL + network plugin         Yes        same; plugin must work with
+                                                                                                           RCCL 2.30.7
+Network alone (ib_write_bw,         node6100/ib_bw.md, ib_lat.md  perftest + rdma-core,         No         none
+ib_lat)                                                           host memory, no ROCm
+Training, Primus / Megatron-LM      mi355x-vs-b200.md 5           container with its own ROCm   No         none, unless AMD releases a
+                                                                                                           Primus image on 10.1
+Inference, Kimi-K3 (ATOM, vLLM      mi355x-vs-b200.md 6,          containers with their own     No         none, unless AMD releases
+recipes 1 and 2, 128K, MTP)         mi355x-vs-b200-kimi-k3.md,    ROCm                                     images on 10.1
+                                    kimi-*.md
+
+3. Tests to rerun (same settings as the current runs)
+-----------------------------------------------------
+All on ROCm 10.1 + hipBLASLt 1.4.1 + RCCL 2.30.7. Results go to a new folder,
+results/rocm-10.1/node6100/, next to rocm7.14/.
+1. RVS GEMM, all precisions, all 8 GPUs at once: FP4, FP6, FP8, BF16, FP16,
+   FP32/TF32, FP64 (covers 1 and 3). Same confs and GPU counts as now.
+2. hipBLASLt MX GEMM check: MXFP8 and MXFP4 with result checking turned on
+   (hipblaslt-bench -v), to confirm the MX correctness fixes (pass/fail and
+   maximum error).
+3. rocHPL FP64: 1-8 GPUs on one node, then 16 GPUs on two nodes. Same N, NB
+   and grids as now. Each run must pass the residual check. Run only on
+   ROCm 10.1 + hipBLASLt 1.4.1 + RCCL 2.30.7 (rochpl/build-rocm10.1/),
+   results in results/rocm-10.1/node6100/rochpl.csv. No rerun on 7.14: the
+   baseline is the existing ROCm 7.14 result,
+   results/node6100/rocm7.14/rochpl.csv (run rochpl_20261020_204342,
+   reported in results/rochpl-vs-rvs.md).
+4. RCCL bandwidth (rccl-tests): all_reduce, all_gather, reduce_scatter,
+   alltoall, broadcast, sendrecv. 8 GPUs on one node, then 16 GPUs on two
+   nodes.
+5. RCCL latency: one node (same as run_rccl_lat_1node.sh) and two nodes
+   (1 GPU per node and 8 GPUs per node), same message sizes and protocols.
+
+Not rerun (not affected): network-only tests, Primus training, Kimi-K3
+inference. The comparison file lists them as "not affected".
+
+4. How the jobs run
+-------------------
+- Everything runs over ssh to the AMD nodes in the background. Each node
+  takes one GPU job at a time (/dev/shm/shaohao-gpu.lock), the two nodes work
+  in parallel, and two-node jobs run one at a time.
+- A final job runs the analysis automatically when the tests finish, then
+  syncs and pushes from the login node.
+
+5. New comparison file (existing md files untouched)
+----------------------------------------------------
+amd-ubuntu/results/rocm-10.1/rocm10.1-vs-rocm7.14.md will contain:
+- a version table (ROCm, hipBLASLt, RCCL, driver): current 7.14 with its
+  bundled hipBLASLt and RCCL, vs 10.1 + hipBLASLt 1.4.1 + RCCL 2.30.7;
+- one table per affected test with columns:
+  test | current (ROCm 7.14) | new (ROCm 10.1 + hipBLASLt 1.4.1 + RCCL 2.30.7) | change (%);
+- MX GEMM correctness: pass/fail and maximum error on each version;
+- a list of the results not affected (network alone, training, inference)
+  and why;
+- a short summary of what got faster, what got slower and what was fixed,
+  next to the estimates in section 2.
+
+Not changed: mi355x-vs-b200.md, rochpl-vs-rvs.md, mi355x-vs-b200-interconnect.md,
+latency-1node-mi355x-vs-b200.md, or any other current md file.
+
+Risks
+-----
+- Kernel driver too old for 10.1: this blocks the whole plan and needs the
+  admins.
+- Disk quota: a full ROCm install takes roughly 25-40 GB.
+- The Pollara/ionic network plugin may not work with RCCL 2.30.7: the 2-node
+  RCCL tests would then be skipped or run without the plugin, and the file
+  will say so.
+- The RVS baseline may need a rerun on ROCm 7.14 (see step 0).

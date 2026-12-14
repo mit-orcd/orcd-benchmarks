@@ -1,0 +1,80 @@
+Plan: test ROCm 10.2.0 on MI355X (node6100, node6101) with the same tests as ROCm 10.1
+=====================================================================================
+
+Started 2026-11-29. Same tests, settings and comparisons (ROCm 7.14 and B200) as the ROCm 10.1 run
+(../rocm-10.1/plan-new-version.txt and the scripts in ../rocm-10.1/). Library versions bundled with
+10.2 are read from the install (versions.env).
+
+Install (no root, next to the other stacks), amd-software/setup/install-rocm-10.2.sh:
+  amd-software/rocm-10.2.0             TheRock tarball therock-dist-linux-gfx950-dcgpu-10.2.0
+  amd-software/rvs-10.2.0              RVS at commit c82e4aeb (same as 7.14 and 10.1)
+  src/rccl-tests/build-rocm10.2, build-mpi-rocm10.2
+  amd-software/hipblaslt-bench-10.2.0  from the 10.2 gfx950 test tarball (MX GEMM check)
+  amd-software/ompi-5.0.8-rocm10.2, rochpl/build-rocm10.2 (rochpl/setup/build-rochpl-rocm10.2.sh)
+
+Tests (scripts in this directory, copies of ../rocm-10.1/ with the version switched):
+  node6101, run_node6101_extras.sh: install, then RVS N = 1 and 8, RCCL 1-node bandwidth and latency
+  node6100, run_all_node6100.sh:
+    1. run_rocm10.2_all.sh: MX GEMM check (7.14 and 10.2), RVS sweep N = 1-8 x 9 precisions,
+       RCCL 1-node bandwidth and latency, rocHPL 1-8 GPUs and 16 GPUs (2 nodes),
+       RCCL 2-node bandwidth and latency
+    2. fp4_multiproc_rocm10.2.sh: FP4 with one RVS process per GPU
+    3. run_2node_fix_rocm10.2.sh: 2-node all_reduce check runs (data check on) for 10 RCCL settings,
+       setting choice, 2-node latency again, bandwidth extras
+    4. run_rccl_why_1node.sh, run_rccl_why_2node.sh: 7.14 and 10.2 at the same settings, with
+       RCCL debug logs
+    5. md files: compare_rocm10.2.py, make_rocm10.2_vs_b200.py, B200 HPL section
+  Login node, pipeline_login.sh: launches both, waits, then headless Claude writes
+    A. results/rocm-10.2/*.md: the same content and layout as results/rocm-10.1/*.md, 10.2 data only,
+       no mention of 10.1;
+    B. results/rocm-10.2/rocm10.2-vs-rocm10.1-{summary,compute,interconnect}.md: only the differences.
+  Not pushed automatically.
+
+Jobs: one GPU job per node at a time (/dev/shm/shaohao-gpu.lock); 2-node stages hold both locks.
+A failed stage is logged and skipped; install and Claude steps are retried once.
+
+Results: results/rocm-10.2/ (md files) and results/rocm-10.2/node610[01]/ (data).
+Logs: logs/node610[01]/rocm10.2/ (driver/CHAIN.txt, driver/EXTRA.txt), logs/rocm10.2-pipeline/state.
+
+Not rerun (not affected by the host ROCm): network-only tests, Primus training, Kimi-K3 inference
+(containers bring their own ROCm).
+
+Known issue at start: ssh to node6100 was refused (publickey) on 2026-11-29; the pipeline retries
+every 30 min for up to 48 h before it starts the node6100 chain.
+
+Change 2026-11-30 (user request): all 1-node tests run on node6101; no jobs on node6100 until the user
+asks. The 1-node tests for 10.1 ran on node6100, so the comparisons for those cross nodes unless 10.1 also
+has node6101 data (RVS N = 1 and 8, RCCL 1-node).
+  now:   run_node6101_extras.sh -> run_1node_node6101.sh (MX, RVS sweep, RCCL 1-node, rocHPL 1-8 GPUs,
+         FP4 multi-process, 1-node why runs, md files) -> pipeline_login.sh (MODE=1node) Claude steps;
+         2-node sections say "pending".
+  later: ./launch.sh node6101 rocm-10.2/pipeline_2node.sh  -> run_all_node6100.sh on node6100 (rocHPL 16
+         GPUs, RCCL 2-node bw + latency, 2-node fix runs, 2-node why runs, md files), then Claude again.
+
+Change 2026-11-30 12:40 ET (user request): node6100 is in Slurm as node6100-c1 (partition mit_testing).
+All 1-node tests also run on node6100 as a Slurm job; still no 2-node tests until the user asks.
+  slurm_1node_node6100.sbatch -> run_1node_node6100.sh (preflight, MX, RVS sweep, RCCL 1-node bw + latency,
+    rocHPL 1-8, FP4 multi-process, 1-node why runs, md files with NODE1=node6100, node comparison).
+    Jobs 31091843 and 31091844 (retry, afternotok). The node was DOWN at submit; the jobs pend until it is up.
+  pipeline_6100.sh (on node6101): waits for node6100 DONE_1node and for the node6101 pipeline, rebuilds the
+    md files with node6100 as the main 1-node node, Claude steps A and B again.
+  New: compare_nodes_rocm10.2.py -> results/rocm-10.2/node6100-vs-node6101-rocm10.2.md (noise = 7.14 node
+    difference + 2%; latency: run-to-run range).
+  common/env.sh: HOSTNAME_S strips "-c1" (paths, labels); INBAND_HOST = real host name + .inband (MPI hosts).
+  NODE1 env (compare_rocm10.2.py, make_rocm10.2_vs_b200.py, fill_hpl_b200.sh) picks the main 1-node node.
+Cancelled 2026-11-30 16:30 ET (user request): Slurm jobs 31091843/31091844 and pipeline_6100.sh. Scripts kept.
+
+Recheck 2026-12-01 (user request), all on node6101, scripts in rocm-10.2/recheck/:
+  pipeline_recheck.sh -> run_recheck.sh (Phase 0 snapshot; Phase 1 same-day runs 10.1, 10.2, 10.1, 10.2 + 7.14 once:
+    RCCL 1-node latency, RCCL bw gather/broadcast N = 5,7,8, RVS FP32 N = 1-8 + FP16 N = 8, MX, rocHPL 4/6/8;
+    Phase 2 RCCL debug runs and hipBLASLt FP32 log/trace/bench) -> analyze_recheck.py (results/rocm-10.2/recheck/)
+    -> headless Claude updates the md files (confirmed / noise / error, causes, simplify) -> DONE_recheck.
+  job-push-recheck.sh (Slurm, mit_quicktest, hourly) pushes after DONE_recheck.
+  Output only under logs/node6101/recheck/run_TS (RECHECK_OUT in common/env.sh); state: logs/node6101/recheck/state.
+2026-12-01 11:30 ET: node6100-c1 jobs 31198849/31198850 failed preflight twice: the Slurm node runs Rocky Linux 8.10 (glibc 2.28) in a container on node6100 (interface mv0, IP 10.1.61.64); our Ubuntu 24.04 builds need glibc 2.38 and eno17695np0. Stopped (retry-once rule); options sent to the user.
+
+Rocky 8 tests 2026-12-01 (user request): ROCm 10.2 on node6100-c1 (Rocky 8.10 container) with own builds.
+  Scripts rocky8-rocm10.2/ (build_rocky8.sh, run_1node_rocky8.sh, pipeline_rocky8.sh, job-push-rocky8.sh),
+  builds amd-software/rocky8 + rccl-tests build-*-rocky8 + rochpl/build-rocm10.2-rocky8 (Ubuntu builds untouched),
+  results results/rocky8-rocm10.2/ (rocky8-rocm10.2.md, rocky8-vs-ubuntu.md, node6100/), logs logs/node6100/rocky8-rocm10.2/.
+  Env: amd-software/env.sh selects the rocky8 builds and NET_IF=mv0 only on Rocky with ROCM_STACK=10.2.
