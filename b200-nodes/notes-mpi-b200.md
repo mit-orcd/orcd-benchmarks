@@ -42,9 +42,12 @@ Sources: [NVIDIA Fabric Manager User Guide](https://docs.nvidia.com/datacenter/t
 
 **Why H200 nodes are not affected** (H200 `node4300` compared with B200 `node5600-c1`):
 
+**H200 nodes have no node-local HCAs.** All of their HCAs are on the cluster fabric.
+
 | | H200 | B200 |
 |---|---|---|
 | HCAs | 9 HDR 200 Gb/s (`mlx5_0–8`) | 8 NDR 400 Gb/s + 4 node-local 100 Gb/s (`mlx5_0–3`) |
+| Node-local HCAs | **none** | 4 (`mlx5_0–3`) |
 | Subnet manager | all on the cluster SM (LID 0x719) | NDR on 0x719, `mlx5_0–3` on a node-local SM (LID 0x1) |
 | All active HCAs reach other nodes | yes | no |
 
