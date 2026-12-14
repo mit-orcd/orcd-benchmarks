@@ -33,4 +33,17 @@ Sources: [NVIDIA Fabric Manager User Guide](https://docs.nvidia.com/datacenter/t
 - Spack `openmpi/5.0.8` also fails in `MPI_Init` with a PMIx error; `PMIX_MCA_gds=hash` works around it.
 - The core `openmpi/5.0.8` cannot start because `libhcoll` is not installed on the B200 nodes.
 
-Details and test results: `out-osu-ib/admin-subnet-prefix-fix.md`, `out-osu-ib/ompi-5.0.8/report.md`, `out-osu-ib/ucx-net-devices/report.md`, `out-osu-ib/nvhpc-26.1/report.md`, `out-osu-ib/nvhpc-26.1/devices.md`.
+**NCCL (PyTorch) is not affected.** NCCL does not use UCX. It chooses HCAs from its own topology search, which ranks them by PCIe distance to each GPU and by link speed, so it selects the 8 NDR HCAs and not `mlx5_0–3`. Tested: 2-node NCCL tests, and Megatron at 962 TFLOP/s/GPU.
+
+**Error logs (job output with the failures):**
+- UD timeout (`ud_ep.c ... Fatal: UD endpoint ... unhandled timeout error`):
+  - `openmpi/4.1.4`, default settings: [osu-ib-node5502-c1-node5602-c1-27795484.out](out-osu-ib/osu-ib-node5502-c1-node5602-c1-27795484.out). The other sweep pairs show the same error: `out-osu-ib/osu-ib-*-27795485_*.out`.
+  - `openmpi/4.1.4`, default settings, compared with `UCX_NET_DEVICES=mlx5_4:1`, which works: [osu-ucxdev-29555458.out](out-osu-ib/ucx-net-devices/osu-ucxdev-29555458.out).
+  - `nvhpc/26.1` MPI with host buffers, default settings (`UCX_PROTO_INFO=y` shows the selected HCAs): [devs-29559737.out](out-osu-ib/nvhpc-26.1/devs-29559737.out).
+  - Spack `openmpi/5.0.8` with `PMIX_MCA_gds=hash`: [osu-ompi508-29554453.out](out-osu-ib/ompi-5.0.8/osu-ompi508-29554453.out).
+- PMIx `gds` error, Spack `openmpi/5.0.8`: [osu-ompi508-29553918.out](out-osu-ib/ompi-5.0.8/osu-ompi508-29553918.out) and [osu-ompi508-29554453.out](out-osu-ib/ompi-5.0.8/osu-ompi508-29554453.out).
+- Missing `libhcoll`, core `openmpi/5.0.8`: [osu-ompi508-29554453.out](out-osu-ib/ompi-5.0.8/osu-ompi508-29554453.out).
+
+Details and test results: [admin-subnet-prefix-fix.md](out-osu-ib/admin-subnet-prefix-fix.md), [ompi-5.0.8/report.md](out-osu-ib/ompi-5.0.8/report.md), [ucx-net-devices/report.md](out-osu-ib/ucx-net-devices/report.md), [nvhpc-26.1/report.md](out-osu-ib/nvhpc-26.1/report.md), [nvhpc-26.1/devices.md](out-osu-ib/nvhpc-26.1/devices.md).
+
+Example job script with the workaround: [mpi-b200/job-cuda-mpi-b200.sh](mpi-b200/job-cuda-mpi-b200.sh).
