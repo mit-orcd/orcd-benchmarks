@@ -21,3 +21,10 @@ Items found during the Rocky 8 ROCm 10.2 tests, 2026-12-01 to 2026-12-14. Times 
 | 8 | `/orcd/data/orcd/022` not mounted on 2026-12-03 15:26 EST (automount failed). Mounted since | node6100-c1, node6101-c1 | all software and results are on this file system | none kept | check the automount if it happens again | a waiter job checked the mount every 30 min (`rocky8-rocm10.2/wait_mount_submit.sh`) |
 | 9 | ssh between containers fails ("Host key verification failed") | all tested | `mpirun` uses ssh by default to start remote ranks | none kept | optional: enable ssh host keys, or keep srun as the supported launch | MPI ranks started through Slurm (mpirun with srun) |
 | 10 | node6100-c1 drained on 2026-12-11 20:11 EST after a GPU memory fault (see item 2). Resumed by 2026-12-14 | node6100-c1 | the node is unusable while drained | none kept (Slurm reason "Kill task failed"); fault before the drain: [all_reduce 12-11](error-logs/2_fault_all_reduce_20261211.txt) | see item 2 | none |
+
+## Note: why raw RDMA tests pass but RCCL and MPI fail (item 1)
+
+- perftest (`ib_write_bw`, `ib_read_bw`, `ib_write_lat`, `ib_send_lat`) passed between node6100-c1 and node6101-c1 on all 8 Pollara NICs (363-392 Gb/s per NIC, about 5.2 us write latency; [`netcheck/netcheck.csv`](netcheck/netcheck.csv)). It uses only standard verbs (create QP, register memory, RDMA write/read/send), which the upstream rdma-core 66.0 provider supports.
+- RCCL's default transport, IB-CAST, also calls the AMD-only extension `ionic_dv_qp_set_gda` (the GPU posts network operations itself). Only AMD `libionic` has it, so IB-CAST fails. With `NCCL_NET=IB`, RCCL uses the same standard verbs as perftest and works.
+- UCX `rc_verbs` (MPI) needs a shared receive queue (`ibv_create_srq`), which the upstream provider does not support; perftest does not use one by default.
+- The remaining RCCL all_gather / broadcast failures are GPU memory access faults on node6100-c1 (item 2), not network errors.
