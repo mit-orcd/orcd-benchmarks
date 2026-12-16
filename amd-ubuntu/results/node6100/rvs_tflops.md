@@ -152,13 +152,14 @@ Only BF16 and FP8 above are like-for-like B200 reference measurements.
 
 ## Why fp4 / fp6 / bf6 land so far below peak
 
-**Short version.** Not memory bandwidth — these GEMMs use only 1-8% of HBM. Three causes, in increasing severity:
+**Short version.** The cause is the hipBLASLt kernels that `gst` calls, not the hardware, not MX block scaling and not memory bandwidth. This section was rewritten in December 2026 after AMD (AI field application engineering) analyzed these results; the AMD measurements below are theirs, not ours.
 
-1. **MX block scaling** (fp4, fp6, bf6 only) — an E8M0 scale per 32-element block is real work the theoretical peak ignores. Costs roughly the fp4 40% vs fp8 71% gap.
-2. **FP6 is not byte-aligned** (4 values per 3 bytes) — cross-byte unpacking, and likely no native full-rate MFMA path. This is why **fp6 is absolutely slower than fp8 (0.35x) despite twice the nominal peak**.
-3. **Kernel maturity** — but only partly: native gfx950 codegen improved fp4 by **26%** while fp6 did not move **at all** (0.97x). So fp4 is under-tuned; fp6 hits a structural floor that better codegen does not touch.
-
-The rest of this section is the evidence for each.
+| possible cause | verdict | evidence |
+|---|---|---|
+| memory bandwidth | no | these GEMMs need 1-8% of HBM bandwidth (table below) |
+| MX block scaling (one E8M0 scale per 32 values) | no | the scaled MFMA instruction `v_mfma_scale_f32_*_f8f6f4` runs on the same matrix-core datapath as the unscaled one, so scaling costs zero matrix-core cycles (AMD) |
+| fp6 hardware rate | no | MI355X runs fp6 at 91% of its fp4 rate; AMD measured the matrix cores directly at 8,389 TFLOPS for fp6 |
+| hipBLASLt kernels for fp4 / fp6 | **yes** | hipBLASLt reaches about 1,250 TFLOPS for fp6, about 15% of the 8,389 TFLOPS hardware rate. Hardware counters show the fp4 and fp6 kernels use the same number of matrix-core cycles, so the extra fp6 time is spent outside the matrix math (AMD) |
 
 ### It is not memory bandwidth
 
@@ -172,45 +173,29 @@ For the `gst` shape (8192x8192x16384, ~2.20 TFLOP per GEMM), required HBM bandwi
 | bf16 | 671 MB | 497 GB/s | 6.2% |
 | fp64 | 2282 MB | 80 GB/s | 1.0% |
 
-Every precision uses **1-8% of HBM bandwidth**. These GEMMs have arithmetic intensity in the thousands of FLOP/byte — they are firmly compute-bound. Memory bandwidth is conclusively not the limiter, so the answer lies in the kernels.
+All precisions are compute-bound.
 
-### Cause 1 — MX block scaling costs throughput (fp4, fp6, bf6)
+### Block scaling cannot be turned off, and costs nothing
 
-Exactly the three low outliers carry `scale_a: block, scale_b: block` in their generated conf; fp8/bf8/fp16/bf16 do not. MX formats attach an E8M0 scale per 32-element block, and applying those scales is real work that the theoretical peak number does not account for. fp4 at **39.8%** vs fp8 at **71.3%** is roughly the size of that tax.
+A direct `hipblasLtMatmulAlgoGetHeuristic` query returns 0 kernels for fp4, fp6_e2m3 and fp6_e3m2 with scaling off, and 26 each with scaling on (AMD). This is intentional: FP4 (E2M1) without a block scale covers only ±6 and is not usable. So a "scaling off" comparison cannot be run, and none is needed, because the scaled instruction uses the same datapath as the unscaled one.
 
-### Cause 2 — FP6 is not byte-aligned, and pays much more (fp6, bf6 only)
+### The fp6 gap is in the library and does not change with ROCm version
 
-Block scaling alone cannot explain fp6, because fp4 and fp6 share the same mechanism *and the same 10,000 TFLOPS nominal peak*, yet differ 3.2x. The absolute cross-precision ratios are the tell:
+On this node (ROCm 7.2.4, N=1), fp4 is 3,187 TFLOPS and fp6 1,282 TFLOPS: fp4 is 2.49x fp6, although the hardware runs fp6 at 91% of the fp4 rate. Our runs on other ROCm versions agree with AMD's statement that the fp6 rate is the same from ROCm 7.2.1 to 10.2.0:
 
-| Comparison | Measured | Nominal peak ratio |
-|---|---:|---:|
-| fp4 / fp8 | 1.12x | 2.00x |
-| **fp6 / fp8** | **0.35x** | 2.00x |
-| **fp4 / fp6** | **3.21x** | 1.00x |
+| ROCm (node) | fp4 TFLOPS per GPU | fp6 TFLOPS per GPU | fp4 / fp6 | source |
+|---|---:|---:|---:|---|
+| 7.2.4 (node6100) | 3,187 | 1,282 | 2.49x | this file |
+| 7.14 (node6100) | 4,079 | 1,241 | 3.29x | [`rocm7.14/rvs_tflops.md`](rocm7.14/rvs_tflops.md) |
+| 10.2.0 (node6101) | 3,955 | 1,242 | 3.19x | [`../rocm-10.2/node6101/rvs_tflops.md`](../rocm-10.2/node6101/rvs_tflops.md) |
 
-**fp6 is slower in absolute terms than fp8** — 1238 vs 3564 TFLOPS — despite nominally having twice the peak. A format cannot be 2x faster on paper and 3x slower in practice unless it is not running on the fast path at all.
+fp4 changes by up to 28% between ROCm versions; fp6 changes by less than 4%.
 
-The most likely mechanism is packing: fp4 is 2 values per byte (clean nibbles) and fp8 is 1 value per byte, but **fp6 is 4 values per 3 bytes** — not byte-aligned. Feeding packed 6-bit operands into the matrix engine requires cross-byte bit extraction, and if the MFMA instruction cannot consume packed FP6 natively the kernel must widen it first, at which point throughput is set by the wider format, not by FP6's nominal rate. Consistent with that, measured fp6 (1238) sits at 0.81x measured fp16 (1522) — roughly bf16-class throughput minus unpack overhead.
+### Limits of this test
 
-### Cause 3 — kernel maturity, and the evidence that separates it from the above
-
-Comparing the two MI355X hosts isolates software from silicon. Dell Cloud ran ROCm 7.2.3 with the gfx942 alias; this host runs ROCm 7.2.4 with native gfx950 code objects. **Identical hardware.** Only one precision responded:
-
-| Precision | amd-ubuntu / Dell Cloud |
-|---|---:|
-| **fp4** | **1.26x** |
-| fp6, bf6 | 0.97x |
-| fp8, bf8, fp16, bf16, fp32, fp64 | 0.99x |
-
-fp4 gained 26% from native gfx950 codegen while **fp6 did not move at all**. That asymmetry is informative in both directions: fp4's shortfall is partly a *tuning* problem (it improves when the compiler targets the real architecture), whereas fp6's shortfall is a *structural* floor that better codegen does not touch — consistent with Cause 2 rather than with immature tuning.
-
-### Caveat on the fp6 peak figure
-
-The 10,000 TFLOPS peak used for fp6/bf6 comes from AMD's claim that CDNA 4 processes FP6 at the FP4 rate (a stated differentiator vs competitors that run FP6 at FP8 rate). If that claim does not hold for this silicon/stack, the correct denominator would be 5,000 and fp6 would read **24.8%** rather than 12.4% of peak. Either way it is the worst precision measured, and either way fp6 being absolutely slower than fp8 is the anomaly worth explaining. This is flagged because the percentage — unlike the measured TFLOPS — depends on a vendor claim this benchmark cannot verify.
-
-### What would settle it
-
-None of the above is a profiled root cause. Confirming Cause 2 requires kernel-level inspection — `rocprof` on a single fp6 GEMM to see which MFMA variant is issued and whether an unpack/convert kernel precedes it, or hipBLASLt's heuristic log to see which algorithm it selects for `fp6_e3m2_r`. That is a worthwhile follow-up if low-precision throughput matters for a real workload.
+- `gst` runs one large square GEMM. This is the shape where hipBLASLt performs best, so it overstates MX performance for model and decode GEMMs, which are much narrower. AMD plans to add model- and decode-shaped `gst` configurations (`matrix_size_a/b/c`; configuration only, no code change).
+- `gst` measures hipBLASLt's default kernel choice only. Measuring the best of all candidate kernels next to it needs a new `gst` feature; AMD will propose it separately.
+- The % of peak for fp6/bf6 uses AMD's 10,000 TFLOPS paper peak. AMD's direct matrix-core measurement (8,389 TFLOPS, 91% of fp4) confirms that fp6 runs at close to the fp4 rate in hardware.
 
 ## Observations (auto-generated)
 

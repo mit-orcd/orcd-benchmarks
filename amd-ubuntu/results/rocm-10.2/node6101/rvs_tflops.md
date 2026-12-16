@@ -163,65 +163,15 @@ Only BF16 and FP8 above are like-for-like B200 reference measurements.
 
 ## Why fp4 / fp6 / bf6 land so far below peak
 
-**Short version.** Not memory bandwidth — these GEMMs use only 1.0–8.4% of HBM. Three likely causes (deductions, not profiled):
+The cause is the hipBLASLt kernels that `gst` calls, not the hardware, not MX block scaling and not memory bandwidth (AMD analysis, December 2026):
 
-1. **MX block scaling** (fp4, fp6, bf6 only) — an E8M0 scale per 32-element block is real work the theoretical peak ignores. It is about the size of the fp4 40% vs fp8 74% gap.
-2. **FP6 is not byte-aligned** (4 values per 3 bytes) — cross-byte unpacking, and likely no native full-rate MFMA path. This would explain why **fp6 is absolutely slower than fp8 (0.34x) despite twice the nominal peak**.
-3. **Kernel maturity** — but only partly: against Dell Cloud (gfx942 alias), fp4 is **25%** faster here while fp6 is not faster **at all** (0.97x). So fp4 is under-tuned; fp6 hits a floor that better code generation does not touch.
+- **Not memory bandwidth:** these GEMMs need 1-8% of HBM bandwidth.
+- **Not block scaling:** the scaled MFMA instruction `v_mfma_scale_f32_*_f8f6f4` runs on the same matrix-core datapath as the unscaled one, so scaling costs zero matrix-core cycles. hipBLASLt has no fp4/fp6 kernels without scaling (FP4 without a block scale covers only ±6).
+- **Not the fp6 hardware rate:** MI355X runs fp6 at 91% of its fp4 rate; AMD measured the matrix cores at 8,389 TFLOPS for fp6, against about 1,250 TFLOPS through hipBLASLt.
+- **The hipBLASLt fp4/fp6 kernels:** the fp4 and fp6 kernels use the same number of matrix-core cycles, so the extra fp6 time is spent outside the matrix math. The fp6 rate is the same from ROCm 7.2.1 to 10.2.0.
+- **Test shape:** `gst` runs one large square GEMM, the shape where hipBLASLt performs best, and uses only hipBLASLt's default kernel choice.
 
-The rest of this section is the evidence for each.
-
-### It is not memory bandwidth
-
-For the `gst` shape (8192x8192x16384, ~2.20 TFLOP per GEMM), required HBM bandwidth at the measured N=1 rates of this run is:
-
-| Precision | Bytes/GEMM | Bandwidth needed | % of 8 TB/s HBM |
-|---|---:|---:|---:|
-| fp4 | 277 MB | 498 GB/s | 6.2% |
-| fp6 / bf6 | 344 MB | 194 GB/s | 2.4% |
-| fp8 | 403 MB | 674 GB/s | 8.4% |
-| bf16 | 671 MB | 496 GB/s | 6.2% |
-| fp64 | 2282 MB | 80 GB/s | 1.0% |
-
-Every precision uses **1.0–8.4% of HBM bandwidth**. These GEMMs have arithmetic intensity in the thousands of FLOP/byte, so they are compute-bound. Memory bandwidth is not the limiter; the cause is in the kernels.
-
-### Cause 1 — MX block scaling costs throughput (fp4, fp6, bf6)
-
-Exactly the three low outliers carry `scale_a: block, scale_b: block` in their generated conf; fp8/bf8/fp16/bf16 do not. MX formats attach an E8M0 scale per 32-element block, and applying those scales is real work that the theoretical peak number does not account for. fp4 at **39.5%** vs fp8 at **73.5%** of peak is about the size of that cost.
-
-### Cause 2 — FP6 is not byte-aligned, and pays much more (fp6, bf6 only)
-
-Block scaling alone cannot explain fp6, because fp4 and fp6 share the same mechanism *and the same 10,000 TFLOPS nominal peak*, yet differ 3.2x. The cross-precision ratios (N=1):
-
-| Comparison | Measured | Nominal peak ratio |
-|---|---:|---:|
-| fp4 / fp8 | 1.08x | 2.00x |
-| **fp6 / fp8** | **0.34x** | 2.00x |
-| **fp4 / fp6** | **3.19x** | 1.00x |
-
-**fp6 is slower in absolute terms than fp8** — 1,242 vs 3,677 TFLOPS — despite nominally having twice the peak. A format that is 2x faster on paper and 3.0x slower in practice is most likely not running on the fast path at all.
-
-The most likely mechanism is packing: fp4 is 2 values per byte (clean nibbles) and fp8 is 1 value per byte, but **fp6 is 4 values per 3 bytes** — not byte-aligned. Feeding packed 6-bit operands into the matrix engine requires cross-byte bit extraction, and if the MFMA instruction cannot consume packed FP6 natively the kernel must widen it first, so throughput is set by the wider format, not by FP6's nominal rate. Consistent with that, measured fp6 (1,242) is 0.82x measured fp16 (1,522) — about 16-bit-class throughput minus unpack overhead.
-
-### Cause 3 — kernel maturity, and the evidence that separates it from the above
-
-Comparing the two MI355X hosts separates software from silicon. Dell Cloud ran ROCm 7.2.3 with the gfx942 alias; this host runs ROCm 10.2.0 with native gfx950 code objects. **Identical hardware.** Only one precision responded:
-
-| Precision | amd-ubuntu / Dell Cloud |
-|---|---:|
-| **fp4** | **1.25x** |
-| fp6, bf6 | 0.97x |
-| fp8, bf8, fp16, bf16, fp32, fp64 | 0.99–1.02x |
-
-fp4 is 25% faster than on Dell Cloud while **fp6 is not faster at all**. So fp4's shortfall is partly a *tuning* problem (it improves with a different software stack), whereas fp6's shortfall is a floor that the software change does not touch — consistent with Cause 2 rather than with immature tuning.
-
-### Caveat on the fp6 peak figure
-
-The 10,000 TFLOPS peak used for fp6/bf6 comes from AMD's claim that CDNA 4 processes FP6 at the FP4 rate (a stated differentiator vs competitors that run FP6 at FP8 rate). If that claim does not hold for this silicon/stack, the correct denominator would be 5,000 and fp6 would read **24.8%** rather than 12.4% of peak. Either way it is the lowest precision measured, and either way fp6 being absolutely slower than fp8 is the result to explain. This is flagged because the percentage — unlike the measured TFLOPS — depends on a vendor claim this benchmark cannot verify.
-
-### What would settle it
-
-None of the above is a profiled root cause. Confirming Cause 2 requires kernel-level inspection — `rocprof` on a single fp6 GEMM to see which MFMA variant is issued and whether an unpack/convert kernel precedes it, or hipBLASLt's heuristic log to see which algorithm it selects for `fp6_e3m2_r`. That is a worthwhile follow-up if low-precision throughput matters for a real workload.
+Details and the per-ROCm-version numbers: [`../../node6100/rvs_tflops.md`](../../node6100/rvs_tflops.md).
 
 ## Observations
 
