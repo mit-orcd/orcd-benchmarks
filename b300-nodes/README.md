@@ -119,6 +119,7 @@ cat node-comparison.md          # rebuilt after every job finishes
 | File | Role |
 |---|---|
 | `submit-node5901.sh` | submits the probe, gpu-fryer, NCCL and ib_write_bw jobs, plus arrays (one task at a time) for cuBLASLt (7), Megatron reference (8) and sweep (30) |
+| `submit-node5901-repeat.sh` | repeats NCCL and ib_write_bw (3 runs each, ~30 min); results go beside the first run in sections 3 and 4 |
 | `job-node-megatron.sh` | Megatron array task (`ref` or `sweep`), same run scripts as the old jobs |
 | `job-node-cublaslt.sh` | cuBLASLt array task, calls `../cuBLASLt/job-lt-bench.sh` |
 | `node-post.sh` | end of every job: check the result, resubmit once on failure, rebuild the reports |

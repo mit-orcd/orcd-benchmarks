@@ -1,8 +1,8 @@
 # B300 node comparison — node5901-c1 vs node5900-c1
 
-- Updated: 2026-12-22 01:28 (ET)
+- Updated: 2026-12-22 10:47 (ET)
 - New node: **node5901-c1** (mit_testing, 8 x B300), runs from 2026-12-21. Old node: **node5900-c1**, saved runs from Oct 2026 (newest run per test).
-- Same scripts, containers and settings as the node5900-c1 runs; one run per test on each node.
+- Same scripts, containers and settings as the node5900-c1 runs; one run per test on each node (NCCL and ib_write_bw were repeated on the new node, see sections 3 and 4).
 - Difference = (node5901-c1 − node5900-c1) / node5900-c1; **negative = node5901-c1 is worse**. **Same** = within ±3%; values outside are in bold.
 - This file is regenerated after every node5901-c1 job (`compare-nodes.py`); sections marked pending have no result yet.
 
@@ -12,8 +12,8 @@
 |---|---|---|---|
 | 1. System probe | done | **Yes** | **Different** (NVIDIA driver, active NIC ports) |
 | 2. gpu-fryer | done | **Yes** | **Same** |
-| 3. NCCL 1-node | done | **Yes** | **Different** (8 of 9 values outside ±3%) |
-| 4. ib_write_bw | done | **Yes** | **Different** (2 of 4 values outside ±3%) |
+| 3. NCCL 1-node | done | **Yes** | **Different** (8 of 9 values outside ±3%); 3 repeats: 12 of 13 values confirmed different |
+| 4. ib_write_bw | done | **Yes** | **Different** (2 of 4 values outside ±3%); 3 repeats: 2 of 16 values confirmed different |
 | 5. cuBLASLt GEMM | done | **Yes** | **Different** (1 of 7 values outside ±3%) |
 | 6. Megatron-LM 1-node | done | **Yes** | **Different** (3 of 8 values outside ±3%) |
 | 7. Megatron-LM max-throughput sweep | done | **Yes** | **Different** (10 of 28 values outside ±3%) |
@@ -106,6 +106,30 @@ Small messages (≤ 64 MiB) are latency-bound and vary more between runs; the ve
 
 Files: `out-nccl-1node/nccl-1node-node5900-c1-20261001-120727.out`, `out-nccl-1node/nccl-1node-node5901-c1-20261221-171742.out`.
 
+### Repeat runs on node5901-c1
+
+**Result:** 3 repeats: difference confirmed for sendrecv (converged) +5.1%, reduce (converged) +6.1%, gather (converged) −10.7%, scatter (converged) +8.3%, reduce_scatter (converged) −9.6%, all_gather (converged) +5.8%, all_reduce (converged) −8.3%, alltoall (converged) +7.9%, all_reduce 256 MiB out-of-place −8.6%, all_reduce 1 GiB out-of-place −8.2%, all_reduce 4 GiB out-of-place −8.6%, all_reduce 16 GiB out-of-place −8.3%.
+
+Difference = mean of the repeats vs node5900-c1. Spread = (max − min) / mean of the repeats. "Repeatable difference" = every repeat is outside ±3% with the same sign. node5900-c1 has only one run, so its own run-to-run variation is not known.
+
+| Metric (GB/s) | node5900-c1 | first run | repeat 1 | repeat 2 | repeat 3 | Mean of repeats | Difference | Spread | Verdict |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| sendrecv (converged) | 638.4 | 664.7 | 666.4 | 671.2 | 674.8 | 670.8 | **+5.1%** | 1.3% | **repeatable difference** |
+| reduce (converged) | 657.3 | 694.5 | 703.8 | 701.3 | 686.3 | 697.1 | **+6.1%** | 2.5% | **repeatable difference** |
+| broadcast (converged) | 670.5 | 675.2 | 680.5 | 679.8 | 682.7 | 681.0 | +1.6% | 0.4% | same |
+| gather (converged) | 797.5 | 741.5 | 717.6 | 717.3 | 702.4 | 712.4 | **−10.7%** | 2.1% | **repeatable difference** |
+| scatter (converged) | 689.5 | 740.6 | 746.3 | 746.6 | 746.9 | 746.6 | **+8.3%** | 0.1% | **repeatable difference** |
+| reduce_scatter (converged) | 759.9 | 691.1 | 696.6 | 681.5 | 681.9 | 686.7 | **−9.6%** | 2.2% | **repeatable difference** |
+| all_gather (converged) | 646.0 | 700.5 | 680.5 | 685.7 | 684.7 | 683.7 | **+5.8%** | 0.8% | **repeatable difference** |
+| all_reduce (converged) | 914.3 | 869.3 | 839.8 | 852.4 | 823.1 | 838.4 | **−8.3%** | 3.5% | **repeatable difference** |
+| alltoall (converged) | 628.0 | 660.4 | 666.7 | 665.9 | 699.7 | 677.4 | **+7.9%** | 5.0% | **repeatable difference** |
+| all_reduce 256 MiB out-of-place | 717.0 | 649.6 | 656.0 | 667.2 | 641.9 | 655.0 | **−8.6%** | 3.9% | **repeatable difference** |
+| all_reduce 1 GiB out-of-place | 798.4 | 727.1 | 732.0 | 746.1 | 719.5 | 732.5 | **−8.2%** | 3.6% | **repeatable difference** |
+| all_reduce 4 GiB out-of-place | 904.4 | 820.7 | 829.3 | 840.2 | 810.4 | 826.6 | **−8.6%** | 3.6% | **repeatable difference** |
+| all_reduce 16 GiB out-of-place | 913.5 | 831.6 | 839.8 | 852.4 | 821.2 | 837.8 | **−8.3%** | 3.7% | **repeatable difference** |
+
+Repeat files: `out-nccl-1node/nccl-1node-node5901-c1-20261222-101951.out`, `out-nccl-1node/nccl-1node-node5901-c1-20261222-103000.out`, `out-nccl-1node/nccl-1node-node5901-c1-20261222-103911.out`.
+
 ## 4. ib_write_bw — GPUDirect RDMA between two rails of the node (Gb/s)
 
 - **Does node5901-c1 work normally?** **Yes**: all four GPUDirect RDMA paths run at ≥ 85% of the 400 Gb/s NDR link rate.
@@ -146,6 +170,33 @@ Files: `out-nccl-1node/nccl-1node-node5900-c1-20261001-120727.out`, `out-nccl-1n
 The verdict uses the four 64 MiB tests only.
 
 Files: `out-ibwrite/ibwrite-1node-24550230.out`, `out-ibwrite/ibwrite-1node-33981897.out`.
+
+### Repeat runs on node5901-c1
+
+**Result:** 3 repeats: difference confirmed for NIC reads from GPU, 64 MiB +7.0%, NIC writes into GPU, 64 MiB +6.6%; 14 value(s) vary between runs.
+
+Difference = mean of the repeats vs node5900-c1. Spread = (max − min) / mean of the repeats. "Repeatable difference" = every repeat is outside ±3% with the same sign. node5900-c1 has only one run, so its own run-to-run variation is not known.
+
+| Metric (Gb/s) | node5900-c1 | first run | repeat 1 | repeat 2 | repeat 3 | Mean of repeats | Difference | Spread | Verdict |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| host mem -> host mem, 64 MiB | 404.9 | 408.3 | 386.9 | 395.2 | 400.9 | 394.3 | −2.6% | 3.6% | varies between runs |
+| NIC reads from GPU, 64 MiB | 373.6 | 391.7 | 403.3 | 395.2 | 400.9 | 399.8 | **+7.0%** | 2.0% | **repeatable difference** |
+| NIC writes into GPU, 64 MiB | 373.7 | 391.7 | 413.2 | 395.2 | 386.9 | 398.4 | **+6.6%** | 6.6% | **repeatable difference** |
+| GPU -> GPU, 64 MiB | 403.5 | 391.7 | 386.9 | 395.2 | 386.9 | 389.7 | **−3.4%** | 2.1% | varies between runs |
+| NIC reads from GPU, 4 KiB | 162.8 | 126.8 | 173.9 | 160.1 | 155.9 | 163.3 | +0.3% | 11.0% | varies between runs |
+| NIC reads from GPU, 8 KiB | 324.0 | 252.9 | 348.9 | 319.1 | 312.4 | 326.8 | +0.9% | 11.2% | varies between runs |
+| NIC reads from GPU, 16 KiB | 398.9 | 386.2 | 381.9 | 404.5 | 390.2 | 392.2 | −1.7% | 5.7% | varies between runs |
+| NIC reads from GPU, 32 KiB | 401.2 | 389.2 | 384.5 | 407.1 | 392.8 | 394.8 | −1.6% | 5.7% | varies between runs |
+| NIC reads from GPU, 64 KiB | 402.6 | 390.4 | 385.8 | 408.4 | 394.1 | 396.1 | −1.6% | 5.7% | varies between runs |
+| NIC reads from GPU, 128 KiB | 403.1 | 391.1 | 386.3 | 409.0 | 394.7 | 396.7 | −1.6% | 5.7% | varies between runs |
+| NIC reads from GPU, 256 KiB | 403.6 | 391.4 | 386.6 | 409.3 | 395.0 | 397.0 | −1.6% | 5.7% | varies between runs |
+| NIC reads from GPU, 512 KiB | 403.7 | 391.5 | 386.8 | 409.5 | 395.1 | 397.1 | −1.6% | 5.7% | varies between runs |
+| NIC reads from GPU, 1 MiB | 403.8 | 391.6 | 386.8 | 409.6 | 395.2 | 397.2 | −1.6% | 5.7% | varies between runs |
+| NIC reads from GPU, 2 MiB | 403.8 | 391.6 | 386.9 | 409.6 | 395.2 | 397.2 | −1.6% | 5.7% | varies between runs |
+| NIC reads from GPU, 4 MiB | 403.8 | 391.6 | 386.9 | 409.6 | 395.2 | 397.2 | −1.6% | 5.7% | varies between runs |
+| NIC reads from GPU, 8 MiB | 403.8 | 391.6 | 386.9 | 409.6 | 395.2 | 397.3 | −1.6% | 5.7% | varies between runs |
+
+Repeat files: `out-ibwrite/ibwrite-1node-34098006.out`, `out-ibwrite/ibwrite-1node-34098008.out`, `out-ibwrite/ibwrite-1node-34098009.out`.
 
 ## 5. cuBLASLt GEMM — sustained throughput per GPU, 7 precisions (TFLOP/s)
 

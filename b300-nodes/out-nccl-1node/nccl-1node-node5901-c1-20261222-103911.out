@@ -1,0 +1,296 @@
+/orcd/software/core/001/pkg/nvhpc/26.1/Linux_x86_64/26.1/comm_libs/mpi/bin/mpirun
+/orcd/software/core/001/pkg/nvhpc/26.1/Linux_x86_64/26.1/compilers/bin/nvcc
+Bin dir = /orcd/data/orcd/022/benchmarks/nccl-tests/build-nvhpc-26.1
+num_gpu_per_task = 8
+collectives = sendrecv_perf all_reduce_perf all_gather_perf reduce_scatter_perf reduce_perf broadcast_perf alltoall_perf gather_perf scatter_perf hypercube_perf
+%%%%%%%%% sendrecv_perf %%%%%%%%%%
+# nThread 1 nGpus 8 minBytes 1048576 maxBytes 17179869184 step: 4(factor) warmup iters: 5 iters: 20 agg iters: 1 validation: 1 graph: 0
+#
+# Using devices
+#  Rank  0 Group  0 Pid 174064 on node5901-c1 device  0 [0x1a] NVIDIA B300 SXM6 AC
+#  Rank  1 Group  0 Pid 174064 on node5901-c1 device  1 [0x3c] NVIDIA B300 SXM6 AC
+#  Rank  2 Group  0 Pid 174064 on node5901-c1 device  2 [0x62] NVIDIA B300 SXM6 AC
+#  Rank  3 Group  0 Pid 174064 on node5901-c1 device  3 [0x73] NVIDIA B300 SXM6 AC
+#  Rank  4 Group  0 Pid 174064 on node5901-c1 device  4 [0x9a] NVIDIA B300 SXM6 AC
+#  Rank  5 Group  0 Pid 174064 on node5901-c1 device  5 [0xbc] NVIDIA B300 SXM6 AC
+#  Rank  6 Group  0 Pid 174064 on node5901-c1 device  6 [0xdf] NVIDIA B300 SXM6 AC
+#  Rank  7 Group  0 Pid 174064 on node5901-c1 device  7 [0xf0] NVIDIA B300 SXM6 AC
+#
+#                                                              out-of-place                       in-place          
+#       size         count      type   redop    root     time   algbw   busbw #wrong     time   algbw   busbw #wrong
+#        (B)    (elements)                               (us)  (GB/s)  (GB/s)            (us)  (GB/s)  (GB/s)       
+     1048576        262144     float     sum      -1    35.38   29.64   29.64      0    35.51   29.53   29.53    N/A
+     4194304       1048576     float     sum      -1    67.28   62.34   62.34      0    65.53   64.00   64.00    N/A
+    16777216       4194304     float     sum      -1    215.3   77.92   77.92      0    215.2   77.96   77.96    N/A
+    67108864      16777216     float     sum      -1    786.5   85.33   85.33      0    782.0   85.82   85.82    N/A
+   268435456      67108864     float     sum      -1    804.7  333.60  333.60      0    799.2  335.87  335.87    N/A
+  1073741824     268435456     float     sum      -1   1685.3  637.11  637.11      0   1674.8  641.11  641.11    N/A
+  4294967296    1073741824     float     sum      -1   6531.8  657.55  657.55      0   6605.7  650.19  650.19    N/A
+ 17179869184    4294967296     float     sum      -1    25458  674.84  674.84      0    25843  664.79  664.79    N/A
+# Out of bounds values : 0 OK
+# Avg bus bandwidth    : 319.224 
+#
+
+%%%%%%%%% all_reduce_perf %%%%%%%%%%
+# nThread 1 nGpus 8 minBytes 1048576 maxBytes 17179869184 step: 4(factor) warmup iters: 5 iters: 20 agg iters: 1 validation: 1 graph: 0
+#
+# Using devices
+#  Rank  0 Group  0 Pid 174153 on node5901-c1 device  0 [0x1a] NVIDIA B300 SXM6 AC
+#  Rank  1 Group  0 Pid 174153 on node5901-c1 device  1 [0x3c] NVIDIA B300 SXM6 AC
+#  Rank  2 Group  0 Pid 174153 on node5901-c1 device  2 [0x62] NVIDIA B300 SXM6 AC
+#  Rank  3 Group  0 Pid 174153 on node5901-c1 device  3 [0x73] NVIDIA B300 SXM6 AC
+#  Rank  4 Group  0 Pid 174153 on node5901-c1 device  4 [0x9a] NVIDIA B300 SXM6 AC
+#  Rank  5 Group  0 Pid 174153 on node5901-c1 device  5 [0xbc] NVIDIA B300 SXM6 AC
+#  Rank  6 Group  0 Pid 174153 on node5901-c1 device  6 [0xdf] NVIDIA B300 SXM6 AC
+#  Rank  7 Group  0 Pid 174153 on node5901-c1 device  7 [0xf0] NVIDIA B300 SXM6 AC
+#
+#                                                              out-of-place                       in-place          
+#       size         count      type   redop    root     time   algbw   busbw #wrong     time   algbw   busbw #wrong
+#        (B)    (elements)                               (us)  (GB/s)  (GB/s)            (us)  (GB/s)  (GB/s)       
+     1048576        262144     float     sum      -1    45.62   22.99   40.23      0    45.89   22.85   39.99      0
+     4194304       1048576     float     sum      -1    59.60   70.38  123.16      0    60.06   69.84  122.22      0
+    16777216       4194304     float     sum      -1    111.7  150.17  262.79      0    109.8  152.78  267.36      0
+    67108864      16777216     float     sum      -1    284.9  235.54  412.20      0    284.6  235.78  412.61      0
+   268435456      67108864     float     sum      -1    731.9  366.77  641.85      0    731.5  366.98  642.22      0
+  1073741824     268435456     float     sum      -1   2611.6  411.14  719.50      0   2611.3  411.18  719.57      0
+  4294967296    1073741824     float     sum      -1   9275.0  463.07  810.37      0   9255.8  464.03  812.05      0
+ 17179869184    4294967296     float     sum      -1    36612  469.24  821.18      0    36527  470.34  823.09      0
+# Out of bounds values : 0 OK
+# Avg bus bandwidth    : 479.4 
+#
+
+%%%%%%%%% all_gather_perf %%%%%%%%%%
+# nThread 1 nGpus 8 minBytes 1048576 maxBytes 17179869184 step: 4(factor) warmup iters: 5 iters: 20 agg iters: 1 validation: 1 graph: 0
+#
+# Using devices
+#  Rank  0 Group  0 Pid 174251 on node5901-c1 device  0 [0x1a] NVIDIA B300 SXM6 AC
+#  Rank  1 Group  0 Pid 174251 on node5901-c1 device  1 [0x3c] NVIDIA B300 SXM6 AC
+#  Rank  2 Group  0 Pid 174251 on node5901-c1 device  2 [0x62] NVIDIA B300 SXM6 AC
+#  Rank  3 Group  0 Pid 174251 on node5901-c1 device  3 [0x73] NVIDIA B300 SXM6 AC
+#  Rank  4 Group  0 Pid 174251 on node5901-c1 device  4 [0x9a] NVIDIA B300 SXM6 AC
+#  Rank  5 Group  0 Pid 174251 on node5901-c1 device  5 [0xbc] NVIDIA B300 SXM6 AC
+#  Rank  6 Group  0 Pid 174251 on node5901-c1 device  6 [0xdf] NVIDIA B300 SXM6 AC
+#  Rank  7 Group  0 Pid 174251 on node5901-c1 device  7 [0xf0] NVIDIA B300 SXM6 AC
+#
+#                                                              out-of-place                       in-place          
+#       size         count      type   redop    root     time   algbw   busbw #wrong     time   algbw   busbw #wrong
+#        (B)    (elements)                               (us)  (GB/s)  (GB/s)            (us)  (GB/s)  (GB/s)       
+     1048576         32768     float    none      -1    50.38   20.81   18.21      0    50.48   20.77   18.17      0
+     4194304        131072     float    none      -1    49.23   85.20   74.55      0    48.31   86.82   75.97      0
+    16777216        524288     float    none      -1    105.6  158.86  139.00      0    104.5  160.49  140.43      0
+    67108864       2097152     float    none      -1    139.9  479.67  419.71      0    138.9  483.31  422.89      0
+   268435456       8388608     float    none      -1    402.4  667.11  583.72      0    403.4  665.43  582.25      0
+  1073741824      33554432     float    none      -1   1504.2  713.85  624.62      0   1503.9  713.99  624.74      0
+  4294967296     134217728     float    none      -1   5663.8  758.32  663.53      0   5603.3  766.51  670.70      0
+ 17179869184     536870912     float    none      -1    22175  774.76  677.91      0    21953  782.56  684.74      0
+# Out of bounds values : 0 OK
+# Avg bus bandwidth    : 401.322 
+#
+
+%%%%%%%%% reduce_scatter_perf %%%%%%%%%%
+# nThread 1 nGpus 8 minBytes 1048576 maxBytes 17179869184 step: 4(factor) warmup iters: 5 iters: 20 agg iters: 1 validation: 1 graph: 0
+#
+# Using devices
+#  Rank  0 Group  0 Pid 174340 on node5901-c1 device  0 [0x1a] NVIDIA B300 SXM6 AC
+#  Rank  1 Group  0 Pid 174340 on node5901-c1 device  1 [0x3c] NVIDIA B300 SXM6 AC
+#  Rank  2 Group  0 Pid 174340 on node5901-c1 device  2 [0x62] NVIDIA B300 SXM6 AC
+#  Rank  3 Group  0 Pid 174340 on node5901-c1 device  3 [0x73] NVIDIA B300 SXM6 AC
+#  Rank  4 Group  0 Pid 174340 on node5901-c1 device  4 [0x9a] NVIDIA B300 SXM6 AC
+#  Rank  5 Group  0 Pid 174340 on node5901-c1 device  5 [0xbc] NVIDIA B300 SXM6 AC
+#  Rank  6 Group  0 Pid 174340 on node5901-c1 device  6 [0xdf] NVIDIA B300 SXM6 AC
+#  Rank  7 Group  0 Pid 174340 on node5901-c1 device  7 [0xf0] NVIDIA B300 SXM6 AC
+#
+#                                                              out-of-place                       in-place          
+#       size         count      type   redop    root     time   algbw   busbw #wrong     time   algbw   busbw #wrong
+#        (B)    (elements)                               (us)  (GB/s)  (GB/s)            (us)  (GB/s)  (GB/s)       
+     1048576         32768     float     sum      -1    46.07   22.76   19.92      0    46.19   22.70   19.86      0
+     4194304        131072     float     sum      -1    45.20   92.79   81.19      0    44.26   94.76   82.92      0
+    16777216        524288     float     sum      -1    103.7  161.81  141.58      0    102.7  163.29  142.88      0
+    67108864       2097152     float     sum      -1    143.5  467.51  409.07      0    143.4  468.09  409.58      0
+   268435456       8388608     float     sum      -1    406.1  660.97  578.35      0    404.6  663.41  580.48      0
+  1073741824      33554432     float     sum      -1   1488.3  721.43  631.25      0   1490.5  720.40  630.35      0
+  4294967296     134217728     float     sum      -1   5636.5  762.00  666.75      0   5625.3  763.51  668.07      0
+ 17179869184     536870912     float     sum      -1    22058  778.85  681.49      0    22045  779.32  681.90      0
+# Out of bounds values : 0 OK
+# Avg bus bandwidth    : 401.603 
+#
+
+%%%%%%%%% reduce_perf %%%%%%%%%%
+# nThread 1 nGpus 8 minBytes 1048576 maxBytes 17179869184 step: 4(factor) warmup iters: 5 iters: 20 agg iters: 1 validation: 1 graph: 0
+#
+# Using devices
+#  Rank  0 Group  0 Pid 174429 on node5901-c1 device  0 [0x1a] NVIDIA B300 SXM6 AC
+#  Rank  1 Group  0 Pid 174429 on node5901-c1 device  1 [0x3c] NVIDIA B300 SXM6 AC
+#  Rank  2 Group  0 Pid 174429 on node5901-c1 device  2 [0x62] NVIDIA B300 SXM6 AC
+#  Rank  3 Group  0 Pid 174429 on node5901-c1 device  3 [0x73] NVIDIA B300 SXM6 AC
+#  Rank  4 Group  0 Pid 174429 on node5901-c1 device  4 [0x9a] NVIDIA B300 SXM6 AC
+#  Rank  5 Group  0 Pid 174429 on node5901-c1 device  5 [0xbc] NVIDIA B300 SXM6 AC
+#  Rank  6 Group  0 Pid 174429 on node5901-c1 device  6 [0xdf] NVIDIA B300 SXM6 AC
+#  Rank  7 Group  0 Pid 174429 on node5901-c1 device  7 [0xf0] NVIDIA B300 SXM6 AC
+#
+#                                                              out-of-place                       in-place          
+#       size         count      type   redop    root     time   algbw   busbw #wrong     time   algbw   busbw #wrong
+#        (B)    (elements)                               (us)  (GB/s)  (GB/s)            (us)  (GB/s)  (GB/s)       
+     1048576        262144     float     sum       0    38.55   27.20   27.20      0    38.68   27.11   27.11      0
+     4194304       1048576     float     sum       0    41.53  100.98  100.98      0    40.93  102.46  102.46      0
+    16777216       4194304     float     sum       0    52.36  320.43  320.43      0    52.36  320.42  320.42      0
+    67108864      16777216     float     sum       0    131.6  509.83  509.83      0    131.0  512.47  512.47      0
+   268435456      67108864     float     sum       0    429.4  625.17  625.17      0    430.7  623.21  623.21      0
+  1073741824     268435456     float     sum       0   1557.7  689.32  689.32      0   1579.6  679.76  679.76      0
+  4294967296    1073741824     float     sum       0   6106.8  703.31  703.31      0   6136.0  699.96  699.96      0
+ 17179869184    4294967296     float     sum       0    25067  685.36  685.36      0    25033  686.29  686.29      0
+# Out of bounds values : 0 OK
+# Avg bus bandwidth    : 457.081 
+#
+
+%%%%%%%%% broadcast_perf %%%%%%%%%%
+# nThread 1 nGpus 8 minBytes 1048576 maxBytes 17179869184 step: 4(factor) warmup iters: 5 iters: 20 agg iters: 1 validation: 1 graph: 0
+#
+# Using devices
+#  Rank  0 Group  0 Pid 174518 on node5901-c1 device  0 [0x1a] NVIDIA B300 SXM6 AC
+#  Rank  1 Group  0 Pid 174518 on node5901-c1 device  1 [0x3c] NVIDIA B300 SXM6 AC
+#  Rank  2 Group  0 Pid 174518 on node5901-c1 device  2 [0x62] NVIDIA B300 SXM6 AC
+#  Rank  3 Group  0 Pid 174518 on node5901-c1 device  3 [0x73] NVIDIA B300 SXM6 AC
+#  Rank  4 Group  0 Pid 174518 on node5901-c1 device  4 [0x9a] NVIDIA B300 SXM6 AC
+#  Rank  5 Group  0 Pid 174518 on node5901-c1 device  5 [0xbc] NVIDIA B300 SXM6 AC
+#  Rank  6 Group  0 Pid 174518 on node5901-c1 device  6 [0xdf] NVIDIA B300 SXM6 AC
+#  Rank  7 Group  0 Pid 174518 on node5901-c1 device  7 [0xf0] NVIDIA B300 SXM6 AC
+#
+#                                                              out-of-place                       in-place          
+#       size         count      type   redop    root     time   algbw   busbw #wrong     time   algbw   busbw #wrong
+#        (B)    (elements)                               (us)  (GB/s)  (GB/s)            (us)  (GB/s)  (GB/s)       
+     1048576        262144     float    none       0    38.30   27.38   27.38      0    38.34   27.35   27.35      0
+     4194304       1048576     float    none       0    44.75   93.74   93.74      0    41.78  100.40  100.40      0
+    16777216       4194304     float    none       0    55.84  300.44  300.44      0    55.49  302.35  302.35      0
+    67108864      16777216     float    none       0    135.4  495.62  495.62      0    137.2  489.31  489.31      0
+   268435456      67108864     float    none       0    439.6  610.66  610.66      0    441.1  608.58  608.58      0
+  1073741824     268435456     float    none       0   1656.9  648.04  648.04      0   1656.3  648.27  648.27      0
+  4294967296    1073741824     float    none       0   6450.1  665.88  665.88      0   6430.2  667.94  667.94      0
+ 17179869184    4294967296     float    none       0    25163  682.74  682.74      0    25209  681.51  681.51      0
+# Out of bounds values : 0 OK
+# Avg bus bandwidth    : 440.637 
+#
+
+%%%%%%%%% alltoall_perf %%%%%%%%%%
+# nThread 1 nGpus 8 minBytes 1048576 maxBytes 17179869184 step: 4(factor) warmup iters: 5 iters: 20 agg iters: 1 validation: 1 graph: 0
+#
+# Using devices
+#  Rank  0 Group  0 Pid 174610 on node5901-c1 device  0 [0x1a] NVIDIA B300 SXM6 AC
+#  Rank  1 Group  0 Pid 174610 on node5901-c1 device  1 [0x3c] NVIDIA B300 SXM6 AC
+#  Rank  2 Group  0 Pid 174610 on node5901-c1 device  2 [0x62] NVIDIA B300 SXM6 AC
+#  Rank  3 Group  0 Pid 174610 on node5901-c1 device  3 [0x73] NVIDIA B300 SXM6 AC
+#  Rank  4 Group  0 Pid 174610 on node5901-c1 device  4 [0x9a] NVIDIA B300 SXM6 AC
+#  Rank  5 Group  0 Pid 174610 on node5901-c1 device  5 [0xbc] NVIDIA B300 SXM6 AC
+#  Rank  6 Group  0 Pid 174610 on node5901-c1 device  6 [0xdf] NVIDIA B300 SXM6 AC
+#  Rank  7 Group  0 Pid 174610 on node5901-c1 device  7 [0xf0] NVIDIA B300 SXM6 AC
+#
+#                                                              out-of-place                       in-place          
+#       size         count      type   redop    root     time   algbw   busbw #wrong     time   algbw   busbw #wrong
+#        (B)    (elements)                               (us)  (GB/s)  (GB/s)            (us)  (GB/s)  (GB/s)       
+     1048576         32768     float    none      -1    56.14   18.68   16.34      0    54.66   19.18   16.79    N/A
+     4194304        131072     float    none      -1    69.37   60.47   52.91      0    61.58   68.11   59.59    N/A
+    16777216        524288     float    none      -1    63.23  265.32  232.15      0    63.03  266.19  232.91    N/A
+    67108864       2097152     float    none      -1    140.6  477.45  417.77      0    142.7  470.34  411.55    N/A
+   268435456       8388608     float    none      -1    442.5  606.65  530.82      0    439.3  611.05  534.67    N/A
+  1073741824      33554432     float    none      -1   1552.7  691.54  605.10      0   1615.9  664.48  581.42    N/A
+  4294967296     134217728     float    none      -1   5891.8  728.97  637.85      0   6007.1  714.98  625.61    N/A
+ 17179869184     536870912     float    none      -1    23009  746.65  653.32      0    21484  799.64  699.69    N/A
+# Out of bounds values : 0 OK
+# Avg bus bandwidth    : 394.28 
+#
+
+%%%%%%%%% gather_perf %%%%%%%%%%
+# nThread 1 nGpus 8 minBytes 1048576 maxBytes 17179869184 step: 4(factor) warmup iters: 5 iters: 20 agg iters: 1 validation: 1 graph: 0
+#
+# Using devices
+#  Rank  0 Group  0 Pid 174699 on node5901-c1 device  0 [0x1a] NVIDIA B300 SXM6 AC
+#  Rank  1 Group  0 Pid 174699 on node5901-c1 device  1 [0x3c] NVIDIA B300 SXM6 AC
+#  Rank  2 Group  0 Pid 174699 on node5901-c1 device  2 [0x62] NVIDIA B300 SXM6 AC
+#  Rank  3 Group  0 Pid 174699 on node5901-c1 device  3 [0x73] NVIDIA B300 SXM6 AC
+#  Rank  4 Group  0 Pid 174699 on node5901-c1 device  4 [0x9a] NVIDIA B300 SXM6 AC
+#  Rank  5 Group  0 Pid 174699 on node5901-c1 device  5 [0xbc] NVIDIA B300 SXM6 AC
+#  Rank  6 Group  0 Pid 174699 on node5901-c1 device  6 [0xdf] NVIDIA B300 SXM6 AC
+#  Rank  7 Group  0 Pid 174699 on node5901-c1 device  7 [0xf0] NVIDIA B300 SXM6 AC
+#
+#                                                              out-of-place                       in-place          
+#       size         count      type   redop    root     time   algbw   busbw #wrong     time   algbw   busbw #wrong
+#        (B)    (elements)                               (us)  (GB/s)  (GB/s)            (us)  (GB/s)  (GB/s)       
+     1048576         32768     float    none       0    35.32   29.68   25.97      0    35.29   29.72   26.00      0
+     4194304        131072     float    none       0    35.56  117.95  103.20      0    35.51  118.12  103.35      0
+    16777216        524288     float    none       0    36.59  458.55  401.23      0    36.73  456.73  399.64      0
+    67108864       2097152     float    none       0    97.78  686.30  600.51      0    98.49  681.36  596.19      0
+   268435456       8388608     float    none       0    348.7  769.76  673.54      0    350.0  766.87  671.01      0
+  1073741824      33554432     float    none       0   1370.6  783.43  685.51      0   1370.1  783.71  685.75      0
+  4294967296     134217728     float    none       0   5363.2  800.83  700.72      0   5364.3  800.66  700.58      0
+ 17179869184     536870912     float    none       0    21402  802.72  702.38      0    21402  802.73  702.38      0
+# Out of bounds values : 0 OK
+# Avg bus bandwidth    : 486.123 
+#
+
+%%%%%%%%% scatter_perf %%%%%%%%%%
+# nThread 1 nGpus 8 minBytes 1048576 maxBytes 17179869184 step: 4(factor) warmup iters: 5 iters: 20 agg iters: 1 validation: 1 graph: 0
+#
+# Using devices
+#  Rank  0 Group  0 Pid 174788 on node5901-c1 device  0 [0x1a] NVIDIA B300 SXM6 AC
+#  Rank  1 Group  0 Pid 174788 on node5901-c1 device  1 [0x3c] NVIDIA B300 SXM6 AC
+#  Rank  2 Group  0 Pid 174788 on node5901-c1 device  2 [0x62] NVIDIA B300 SXM6 AC
+#  Rank  3 Group  0 Pid 174788 on node5901-c1 device  3 [0x73] NVIDIA B300 SXM6 AC
+#  Rank  4 Group  0 Pid 174788 on node5901-c1 device  4 [0x9a] NVIDIA B300 SXM6 AC
+#  Rank  5 Group  0 Pid 174788 on node5901-c1 device  5 [0xbc] NVIDIA B300 SXM6 AC
+#  Rank  6 Group  0 Pid 174788 on node5901-c1 device  6 [0xdf] NVIDIA B300 SXM6 AC
+#  Rank  7 Group  0 Pid 174788 on node5901-c1 device  7 [0xf0] NVIDIA B300 SXM6 AC
+#
+#                                                              out-of-place                       in-place          
+#       size         count      type   redop    root     time   algbw   busbw #wrong     time   algbw   busbw #wrong
+#        (B)    (elements)                               (us)  (GB/s)  (GB/s)            (us)  (GB/s)  (GB/s)       
+     1048576         32768     float    none       0    36.05   29.09   25.45      0    35.93   29.19   25.54      0
+     4194304        131072     float    none       0    36.52  114.84  100.48      0    35.86  116.98  102.35      0
+    16777216        524288     float    none       0    38.56  435.06  380.68      0    36.66  457.71  400.49      0
+    67108864       2097152     float    none       0    97.36  689.31  603.14      0    98.53  681.09  595.95      0
+   268435456       8388608     float    none       0    342.2  784.36  686.31      0    348.8  769.54  673.35      0
+  1073741824      33554432     float    none       0   1289.8  832.51  728.45      0   1289.2  832.85  728.74      0
+  4294967296     134217728     float    none       0   5068.4  847.40  741.48      0   5073.5  846.54  740.73      0
+ 17179869184     536870912     float    none       0    20126  853.60  746.90      0    20173  851.64  745.19      0
+# Out of bounds values : 0 OK
+# Avg bus bandwidth    : 501.577 
+#
+
+%%%%%%%%% hypercube_perf %%%%%%%%%%
+# nThread 1 nGpus 8 minBytes 1048576 maxBytes 17179869184 step: 4(factor) warmup iters: 5 iters: 20 agg iters: 1 validation: 1 graph: 0
+#
+# Using devices
+#  Rank  0 Group  0 Pid 174877 on node5901-c1 device  0 [0x1a] NVIDIA B300 SXM6 AC
+#  Rank  1 Group  0 Pid 174877 on node5901-c1 device  1 [0x3c] NVIDIA B300 SXM6 AC
+#  Rank  2 Group  0 Pid 174877 on node5901-c1 device  2 [0x62] NVIDIA B300 SXM6 AC
+#  Rank  3 Group  0 Pid 174877 on node5901-c1 device  3 [0x73] NVIDIA B300 SXM6 AC
+#  Rank  4 Group  0 Pid 174877 on node5901-c1 device  4 [0x9a] NVIDIA B300 SXM6 AC
+#  Rank  5 Group  0 Pid 174877 on node5901-c1 device  5 [0xbc] NVIDIA B300 SXM6 AC
+#  Rank  6 Group  0 Pid 174877 on node5901-c1 device  6 [0xdf] NVIDIA B300 SXM6 AC
+#  Rank  7 Group  0 Pid 174877 on node5901-c1 device  7 [0xf0] NVIDIA B300 SXM6 AC
+#
+#                                                              out-of-place                       in-place          
+#       size         count      type   redop    root     time   algbw   busbw #wrong     time   algbw   busbw #wrong
+#        (B)    (elements)                               (us)  (GB/s)  (GB/s)            (us)  (GB/s)  (GB/s)       
+     1048576         32768     float              -1    70.10   13.09   13.09  1.01376e+06    45.26   20.27   20.27  1.00906e+06
+     4194304        131072     float              -1    72.97   50.30   50.30  3.87242e+06    46.17   79.49   79.49  3.87216e+06
+    16777216        524288     float              -1    114.7  128.01  128.01  1.22918e+07    109.2  134.47  134.47  1.22347e+07
+    67108864       2097152     float              -1    399.4  147.02  147.02  2.41006e+07    394.0  149.02  149.02  2.41328e+07
+   268435456       8388608     float              -1   1190.7  197.26  197.26  1.08903e+08   1177.1  199.54  199.54  1.10898e+08
+  1073741824      33554432     float              -1   2252.1  417.18  417.18  6.48654e+08   2207.9  425.53  425.53  6.46077e+08
+  4294967296     134217728     float              -1   8150.7  461.08  461.08  8.71005e+08   7989.7  470.37  470.37  8.83663e+08
+ 17179869184     536870912     float              -1    32436  463.45  463.45  2.91499e+09    31755  473.39  473.39  2.84377e+09
+# Out of bounds values : 16 FAILED
+# Avg bus bandwidth    : 239.342 
+#
+
+--------------------------------------------------------------------------
+Primary job  terminated normally, but 1 process returned
+a non-zero exit code. Per user-direction, the job has been aborted.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+mpirun detected that one or more processes exited with non-zero status, thus causing
+the job to be terminated. The first process to do so was:
+
+  Process name: [[1078,1],0]
+  Exit code:    1
+--------------------------------------------------------------------------

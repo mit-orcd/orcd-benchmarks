@@ -122,6 +122,52 @@ def sec(title, state, normal, vs, body):
             "vs": vs[0] if isinstance(vs, tuple) else vs, "lines": L}
 
 
+# ---------------------------------------------------------------- repeat runs
+NREP = 3
+NCCL_NEW, IB_NEW = [], []
+
+
+def repeat_block(first, reps, old, metrics, unit):
+    """metrics: list of (label, getter(run)). -> (summary text, markdown lines)
+    confirmed = all repeats outside +-SAME% with the same sign; not reproduced = all inside."""
+    if not reps:
+        return "", []
+    hdr = ["Metric (" + unit + ")", OLD, "first run"] + ["repeat {}".format(i + 1) for i in range(len(reps))]
+    rows, conf, n_var = [], [], 0
+    for lab, get in metrics:
+        a = get(old) if old else None
+        v = [get(r) for r in reps]
+        d = [pct(x, a) for x in v]
+        if a is None or any(x is None for x in d):
+            continue
+        mean = statistics.mean(v)
+        if all(x > SAME for x in d) or all(x < -SAME for x in d):
+            verdict = "**repeatable difference**"
+            conf.append("{} {}".format(lab, fp(pct(mean, a)).strip("*")))
+        elif all(abs(x) <= SAME for x in d):
+            verdict = "same"
+        else:
+            verdict = "varies between runs"
+            n_var += 1
+        rows.append([lab, f(a), f(get(first))] + [f(x) for x in v] +
+                    [f(mean), fp(pct(mean, a)), "{:.1f}%".format((max(v) - min(v)) / mean * 100), verdict])
+    done = len(reps) >= NREP
+    head = "{} of {} repeats done".format(len(reps), NREP)
+    if done:
+        txt = "{} repeats: {}{}".format(len(reps), "difference confirmed for " + ", ".join(conf) if conf
+                                        else "no difference confirmed", "; {} value(s) vary between runs".format(n_var) if n_var else "")
+        short = "; {} repeats: {} of {} values confirmed different".format(len(reps), len(conf), len(rows))
+    else:
+        txt, short = head + " (verdicts are provisional)", "; " + head
+    L = ["### Repeat runs on {}".format(NEW), "", "**Result:** {}.".format(txt), "",
+         "Difference = mean of the repeats vs {}. Spread = (max − min) / mean of the repeats. "
+         "\"Repeatable difference\" = every repeat is outside ±{:.0f}% with the same sign. "
+         "{} has only one run, so its own run-to-run variation is not known.".format(OLD, SAME, OLD), ""]
+    L += table(hdr + ["Mean of repeats", "Difference", "Spread", "Verdict"], rows)
+    L += ["", "Repeat files: " + ", ".join("`{}`".format(os.path.relpath(r["path"], HERE)) for r in reps) + "."]
+    return short, L
+
+
 # ---------------------------------------------------------------- 1. probe
 PROBE_GPU = re.compile(r"^\d+, (NVIDIA [^,]+), (\d+) MiB, ([\d.]+) W, (\d+) MHz, ([\d.]+)")
 PROBE_NIC = re.compile(r"^(mlx5_\d+)\s+\d+: (\S+)\s+(.+?)\s+(InfiniBand|Ethernet)\s*$")
@@ -317,12 +363,18 @@ def section_fryer():
 # ---------------------------------------------------------------- 3. NCCL
 def nccl_runs():
     out = {}
+    del NCCL_NEW[:]
     for p in mtime_sorted(os.path.join(HERE, "out-nccl-1node", "*.out")):
         try:
             r = nccl.parse_file(p)
         except Exception:
             continue
-        if r:
+        if r and r["node"] == NEW:
+            NCCL_NEW.append(r)
+            out.setdefault(NEW, r)   # first run = main result; later runs = repeats
+            if not nccl_good(out[NEW], out.get(OLD))[0]:
+                out[NEW] = r
+        elif r:
             out[r["node"]] = r
     return out
 
@@ -373,15 +425,26 @@ def section_nccl():
                  "verdict uses the converged (16 GiB) values only."]
     body += ["", "Files: `{}`, `{}`.".format(os.path.relpath(o["path"], HERE) if o else "—",
                                           os.path.relpath(n["path"], HERE)), ""]
+    colls = [c for c in sorted(co, key=nccl.coll_sort_key) if co[c]["converged"] is not None]
+    mets = [(c + " (converged)", lambda r, c=c: by_coll(r).get(c, {}).get("converged")) for c in colls]
+    mets += [("all_reduce " + nccl.fmt_size(z) + " out-of-place",
+              lambda r, z=z: {x["size"]: x["oop_busbw"] for x in by_coll(r).get("all_reduce", {}).get("rows", [])}.get(z))
+             for z in (1 << 28, 1 << 30, 1 << 32, 1 << 34)]
+    reps = [r for r in NCCL_NEW if r is not n and nccl_good(r, o)[0]]
+    short, RL = repeat_block(n, reps, o, mets, "GB/s")
+    body += RL + ([""] if RL else [])
+    vs = verdict_vs(diffs)
+    vs = (vs[0] + short, vs[1])
     good, bad = nccl_good(n, o)
     normal = ("**Yes**: every collective that ran on {} ran on {} with correct results.".format(OLD, NEW)
               if good else "**No / check**: failed or missing: {}.".format(", ".join(bad)))
-    return sec(title, "done" if good else "failed", normal, verdict_vs(diffs), body)
+    return sec(title, "done" if good else "failed", normal, vs, body)
 
 
 # ---------------------------------------------------------------- 4. ib_write_bw
 def ib_runs():
     out = {}
+    del IB_NEW[:]
     for p in mtime_sorted(os.path.join(HERE, "out-ibwrite", "ibwrite-1node-*.out")):
         node = cmpb.ib_node(p)
         r = cmpb.parse_ib(p)
@@ -392,7 +455,12 @@ def ib_runs():
                     m = re.match(r"link rate\s*:\s*(.*)", line)
                     if m:
                         r["rate"] = m.group(1).strip()
-            out[node] = r
+            if node == NEW:
+                IB_NEW.append(r)
+                if not ib_ok(out.get(NEW)):   # first good run = main result; later runs = repeats
+                    out[NEW] = r
+            else:
+                out[node] = r
     return out
 
 
@@ -430,6 +498,13 @@ def section_ib():
         body += ["", "The verdict uses the four 64 MiB tests only."]
     body += ["", "Files: `{}`, `{}`.".format(os.path.relpath(o["path"], HERE) if o else "—",
                                           os.path.relpath(n["path"], HERE)), ""]
+    mets = [(t + ", 64 MiB", lambda r, t=t: r["tests"].get(t)) for t in IB_TESTS]
+    mets += [("NIC reads from GPU, " + nccl.fmt_size(z), lambda r, z=z: r["sweep"].get(z)) for z in sorted(sn) if z >= 4096]
+    reps = [r for r in IB_NEW if r is not n and ib_ok(r)]
+    short, RL = repeat_block(n, reps, o, mets, "Gb/s")
+    body += RL + ([""] if RL else [])
+    vs = verdict_vs(diffs)
+    vs = (vs[0] + short, vs[1])
     low = [t for t in IB_TESTS if (n["tests"].get(t) or 0) < 340]
     if not ib_ok(n):
         normal = "**No / check**: not all four tests produced a bandwidth (see the raw output)."
@@ -437,7 +512,7 @@ def section_ib():
         normal = "**No / check**: below 340 Gb/s (85% of the 400 Gb/s NDR link): {}.".format(", ".join(low))
     else:
         normal = "**Yes**: all four GPUDirect RDMA paths run at ≥ 85% of the 400 Gb/s NDR link rate."
-    return sec(title, "done" if ib_ok(n) else "failed", normal, verdict_vs(diffs), body)
+    return sec(title, "done" if ib_ok(n) else "failed", normal, vs, body)
 
 
 # ---------------------------------------------------------------- 5. cuBLASLt
@@ -669,7 +744,8 @@ def build():
          "- Updated: {} (ET)".format(time.strftime("%Y-%m-%d %H:%M")),
          "- New node: **{}** (mit_testing, 8 x B300), runs from 2026-12-21. "
          "Old node: **{}**, saved runs from Oct 2026 (newest run per test).".format(NEW, OLD),
-         "- Same scripts, containers and settings as the {} runs; one run per test on each node.".format(OLD),
+         "- Same scripts, containers and settings as the {} runs; one run per test on each node "
+         "(NCCL and ib_write_bw were repeated on the new node, see sections 3 and 4).".format(OLD),
          "- Difference = ({} − {}) / {}; **negative = {} is worse**. "
          "**Same** = within ±{:.0f}%; values outside are in bold.".format(NEW, OLD, OLD, NEW, SAME),
          "- This file is regenerated after every {} job (`compare-nodes.py`); sections "
@@ -714,7 +790,7 @@ def check(kind, jid, task=None):
         return fryer_ok(fryer_runs().get(NEW))
     if kind == "nccl":
         R = nccl_runs()
-        return nccl_good(R.get(NEW), R.get(OLD))[0]
+        return bool(NCCL_NEW) and nccl_good(NCCL_NEW[-1], R.get(OLD))[0]   # newest run
     if kind == "ibwrite":
         p = os.path.join(HERE, "out-ibwrite", "ibwrite-1node-{}.out".format(jid))
         return bool(os.path.exists(p) and ib_ok(cmpb.parse_ib(p)))
