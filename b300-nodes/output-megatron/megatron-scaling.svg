@@ -41,7 +41,7 @@
 <line x1="78" y1="414" x2="610" y2="414" stroke="#555"/>
 <text x="344.0" y="456" text-anchor="middle">number of GPUs</text>
 <text x="20" y="230.0" text-anchor="middle" transform="rotate(-90 20 230.0)">aggregate TFLOP/s</text>
-<line x1="78.0" y1="372.2" x2="610.0" y2="80.0" stroke="#bbb" stroke-width="2" stroke-dasharray="6 5"/>
+<line x1="78.0" y1="369.4" x2="610.0" y2="57.5" stroke="#bbb" stroke-width="2" stroke-dasharray="6 5"/>
 <polyline points="78.0,372.2 154.0,329.7 230.0,288.2 306.0,247.5 382.0,206.5 458.0,165.2 534.0,122.5 610.0,85.8" fill="none" stroke="#1f6feb" stroke-width="2.5"/>
 <circle cx="78.0" cy="372.2" r="4.5" fill="#1f6feb"/>
 <circle cx="154.0" cy="329.7" r="4.5" fill="#1f6feb"/>
@@ -51,6 +51,15 @@
 <circle cx="458.0" cy="165.2" r="4.5" fill="#1f6feb"/>
 <circle cx="534.0" cy="122.5" r="4.5" fill="#1f6feb"/>
 <circle cx="610.0" cy="85.8" r="4.5" fill="#1f6feb"/>
+<polyline points="78.0,369.4 154.0,326.6 230.0,281.9 306.0,244.4 382.0,202.1 458.0,164.7 534.0,120.6 610.0,79.2" fill="none" stroke="#2ea043" stroke-width="2.5"/>
+<circle cx="78.0" cy="369.4" r="4.5" fill="#2ea043"/>
+<circle cx="154.0" cy="326.6" r="4.5" fill="#2ea043"/>
+<circle cx="230.0" cy="281.9" r="4.5" fill="#2ea043"/>
+<circle cx="306.0" cy="244.4" r="4.5" fill="#2ea043"/>
+<circle cx="382.0" cy="202.1" r="4.5" fill="#2ea043"/>
+<circle cx="458.0" cy="164.7" r="4.5" fill="#2ea043"/>
+<circle cx="534.0" cy="120.6" r="4.5" fill="#2ea043"/>
+<circle cx="610.0" cy="79.2" r="4.5" fill="#2ea043"/>
 <rect x="74.0" y="368.1" width="8" height="8" fill="#e3742f"/>
 <rect x="150.0" y="327.6" width="8" height="8" fill="#e3742f"/>
 <rect x="302.0" y="248.9" width="8" height="8" fill="#e3742f"/>
@@ -58,8 +67,11 @@
 <line x1="626" y1="52" x2="648" y2="52" stroke="#1f6feb" stroke-width="2.5"/>
 <circle cx="637" cy="52" r="4" fill="#1f6feb"/>
 <text x="654" y="56" fill="#333">node5900-c1</text>
-<line x1="626" y1="74" x2="648" y2="74" stroke="#bbb" stroke-width="2" stroke-dasharray="6 5"/>
-<text x="654" y="78" fill="#333">ideal linear</text>
-<rect x="633" y="92" width="8" height="8" fill="#e3742f"/>
-<text x="654" y="100" fill="#333">reference B200</text>
+<line x1="626" y1="74" x2="648" y2="74" stroke="#2ea043" stroke-width="2.5"/>
+<circle cx="637" cy="74" r="4" fill="#2ea043"/>
+<text x="654" y="78" fill="#333">node5901-c1</text>
+<line x1="626" y1="96" x2="648" y2="96" stroke="#bbb" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="654" y="100" fill="#333">ideal linear</text>
+<rect x="633" y="114" width="8" height="8" fill="#e3742f"/>
+<text x="654" y="122" fill="#333">reference B200</text>
 </svg>

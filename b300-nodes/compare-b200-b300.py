@@ -286,9 +286,20 @@ def parse_ib(path):
     return r if r["tests"] else None
 
 
-def newest(pattern):
+def ib_node(path):
+    with open(path, errors="replace") as fh:
+        for line in fh:
+            m = re.match(r"\s*node\s*:\s*(\S+)", line)
+            if m:
+                return m.group(1)
+    return None
+
+
+def newest(pattern, nodes=None):
     files = sorted(glob.glob(pattern), key=os.path.getmtime)
     for p in reversed(files):
+        if nodes is not None and ib_node(p) not in nodes:  # other B300 nodes: see compare-nodes.py
+            continue
         r = parse_ib(p)
         if r:
             r["path"] = p
@@ -299,7 +310,7 @@ def newest(pattern):
 def section_ib():
     L = ["## 6. ib_write_bw — GPUDirect RDMA, two rails of one node (Gb/s)", ""]
     b2 = newest(os.path.join(B200_DIR, "out-ibwrite", "ibwrite-1node-*.out"))
-    b3 = newest(os.path.join(DATA, "out-ibwrite", "ibwrite-1node-*.out"))
+    b3 = newest(os.path.join(DATA, "out-ibwrite", "ibwrite-1node-*.out"), B300_NODES)
     if not b3:
         return L + ["_B300 result not available yet._", ""]
     L += ["64 MiB RDMA write, 200 iterations. B200: `{}` (client {}, server {}). "
@@ -401,6 +412,8 @@ def section_megatron_max():
     runs = {}
     for p in sorted(glob.glob(os.path.join(DATA, "output-max-sweep", "max-*")), key=os.path.getmtime):
         r = parse_sweep(p)
+        if r and r["gpu"] == "B300" and r["node"] not in B300_NODES:
+            continue  # other B300 nodes are compared in compare-nodes.py
         if r:
             runs[(r["gpu"], r["model"], r["mb"], r["rc"], r["prec"])] = r  # newest wins
     L += ["Each GPU type gets its own grid sweep (8 GPUs, seq 4096, distributed optimizer, "

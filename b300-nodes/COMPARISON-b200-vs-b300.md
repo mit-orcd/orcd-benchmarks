@@ -1,6 +1,6 @@
 # B200 vs B300 — single-node benchmark comparison
 
-- Generated: 2026-10-07 18:07:15
+- Generated: 2026-12-22 01:28:10
 - B300 node: node5900-c1 (mit_testing, 8 x B300); B200 data from `../b200-nodes/`
 - Ratios are B300 / B200; > 1.00x means B300 is faster.
 - Per-benchmark B300 summaries: `out-gpu-fryer/summary.md`, `out-nccl-1node/summary.md`, `output-megatron/summary.md`
@@ -53,13 +53,13 @@ What this predicts for the measurements below: gpu-fryer BF16/FP8 and NCCL NVLin
 
 ## 3. gpu-fryer — per-GPU matmul throughput (TFLOP/s)
 
-B200 = mean over 10 B200 node(s) of the per-node mean (newest run per node); B300 = node5900-c1 (B300 SXM6 AC). Converged value per GPU, 300 s per precision.
+B200 = mean over 12 B200 node(s) of the per-node mean (newest run per node); B300 = node5900-c1 (B300 SXM6 AC). Converged value per GPU, 300 s per precision.
 
 | Precision | B200 mean | B200 node range | B300 mean | B300 GPU range | B300 / B200 |
 |---|---:|---:|---:|---:|---:|
 | FP32 | 749 | 740–760 | 797 | 781–812 | **1.06x** |
-| BF16 | 1,456 | 1,437–1,465 | 1,521 | 1,495–1,546 | **1.04x** |
-| FP8 | 4,008 | 3,949–4,062 | 4,228 | 4,226–4,233 | **1.05x** |
+| BF16 | 1,457 | 1,437–1,465 | 1,521 | 1,495–1,546 | **1.04x** |
+| FP8 | 4,010 | 3,949–4,062 | 4,228 | 4,226–4,233 | **1.05x** |
 
 Throttling reported on B300: none
 
@@ -79,7 +79,7 @@ Throttling reported on B300: none
 ## 4. cuBLASLt GEMM — per-GPU throughput incl. FP4 (TFLOP/s)
 
 From `../cuBLASLt/summary.md` (separate benchmark: `../cuBLASLt/job-lt-bench.sh`, 8 GPUs at once, tuned shape per GPU type; full method and per-shape results there).
-- Generated: 2026-10-01 18:45:10
+- Generated: 2026-12-21 17:43:34
 - Nodes: node5802-c1 (NVIDIA B200), node5900-c1 (NVIDIA B300 SXM6 AC)
 - Library: cuBLASLt 13.8.0 (CUDA 13.4 redist, `install.sh`); program `src/lt-bench.c`
 
@@ -156,28 +156,28 @@ Converged busbw = busbw at the largest message (16 GiB), best of out-of-place / 
 
 | Collective | B200 busbw | #B200 nodes | B300 busbw | B300 peak | B300 / B200 | B300 correctness |
 |---|---:|---:|---:|---:|---:|---:|
-| sendrecv | 668.6 | 10 | 638.4 | 638.4 | **0.95x** | ok |
-| reduce | 687.5 | 10 | 657.3 | 677.1 | **0.96x** | ok |
-| broadcast | 682.1 | 10 | 670.5 | 713.1 | **0.98x** | ok |
-| gather | 718.0 | 10 | 797.5 | 797.5 | **1.11x** | ok |
-| scatter | 731.2 | 10 | 689.5 | 704.8 | **0.94x** | ok |
-| reduce_scatter | 691.6 | 10 | 759.9 | 759.9 | **1.10x** | ok |
-| all_gather | 681.6 | 10 | 646.0 | 646.0 | **0.95x** | ok |
-| all_reduce | 839.4 | 10 | 914.3 | 914.3 | **1.09x** | ok |
-| alltoall | 658.1 | 10 | 628.0 | 628.0 | **0.95x** | ok |
+| sendrecv | 668.0 | 12 | 638.4 | 638.4 | **0.96x** | ok |
+| reduce | 687.8 | 12 | 657.3 | 677.1 | **0.96x** | ok |
+| broadcast | 681.3 | 12 | 670.5 | 713.1 | **0.98x** | ok |
+| gather | 718.0 | 12 | 797.5 | 797.5 | **1.11x** | ok |
+| scatter | 732.7 | 12 | 689.5 | 704.8 | **0.94x** | ok |
+| reduce_scatter | 692.3 | 12 | 759.9 | 759.9 | **1.10x** | ok |
+| all_gather | 681.0 | 12 | 646.0 | 646.0 | **0.95x** | ok |
+| all_reduce | 839.3 | 12 | 914.3 | 914.3 | **1.09x** | ok |
+| alltoall | 658.5 | 12 | 628.0 | 628.0 | **0.95x** | ok |
 
 #### all_reduce busbw vs message size (out-of-place)
 
 | Size | B200 | B300 | B300 / B200 |
 |---|---:|---:|---:|
-| 1 MiB | 34.4 | 38.7 | **1.13x** |
-| 4 MiB | 125.1 | 121.6 | **0.97x** |
-| 16 MiB | 264.2 | 256.7 | **0.97x** |
-| 64 MiB | 416.7 | 402.8 | **0.97x** |
-| 256 MiB | 651.2 | 717.0 | **1.10x** |
-| 1 GiB | 727.0 | 798.4 | **1.10x** |
-| 4 GiB | 822.5 | 904.4 | **1.10x** |
-| 16 GiB | 833.7 | 913.5 | **1.10x** |
+| 1 MiB | 34.9 | 38.7 | **1.11x** |
+| 4 MiB | 125.2 | 121.6 | **0.97x** |
+| 16 MiB | 264.6 | 256.7 | **0.97x** |
+| 64 MiB | 417.2 | 402.8 | **0.97x** |
+| 256 MiB | 652.1 | 717.0 | **1.10x** |
+| 1 GiB | 728.0 | 798.4 | **1.10x** |
+| 4 GiB | 823.3 | 904.4 | **1.10x** |
+| 16 GiB | 834.5 | 913.5 | **1.09x** |
 
 ## 6. ib_write_bw — GPUDirect RDMA, two rails of one node (Gb/s)
 

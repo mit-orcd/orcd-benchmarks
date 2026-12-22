@@ -27,8 +27,10 @@ if [ "$NODE" = "any" ]; then NODE_OPT=(-x "${EXCLUDE:-node5800-c1}"); TAG=%N;  #
 submit () {  # model micro recompute prec
    local model=$1 mb=$2 rc=$3 prec=$4
    local name="max-$GPU_TYPE-$model-mb$mb-$rc-$prec"
-   # skip grid points that already finished all 20 iterations (any node)
-   if grep -qlE 'iteration +20/' output-max-sweep/max-$GPU_TYPE-*-$model-mb$mb-$rc-$prec.* 2>/dev/null; then
+   # skip grid points that already finished all 20 iterations: on this node, or
+   # on any node when NODE=any (a new node must not reuse another node's results)
+   local pat="*"; [ "$NODE" != "any" ] && pat=$NODE
+   if grep -qlE 'iteration +20/' output-max-sweep/max-$GPU_TYPE-$pat-$model-mb$mb-$rc-$prec.* 2>/dev/null; then
       echo "Skipped $name: already done"; return
    fi
    [ -n "$ONLY" ] && [ "$ONLY" != "$model-mb$mb-$rc-$prec" ] && return   # ONLY=5b-mb4-none-bf16 for a test

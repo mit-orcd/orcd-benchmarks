@@ -53,3 +53,6 @@ singularity exec --nv /orcd/data/orcd/022/benchmarks/megatron-lm/imag/pytorch_26
 x=torch.randn(4096,4096,device='cuda',dtype=torch.bfloat16); print('matmul ok', (x@x).float().abs().mean().item())" 2>&1 | tail -5
 
 echo; echo "done: $(date '+%Y-%m-%d %H:%M:%S')"
+
+# node comparison runs (submit-node5901.sh) set NODE_POST: check, one retry, update node-comparison.md
+[ -n "${NODE_POST:-}" ] && /orcd/data/orcd/022/benchmarks/b300-nodes/node-post.sh "$NODE_POST"

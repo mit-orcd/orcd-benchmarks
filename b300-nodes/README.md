@@ -102,3 +102,27 @@ Missing data shows as `—`, so it can be regenerated at any time.
 
 Figure of merit: TFLOP/s per GPU (gpu-fryer, Megatron-LM), bus bandwidth
 `busbw` in GB/s (NCCL), Gb/s (ib_write_bw).
+
+## Second B300 node: node5901-c1 vs node5900-c1
+
+`node-comparison.md` compares a new B300 node (node5901-c1, added 2026-12-21) with
+node5900-c1: the same tests and settings (probe, gpu-fryer, NCCL, ib_write_bw,
+cuBLASLt, Megatron-LM reference and max sweep), one section per benchmark. Each section
+says whether the new node works normally and whether it is the same as node5900-c1
+(within ±3%; negative difference = new node worse).
+
+```bash
+./submit-node5901.sh [node]     # all tests in Slurm (mit_testing), returns at once; ~8.5 h
+cat node-comparison.md          # rebuilt after every job finishes
+```
+
+| File | Role |
+|---|---|
+| `submit-node5901.sh` | submits the probe, gpu-fryer, NCCL and ib_write_bw jobs, plus arrays (one task at a time) for cuBLASLt (7), Megatron reference (8) and sweep (30) |
+| `job-node-megatron.sh` | Megatron array task (`ref` or `sweep`), same run scripts as the old jobs |
+| `job-node-cublaslt.sh` | cuBLASLt array task, calls `../cuBLASLt/job-lt-bench.sh` |
+| `node-post.sh` | end of every job: check the result, resubmit once on failure, rebuild the reports |
+| `compare-nodes.py` | writes `node-comparison.md` (`--check` is used by `node-post.sh`) |
+
+Retries are logged in `slurm-logs/node5901-retries.log`. `COMPARISON-b200-vs-b300.md` and
+`../cuBLASLt/summary.md` stay pinned to node5900-c1.

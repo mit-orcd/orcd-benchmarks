@@ -118,3 +118,6 @@ awk '/^ *[0-9]+ +[0-9]+ +[0-9.]+/ {printf "  %-12s %10s Gb/s  %10s Mpps\n", $1, 
 echo
 echo "raw perftest output: $OUT/"
 echo "done: $(date '+%Y-%m-%d %H:%M:%S')"
+
+# node comparison runs (submit-node5901.sh) set NODE_POST: check, one retry, update node-comparison.md
+[ -n "${NODE_POST:-}" ] && /orcd/data/orcd/022/benchmarks/b300-nodes/node-post.sh "$NODE_POST"
